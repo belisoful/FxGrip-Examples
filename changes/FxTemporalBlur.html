@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxTemporalBlur: Apple to FxGrip</title>
+<meta name="description" content="Blends the current frame with one before it and one after it. The port requests the same three frames and blends them in a single shader pass.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html" aria-current=page>TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx<wbr>Temporal<wbr>Blur</h1><p class="lede">Blends the current frame with one before it and one after it. The port requests the same three frames and blends them in a single shader pass.</p><p class="big"><span>1,054</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>175</strong> lines of plug-in code</p><p class="small">The diff adds 97 lines and removes 974, project settings included.</p></div><figure class="cmp"><img src="images/FxTemporalBlur.webp" alt="Width of 8 frames" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with Width of 8 frames"><span class="t l">Source</span><span class="t r">Width of 8 frames</span></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Temporal<wbr>Blur<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:19.19%"></s></div><div class="num" role="cell"><span>521</span> <em>100</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:69.29%"></s><s class="g" style="--from:69.29%;width:0.00%"></s></div><div class="num" role="cell"><span>361</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Temporal<wbr>Blur<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:15.55%"></s><s class="g" style="--from:15.55%;width:9.21%"></s></div><div class="num" role="cell"><span>81</span> <em>48</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Temporal<wbr>Blur<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:5.76%"></s><s class="g" style="--from:5.76%;width:0.00%"></s></div><div class="num" role="cell"><span>30</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:5.57%"></s><s class="g" style="--from:5.57%;width:0.00%"></s></div><div class="num" role="cell"><span>29</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Temporal<wbr>Blur<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.65%"></s><s class="g" style="--from:3.65%;width:2.69%"></s></div><div class="num" role="cell"><span>19</span> <em>14</em></div></div></div><p class="small">Same length in both: Prefix.pch, main.m.</p></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 5 of the 9.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>renderDestinationImage</strong><span>Render a tile</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="a"><strong>scheduleInputs</strong><span>Request the input frames</span></li><li class="a"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="a"><strong>sourceTileRect</strong><span>Size the input tiles</span></li></ul></div></div></section>
+<section><h2>How much of each frame arrives</h2><p>Each frame is scaled to a third. Each one after the first is then dimmed by the coverage already laid down. Opaque footage therefore comes out at two thirds of its brightness. The port keeps this result so that the pictures match.</p><div class="scroll"><svg class="draw" viewBox="0 0 760 100" role="img" aria-label="Weights of the three frames: 33, 22, and 11 percent, 67 percent in total"><rect x="500.0" y="34" width="240.0" height="34" rx="3" fill="none" stroke="var(--apple)" stroke-dasharray="4 4"/><text x="508.0" y="24">33%</text><text class="d" x="508.0" y="88">Lost to black</text><rect x="20.0" y="34" width="238.0" height="34" rx="3" fill="var(--accent)" opacity="1"/><text x="20.0" y="24">33%</text><text class="d" x="20.0" y="88">Current frame</text><rect x="260.0" y="34" width="158.0" height="34" rx="3" fill="var(--accent)" opacity="0.72"/><text x="260.0" y="24">22%</text><text class="d" x="260.0" y="88">Next frame</text><rect x="420.0" y="34" width="78.0" height="34" rx="3" fill="var(--accent)" opacity="0.46"/><text x="420.0" y="24">11%</text><text class="d" x="420.0" y="88">Previous</text></svg></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>Blending the frames</h3><p>Apple draws three quads with blending turned on. The port samples three textures and adds them up in the same order.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTemporalBlur.m</span><em>190 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(nonnull FxImageTile *)destinationImage
+                  sourceImages:(nonnull NSArray&lt;FxImageTile *&gt; *)sourceImages
+                   pluginState:(<b>nullable</b> NSData *)pluginState
+                        atTime:(CMTime)renderTime
+                         error:(<b>NSError</b> * _Nullable * _Nullable)outError
+{
+    FxMTLDeviceCache*   deviceCache     = [FxMTLDeviceCache deviceCache];
+    MTLPixelFormat      pixelFormat     = [FxMTLDeviceCache MTLPixelFormatForImageTile:destinationImage];
+    <b>id</b>&lt;MTLCommandQueue&gt; commandQueue    = [deviceCache commandQueueWithRegistryID:sourceImages [ 0 ].deviceRegistryID
+                                                                      pixelFormat:pixelFormat];
+    <b>if</b> (commandQueue == <b>nil</b>)
+    {
+        <b>if</b> (outError != <b>nil</b>)
+        {
+            *outError = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                            code:kFxError_MemoryNotAllocated
+                                        userInfo:@{ NSLocalizedFailureReasonErrorKey :
+                                                        <q>@"Unable to allocate a command queue for drawing"</q> }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+    <b>id</b>&lt;MTLCommandBuffer&gt;    commandBuffer   = [commandQueue commandBuffer];
+    commandBuffer.label = <q>@"FxTemporalBlur Command Buffer"</q>;
+    [commandBuffer enqueue];
+
+    <b>id</b>&lt;MTLTexture&gt;  outputTexture   = [destinationImage metalTextureForDevice:[deviceCache deviceWithRegistryID:destinationImage.deviceRegistryID]];
+
+    MTLRenderPassColorAttachmentDescriptor* colorAttachmentDescriptor   = [[MTLRenderPassColorAttachmentDescriptor alloc] <b>init</b>];
+    colorAttachmentDescriptor.texture = outputTexture;
+    colorAttachmentDescriptor.clearColor = MTLClearColorMake(0.0, 0.0, 0.0, 0.0);
+    colorAttachmentDescriptor.loadAction = MTLLoadActionClear;
+    MTLRenderPassDescriptor*    renderPassDescriptor    = [MTLRenderPassDescriptor renderPassDescriptor];
+    renderPassDescriptor.colorAttachments [ 0 ] = colorAttachmentDescriptor;
+    <b>id</b>&lt;MTLRenderCommandEncoder&gt;   commandEncoder  = [commandBuffer renderCommandEncoderWithDescriptor:renderPassDescriptor];
+
+    <i>// Rendering</i>
+    <b>float</b>   outputWidth     = (<b>float</b>)(destinationImage.tilePixelBounds.right - destinationImage.tilePixelBounds.left);
+    <b>float</b>   outputHeight    = (<b>float</b>)(destinationImage.tilePixelBounds.top - destinationImage.tilePixelBounds.bottom);
+
+    MTLViewport viewport    = {
+        0, 0, outputWidth, outputHeight, -1.0, 1.0
+    };
+    [commandEncoder setViewport:viewport];
+
+    <b>id</b>&lt;MTLRenderPipelineState&gt;  pipelineState   = [deviceCache pipelineStateWithRegistryID:sourceImages[0].deviceRegistryID
+                                                                               pixelFormat:pixelFormat];
+    [commandEncoder setRenderPipelineState:pipelineState];
+
+    [<b>self</b> renderWithEncoder:commandEncoder
+               sourceImages:sourceImages
+                destination:destinationImage];
+
+    [commandEncoder endEncoding];
+    [commandBuffer commit];
+    [commandBuffer waitUntilScheduled];
+
+    [colorAttachmentDescriptor release];
+
+    [deviceCache returnCommandQueueToCache:commandQueue];
+
+    <b>return</b> <b>YES</b>;
+}
+
+- (<b>void</b>)getTileVertices:(Vertex2D[4])vertices
+              forSource:(FxImageTile*)inputTile
+            destination:(FxImageTile*)destinationImage
+{
+    <i>// Offset our output by the same offset as the output tile is offset within the output image</i>
+    FxPoint2D   ll = { inputTile.tilePixelBounds.left, inputTile.tilePixelBounds.bottom };
+    FxPoint2D   ur = { inputTile.tilePixelBounds.right, inputTile.tilePixelBounds.top };
+
+    <i>// Move it by the same amount it takes to center the output tile at the origin</i>
+    FxPoint2D   center  = {
+        (destinationImage.tilePixelBounds.left + destinationImage.tilePixelBounds.right) / 2.0,
+        (destinationImage.tilePixelBounds.bottom + destinationImage.tilePixelBounds.top) / 2.0
+    };
+    ll.x -= center.x;
+    ur.x -= center.x;
+    ll.y -= center.y;
+    ur.y -= center.y;
+
+    <i>// Since Metal is Y-down, we need to flip our Ys</i>
+    ur.y = -ur.y;
+    ll.y = -ll.y;
+
+    <i>// Write out our vertices</i>
+    vertices [ 0 ].position.x = ur.x;
+    vertices [ 0 ].position.y = ur.y;
+    vertices [ 0 ].textureCoordinate.x = 1.0;
+    vertices [ 0 ].textureCoordinate.y = 1.0;
+
+    vertices [ 1 ].position.x = ll.x;
+    vertices [ 1 ].position.y = ur.y;
+    vertices [ 1 ].textureCoordinate.x = 0.0;
+    vertices [ 1 ].textureCoordinate.y = 1.0;
+
+    vertices [ 2 ].position.x = ur.x;
+    vertices [ 2 ].position.y = ll.y;
+    vertices [ 2 ].textureCoordinate.x = 1.0;
+    vertices [ 2 ].textureCoordinate.y = 0.0;
+
+    vertices [ 3 ].position.x = ll.x;
+    vertices [ 3 ].position.y = ll.y;
+    vertices [ 3 ].textureCoordinate.x = 0.0;
+    vertices [ 3 ].textureCoordinate.y = 0.0;
+}
+
+- (<b>void</b>)renderWithEncoder:(<b>id</b>&lt;MTLRenderCommandEncoder&gt;)commandEncoder
+             sourceImages:(NSArray&lt;FxImageTile*&gt;*)sourceImages
+              destination:(FxImageTile*)destinationImage
+{
+    FxMTLDeviceCache*  deviceCache     = [FxMTLDeviceCache deviceCache];
+    <b>id</b>&lt;MTLTexture&gt;  prevFrame       = [sourceImages[0] metalTextureForDevice:[deviceCache deviceWithRegistryID:sourceImages[0].deviceRegistryID]];
+    <b>id</b>&lt;MTLTexture&gt;  currentFrame    = (sourceImages.count &gt; 1) ? [sourceImages[1] metalTextureForDevice:[deviceCache deviceWithRegistryID:sourceImages[1].deviceRegistryID]] : <b>nil</b>;
+    <b>id</b>&lt;MTLTexture&gt;  nextFrame       = (sourceImages.count &gt; 2) ? [sourceImages[2] metalTextureForDevice:[deviceCache deviceWithRegistryID:sourceImages[2].deviceRegistryID]] : <b>nil</b>;
+
+    <b>float</b>   outputWidth     = (<b>float</b>)(destinationImage.tilePixelBounds.right - destinationImage.tilePixelBounds.left);
+    <b>float</b>   outputHeight    = (<b>float</b>)(destinationImage.tilePixelBounds.top - destinationImage.tilePixelBounds.bottom);
+
+    simd_uint2  viewportSize = {
+        (unsigned <b>int</b>)(outputWidth),
+        (unsigned <b>int</b>)(outputHeight)
+    };
+
+    <i>// Draw the first frame</i>
+    Vertex2D    vertices[4];
+    <b>if</b> (sourceImages.count &gt; 1)
+    {
+        [<b>self</b> getTileVertices:vertices
+                    forSource:sourceImages[1]
+                  destination:destinationImage];
+        [commandEncoder setVertexBytes:vertices
+                                length:sizeof(vertices)
+                               atIndex:TBVI_Vertices];
+
+        [commandEncoder setVertexBytes:&amp;viewportSize
+                                length:sizeof(viewportSize)
+                               atIndex:TBVI_ViewportSize];
+
+        [commandEncoder setFragmentTexture:currentFrame
+                                   atIndex:TBTI_InputImage];
+
+        [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangleStrip
+                           vertexStart:0
+                           vertexCount:4];
+    }
+
+    <i>// Draw the second frame</i>
+    [<b>self</b> getTileVertices:vertices
+                forSource:sourceImages[0]
+              destination:destinationImage];
+    [commandEncoder setVertexBytes:&amp;viewportSize
+                            length:sizeof(viewportSize)
+                           atIndex:TBVI_ViewportSize];
+
+    [commandEncoder setVertexBytes:vertices
+                            length:sizeof(vertices)
+                           atIndex:TBVI_Vertices];
+
+    [commandEncoder setFragmentTexture:prevFrame
+                               atIndex:TBTI_InputImage];
+
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangleStrip
+                       vertexStart:0
+                       vertexCount:4];
+
+    <i>// Draw the third frame</i>
+    <b>if</b> (sourceImages.count &gt; 2)
+    {
+        [<b>self</b> getTileVertices:vertices
+                    forSource:sourceImages[2]
+                  destination:destinationImage];
+        [commandEncoder setVertexBytes:&amp;viewportSize
+                                length:sizeof(viewportSize)
+                               atIndex:TBVI_ViewportSize];
+
+        [commandEncoder setVertexBytes:vertices
+                                length:sizeof(vertices)
+                               atIndex:TBVI_Vertices];
+
+        [commandEncoder setFragmentTexture:nextFrame
+                                    atIndex:TBTI_InputImage];
+
+        [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangleStrip
+                           vertexStart:0
+                           vertexCount:4];
+    }
+}
+
+@end</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTemporalBlur.metal</span><em>30 lines</em></header><pre tabindex="0"><code><b>static</b> <b>float4</b> frameSample(<b>texture2d</b>&lt;<b>half</b>&gt; frame, <b>constant</b> FxGripShaderTile &amp;tile, <b>uint</b> index, <b>float2</b> imagePixel)
+{
+    <b>constexpr</b> <b>sampler</b> textureSampler (mag_filter::linear,
+                                      min_filter::linear,
+                                      address::clamp_to_zero);
+
+    <b>return</b> <b>float4</b>(frame.sample(textureSampler, fxGripShaderTexCoord(tile, index, imagePixel)));
+}
+
+<i>// Fragment function</i>
+<b>fragment</b> <b>float4</b> fxGripShaderFragment(FxGripShaderVertexOut <b>in</b> [[stage_in]],
+                                     <b>texture2d</b>&lt;<b>half</b>&gt; nextFrame [[ texture(0) ]],
+                                     <b>texture2d</b>&lt;<b>half</b>&gt; currentFrame [[ texture(1) ]],
+                                     <b>texture2d</b>&lt;<b>half</b>&gt; prevFrame [[ texture(2) ]],
+                                     <b>constant</b> FxGripShaderTile &amp;tile [[ buffer(1) ]])
+{
+    <b>const</b> <b>float4</b> samples[3] = {
+        frameSample(currentFrame, tile, 1, <b>in</b>.imagePixel) / 3.0,
+        frameSample(nextFrame, tile, 0, <b>in</b>.imagePixel) / 3.0,
+        frameSample(prevFrame, tile, 2, <b>in</b>.imagePixel) / 3.0
+    };
+
+    <i>// Add the frames one over the other, each scaled by the alpha still open</i>
+    <b>float4</b> result = <b>float4</b>(0.0);
+    <b>for</b> (<b>int</b> i = 0; i &lt; 3; i++)
+    {
+        result += <b>float4</b>(samples[i].rgb * (1.0 - result.a), samples[i].a);
+    }
+    <b>return</b> result;
+}</code></pre></div></div></article>
+<article><h3>Requesting the frames</h3><p>The width comes from the saved state by parameter ID.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTemporalBlur.m</span><em>55 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)scheduleInputs:(NSArray&lt;FxImageTileRequest*&gt;* _Nullable * _Nullable)inputImageRequests
+       withPluginState:(NSData* _Nullable)pluginState
+                atTime:(CMTime)renderTime
+                 error:(<b>NSError</b>**)error;
+{
+    <b>if</b> (pluginState == <b>nil</b>)
+    {
+        <b>if</b> (error != <b>nil</b>)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_ThirdPartyDeveloperStart + 1
+                                     userInfo:@{ NSLocalizedDescriptionKey : [NSString stringWithFormat:<q>@"Invalid pluginState in %s"</q>, __func__] }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <i>// Get our frame duration</i>
+    CMTime  frameDuration   = kCMTimeInvalid;
+    [pluginState getBytes:&amp;frameDuration
+                   length:sizeof(CMTime)];
+
+    <i>// Calculate the frame times</i>
+    CMTime  frameTimes[3];
+    frameTimes [ 2 ] = CMTimeSubtract(renderTime, frameDuration);
+    frameTimes [ 1 ] = renderTime;
+    frameTimes [ 0 ] = CMTimeAdd(renderTime, frameDuration);
+
+    <i>// Allocate an array to store them in</i>
+    NSMutableArray* results = [NSMutableArray arrayWithCapacity:3];
+    <b>if</b> (results == <b>nil</b>)
+    {
+        <b>if</b> (error != <b>nil</b>)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_OutOfMemory
+                                     userInfo:@{ NSLocalizedDescriptionKey : [NSString stringWithFormat:<q>@"Unable to allocate return array in %s"</q>, __func__] }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <i>// Create our image requests</i>
+    <b>for</b> (<b>int</b> i = 0; i &lt; 3; i++)
+    {
+        FxImageTileRequest* nextRequest = [[[FxImageTileRequest alloc] initWithSource:kFxImageTileRequestSourceEffectClip
+                                                                                 time:frameTimes [ i ]
+                                                                       includeFilters:<b>YES</b>
+                                                                          parameterID:0] autorelease];
+
+        [results addObject:nextRequest];
+    }
+
+    *inputImageRequests = results;
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTemporalBlur.m</span><em>21 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)scheduleInputs:(NSArray&lt;FxImageTileRequest *&gt; * _Nullable *)inputImageRequests
+           pluginCoder:(NSCoder *)pluginCoder
+                atTime:(CMTime)renderTime
+                 error:(<b>NSError</b> * _Nullable *)error
+{
+    CMTime  offset  = CMTimeMultiply([pluginCoder decodeCMTimeForKey:kFrameDuration],
+                                     [pluginCoder decodeIntAtIndex:TB_TimeWidth]);
+    CMTime  frameTimes[3]   = { CMTimeAdd(renderTime, offset), renderTime, CMTimeSubtract(renderTime, offset) };
+
+    NSMutableArray* results = [NSMutableArray arrayWithCapacity:3];
+    <b>for</b> (<b>int</b> i = 0; i &lt; 3; i++)
+    {
+        [results addObject:[[FxImageTileRequest alloc] initWithSource:kFxImageTileRequestSourceEffectClip
+                                                                 time:frameTimes [ i ]
+                                                       includeFilters:<b>YES</b>
+                                                          parameterID:0]];
+    }
+    *inputImageRequests = results;
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div></div></article>
+<article><h3>Tile geometry</h3><p>FxGrip’s image tiles convert rectangles, so Apple’s conversion helpers are gone.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTemporalBlur.m</span><em>143 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)rectIsEmpty:(FxRect)r
+{
+    <b>if</b> ((r.left == r.right) || (r.bottom == r.top))
+    {
+        <b>return</b> <b>YES</b>;
+    }
+
+    <b>return</b> <b>NO</b>;
+}
+
+<i>// Pixel space is inherently integer-based, since the OS doesn&#x27;t know what to do with a</i>
+<i>// fraction of a pixel. But image space is real-based. So this method returns an NSRect</i>
+<i>// that can deal with fractional units</i>
+- (NSRect)convertRect:(FxRect)pixelRect
+ toImageSpaceForImage:(FxImageTile*)imageTile
+{
+    FxPoint2D   imageSpaceLL = {
+        pixelRect.left,
+        pixelRect.bottom
+    };
+    FxPoint2D   imageSpaceUR = {
+        pixelRect.right,
+        pixelRect.top
+    };
+    imageSpaceLL = [imageTile.inversePixelTransform transform2DPoint:imageSpaceLL];
+    imageSpaceUR = [imageTile.inversePixelTransform transform2DPoint:imageSpaceUR];
+    NSRect  imageSpaceRect = {
+        imageSpaceLL.x,
+        imageSpaceLL.y,
+        imageSpaceUR.x - imageSpaceLL.x,
+        imageSpaceUR.y - imageSpaceLL.y
+    };
+
+    <b>return</b> imageSpaceRect;
+}
+
+<i>// Note that the input is an NSRect and need not be aligned to integer values. But the output</i>
+<i>// is an FxRect which has integer coordinates that correspond to pixel positions in an</i>
+<i>// array of pixels</i>
+- (FxRect)convertRect:(NSRect)imageRect
+ toPixelSpaceForImage:(FxImageTile*)imageTile
+{
+    FxPoint2D   pixelSpaceLL = {
+        imageRect.origin.x,
+        imageRect.origin.y
+    };
+    FxPoint2D   pixelSpaceUR = {
+        pixelSpaceLL.x + imageRect.size.width,
+        pixelSpaceLL.y + imageRect.size.height
+    };
+    pixelSpaceLL = [imageTile.pixelTransform transform2DPoint:pixelSpaceLL];
+    pixelSpaceUR = [imageTile.pixelTransform transform2DPoint:pixelSpaceUR];
+    FxRect  pixelSpaceRect = {
+        floor(pixelSpaceLL.x),
+        floor(pixelSpaceLL.y),
+        ceil(pixelSpaceUR.x),
+        ceil(pixelSpaceUR.y)
+    };
+
+    <b>return</b> pixelSpaceRect;
+}
+
+<i>// Convenience method for printing out rects while debugging</i>
+- (NSString*)FxRectToString:(FxRect)rect
+{
+    NSString* result = [NSString stringWithFormat:<q>@"(%d, %d, %d, %d)"</q>, rect.left, rect.bottom, rect.right, rect.top];
+    <b>return</b> result;
+}
+
+- (NSString*)NSRectToString:(NSRect)rect
+{
+    NSString* result = [NSString stringWithFormat:<q>@"(%f, %f, %f, %f)"</q>, rect.origin.x, rect.origin.y, rect.origin.x + rect.size.width, rect.origin.y + rect.size.height];
+    <b>return</b> result;
+}
+
+- (<b>BOOL</b>)destinationImageRect:(nonnull FxRect *)destinationImageRect
+                sourceImages:(nonnull NSArray&lt;FxImageTile *&gt; *)sourceImages
+            destinationImage:(nonnull FxImageTile*)destinationImage
+                 pluginState:(<b>nullable</b> NSData *)pluginState
+                      atTime:(CMTime)renderTime
+                       error:(<b>NSError</b> * _Nullable * _Nullable)outError
+{
+    NSRect  imageSpaceBounds    = [<b>self</b> convertRect:sourceImages [ 0 ].imagePixelBounds
+                               toImageSpaceForImage:sourceImages [ 0 ]];
+
+    <i>// Set it to be the same as the input image</i>
+    *destinationImageRect = sourceImages [ 0 ].imagePixelBounds;
+
+    <i>// Union it with the prev frame</i>
+    <b>if</b> ((sourceImages.count &gt; 1) &amp;&amp; (![<b>self</b> rectIsEmpty:sourceImages [ 1 ].imagePixelBounds]))
+    {
+        NSRect image1ImageSpaceBounds   = [<b>self</b> convertRect:sourceImages [ 1 ].imagePixelBounds
+                                       toImageSpaceForImage:sourceImages [ 1 ]];
+
+        imageSpaceBounds = CGRectUnion(imageSpaceBounds, image1ImageSpaceBounds);
+    }
+
+    <i>// Union it with the next frame</i>
+    <b>if</b> ((sourceImages.count &gt; 2) &amp;&amp; (![<b>self</b> rectIsEmpty:sourceImages [ 2 ].imagePixelBounds]))
+    {
+        NSRect image2ImageSpaceBounds = [<b>self</b> convertRect:sourceImages [ 2 ].imagePixelBounds
+                                     toImageSpaceForImage:sourceImages [ 2 ]];
+
+        imageSpaceBounds = CGRectUnion(imageSpaceBounds, image2ImageSpaceBounds);
+    }
+
+    *destinationImageRect = [<b>self</b> convertRect:imageSpaceBounds
+                         toPixelSpaceForImage:destinationImage];
+
+    <b>return</b> <b>YES</b>;
+}
+
+- (<b>BOOL</b>)sourceTileRect:(nonnull FxRect *)sourceTileRect
+      sourceImageIndex:(NSUInteger)sourceImageIndex
+          sourceImages:(nonnull NSArray&lt;FxImageTile *&gt; *)sourceImages
+   destinationTileRect:(FxRect)destinationTileRect
+      destinationImage:(nonnull FxImageTile *)destinationImage
+           pluginState:(<b>nullable</b> NSData *)pluginState
+                atTime:(CMTime)renderTime
+                 error:(<b>NSError</b> * _Nullable * _Nullable)outError
+{
+    <b>if</b> (sourceImages.count &gt; sourceImageIndex)
+    {
+        NSRect srcImageSpaceRect = [<b>self</b> convertRect:sourceImages [ sourceImageIndex ].imagePixelBounds
+                                toImageSpaceForImage:sourceImages [ sourceImageIndex ]];
+
+        NSRect destImageSpaceRect = [<b>self</b> convertRect:destinationTileRect
+                                 toImageSpaceForImage:destinationImage];
+
+        NSRect intersectRect = CGRectIntersection(destImageSpaceRect, srcImageSpaceRect);
+
+        FxRect result = [<b>self</b> convertRect:intersectRect
+                     toPixelSpaceForImage:sourceImages [ sourceImageIndex ]];
+
+        *sourceTileRect = result;
+    }
+    <b>else</b>
+    {
+        *sourceTileRect = kFxRect_Empty;
+    }
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTemporalBlur.m</span><em>38 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)destinationImageRect:(FxRect *)destinationImageRect
+                sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+            destinationImage:(FxImageTile *)destinationImage
+                 pluginCoder:(NSCoder *)pluginCoder
+                      atTime:(CMTime)renderTime
+                       error:(<b>NSError</b> * _Nullable *)outError
+{
+    <i>// The output covers all three frames</i>
+    CGRect  bounds  = CGRectNull;
+    <b>for</b> (FxImageTile *image <b>in</b> sourceImages)
+    {
+        <b>if</b> (!CGRectIsEmpty(image.imageSpaceBounds))
+        {
+            bounds = CGRectUnion(bounds, image.imageSpaceBounds);
+        }
+    }
+    *destinationImageRect = CGRectIsNull(bounds) ? kFxRect_Empty : [destinationImage pixelBoundsForImageRect:bounds];
+
+    <b>return</b> <b>YES</b>;
+}
+
+- (<b>BOOL</b>)sourceTileRect:(FxRect *)sourceTileRect
+      sourceImageIndex:(NSUInteger)sourceImageIndex
+          sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+   destinationTileRect:(FxRect)destinationTileRect
+      destinationImage:(FxImageTile *)destinationImage
+           pluginCoder:(NSCoder *)pluginCoder
+                atTime:(CMTime)renderTime
+                 error:(<b>NSError</b> * _Nullable *)outError
+{
+    <i>// The part of the output tile this frame covers</i>
+    FxImageTile*    image   = sourceImages [ sourceImageIndex ];
+    CGRect          tile    = CGRectIntersection([destinationImage imageRectForPixelBounds:destinationTileRect],
+                                                 image.imageSpaceBounds);
+    *sourceTileRect = CGRectIsEmpty(tile) ? kFxRect_Empty : [image pixelBoundsForImageRect:tile];
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Default, wide, half-scale, and tiled renders match within 0.0003 on a 0 to 1 scale.</li><li>The host receives the same frame requests.</li></ul></div><div><h2>Differences</h2><ul><li>None in the picture beyond that rounding.</li></ul></div></section>
+<section><h2>Found in Apple’s version</h2><ul><li>Opaque footage darkens to two thirds, as shown above. A sum with equal weights would keep its brightness.</li></ul></section>
+</main><footer><a href="FxDynamicRegistration.html">FxDynamicRegistration</a><a href="FxPictureInPicture.html">FxPictureInPicture</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

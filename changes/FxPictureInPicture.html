@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxPictureInPicture: Apple to FxGrip</title>
+<meta name="description" content="Places an image over the clip, with a location and a scale. The shader finds the overlay’s pixel for each output pixel, which replaces Apple’s vertex and tile arithmetic.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html" aria-current=page>PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx<wbr>Picture<wbr>In<wbr>Picture</h1><p class="lede">Places an image over the clip, with a location and a scale. The shader finds the overlay’s pixel for each output pixel, which replaces Apple’s vertex and tile arithmetic.</p><p class="big"><span>1,408</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>212</strong> lines of plug-in code</p><p class="small">The diff adds 115 lines and removes 1,309, project settings included.</p></div><figure class="cmp"><img src="images/FxPictureInPicture.webp" alt="With overlay" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with With overlay"><span class="t l">Source</span><span class="t r">With overlay</span></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:15.51%"></s></div><div class="num" role="cell"><span>877</span> <em>136</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:40.94%"></s><s class="g" style="--from:40.94%;width:0.00%"></s></div><div class="num" role="cell"><span>359</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:9.35%"></s><s class="g" style="--from:9.35%;width:5.59%"></s></div><div class="num" role="cell"><span>82</span> <em>49</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.31%"></s><s class="g" style="--from:3.31%;width:0.00%"></s></div><div class="num" role="cell"><span>29</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.31%"></s><s class="g" style="--from:3.31%;width:0.00%"></s></div><div class="num" role="cell"><span>29</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:2.17%"></s><s class="g" style="--from:2.17%;width:1.60%"></s></div><div class="num" role="cell"><span>19</span> <em>14</em></div></div></div><p class="small">Same length in both: Prefix.pch, main.m.</p></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 6 of the 9.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="g"><strong>scheduleInputs</strong><span>Request the input frames</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="a"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="a"><strong>renderDestinationImage</strong><span>Render a tile</span></li></ul></div></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>Placing the overlay</h3><p>Apple intersects rectangles and derives texture coordinates for four corners. The port maps each output pixel back into the overlay.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxPictureInPicture.m</span><em>162 lines</em></header><pre tabindex="0"><code>- (<b>void</b>)calculateOverlayVertices:(Vertex2D*)overlayVertices
+             forDestinationImage:(FxImageTile*)destImg
+                     sourceImage:(FxImageTile*)srcImg
+                    overlayImage:(FxImageTile*)overlayImg
+                       PIPParams:(PIPParams)params
+{
+    <i>// Source image corners in image space</i>
+    FxPoint2D   srcImgLL;
+    FxPoint2D   srcImgUR;
+    [<b>self</b> getImageSpaceImageBounds:srcImg
+                         lowerLeft:&amp;srcImgLL
+                        upperRight:&amp;srcImgUR];
+
+    <i>// Figure out the center of the overlay in image space</i>
+    simd_float2 srcImgSize = { srcImgUR.x - srcImgLL.x, srcImgUR.y - srcImgLL.y };
+    simd_float2 overlayCenter = {
+        srcImgLL.x + srcImgSize.x * params.location.x,
+        srcImgLL.y + srcImgSize.y * params.location.y
+    };
+
+    <i>// Overlay image vertices in image space</i>
+    FxPoint2D   overlayImgLL;
+    FxPoint2D   overlayImgUR;
+    [<b>self</b> getImageSpaceImageBounds:overlayImg
+                         lowerLeft:&amp;overlayImgLL
+                        upperRight:&amp;overlayImgUR];
+
+    FxPoint2D   overlayImgCenter = {
+        (overlayImgUR.x + overlayImgLL.x) / 2.0,
+        (overlayImgUR.y + overlayImgLL.y) / 2.0
+    };
+    overlayImgLL.x -= overlayImgCenter.x;
+    overlayImgLL.y -= overlayImgCenter.y;
+    overlayImgUR.x -= overlayImgCenter.x;
+    overlayImgUR.y -= overlayImgCenter.y;
+
+    <i>// Overlay tile vertices in image space</i>
+    FxPoint2D   overlayTileLL;
+    FxPoint2D   overlayTileUR;
+    [<b>self</b> getImageSpaceTileBounds:overlayImg
+                        lowerLeft:&amp;overlayTileLL
+                       upperRight:&amp;overlayTileUR];
+
+    <i>// Get the offset of the tile from the full image in image space</i>
+    FxPoint2D   overlayTileOffset   = {
+        overlayTileLL.x - overlayImgLL.x,
+        overlayTileLL.y - overlayImgLL.y
+    };
+
+    <i>// Scale the image&#x27;s vertices</i>
+    overlayImgLL.x = overlayImgLL.x * params.scale;
+    overlayImgLL.y = overlayImgLL.y * params.scale;
+    overlayImgUR.x = overlayImgUR.x * params.scale;
+    overlayImgUR.y = overlayImgUR.y * params.scale;
+
+    <i>// Scale the tile offset</i>
+    overlayTileOffset.x *= params.scale;
+    overlayTileOffset.y *= params.scale;
+
+    <i>// Scale the tile size</i>
+    simd_float2 overlayImgSize = { overlayImgUR.x - overlayImgLL.x, overlayImgUR.y - overlayImgLL.y };
+    FxPoint2D   overlayTileSize = { overlayTileUR.x - overlayTileLL.x, overlayTileUR.y - overlayTileLL.y };
+    overlayTileSize.x *= params.scale;
+    overlayTileSize.y *= params.scale;
+
+    <i>// Get the corners of the entire overlay image after scaling and offset in image space</i>
+    overlayImgLL.x = overlayCenter.x - overlayImgSize.x / 2.0;
+    overlayImgLL.y = overlayCenter.y - overlayImgSize.y / 2.0;
+    overlayImgUR.x = overlayImgLL.x + overlayImgSize.x;
+    overlayImgUR.y = overlayImgLL.y + overlayImgSize.y;
+
+    <i>// Now get the tile corners scaled and offset in image space</i>
+    overlayTileLL.x = overlayImgLL.x + overlayTileOffset.x;
+    overlayTileLL.y = overlayImgLL.y + overlayTileOffset.y;
+    overlayTileUR.x = overlayTileLL.x + overlayTileSize.x;
+    overlayTileUR.y = overlayTileLL.y + overlayTileSize.y;
+
+    <i>// Destination tile in image space</i>
+    FxPoint2D   dstLL;
+    FxPoint2D   dstUR;
+    [<b>self</b> getImageSpaceTileBounds:destImg
+                        lowerLeft:&amp;dstLL
+                       upperRight:&amp;dstUR];
+
+    <i>// Intersection of destination tile and overlay tile in image space</i>
+    CGRect  intersection = [<b>self</b> intersectionOfLowerLeft1:dstLL
+                                              upperRight1:dstUR
+                                            andLowerLeft2:overlayTileLL
+                                              upperRight2:overlayTileUR];
+
+    <i>// If there&#x27;s no intersection, there&#x27;s nothing to draw</i>
+    <b>if</b> (CGRectIsNull(intersection))
+    {
+        [<b>self</b> makeEmptyVertices:overlayVertices];
+        <b>return</b>;
+    }
+
+    <i>// Convert the intersected rect back to output pixel space</i>
+    FxPoint2D   resultLL  = { intersection.origin.x, intersection.origin.y };
+    FxPoint2D   resultUR  = {
+        intersection.origin.x + intersection.size.width,
+        intersection.origin.y + intersection.size.height
+    };
+    [<b>self</b> convertLowerLeft:&amp;resultLL
+                upperRight:&amp;resultUR
+      toPixelSpaceForImage:destImg];
+
+    <i>// Subtract off the destination tile pixel bounds because our output texture is</i>
+    <i>// centered at the origin</i>
+    resultLL.x -= destImg.tilePixelBounds.left;
+    resultLL.y -= destImg.tilePixelBounds.bottom;
+    resultUR.x -= destImg.tilePixelBounds.left;
+    resultUR.y -= destImg.tilePixelBounds.bottom;
+
+    <i>// Figure out where to draw within the output tile</i>
+    <b>double</b>  outputWidth     = destImg.tilePixelBounds.right - destImg.tilePixelBounds.left;
+    <b>double</b>  outputHeight    = destImg.tilePixelBounds.top - destImg.tilePixelBounds.bottom;
+    <b>double</b>  left    = outputWidth / -2.0;
+    <b>double</b>  bottom  = outputHeight / -2.0;
+    <b>double</b>  leftGap = resultLL.x;
+    <b>double</b>  rightGap    = outputWidth - resultUR.x;
+    <b>double</b>  bottomGap = resultLL.y;
+    <b>double</b>  topGap  = outputHeight - resultUR.y;
+
+    <i>// Lower Right</i>
+    overlayVertices [ 0 ].position.x = left + outputWidth - rightGap;
+    overlayVertices [ 0 ].position.y = bottom + outputHeight - bottomGap;
+    overlayVertices [ 0 ].textureCoordinate.x = 1.0;
+    overlayVertices [ 0 ].textureCoordinate.y = 1.0;
+
+    <i>// Lower Left</i>
+    overlayVertices [ 1 ].position.x = left + leftGap;
+    overlayVertices [ 1 ].position.y = bottom + outputHeight - bottomGap;
+    overlayVertices [ 1 ].textureCoordinate.x = 0.0;
+    overlayVertices [ 1 ].textureCoordinate.y = 1.0;
+
+    <i>// Upper Right</i>
+    overlayVertices [ 2 ].position.x = left + outputWidth - rightGap;
+    overlayVertices [ 2 ].position.y = bottom + topGap;
+    overlayVertices [ 2 ].textureCoordinate.x = 1.0;
+    overlayVertices [ 2 ].textureCoordinate.y = 0.0;
+
+    <i>// Upper Left</i>
+    overlayVertices [ 3 ].position.x = left + leftGap;
+    overlayVertices [ 3 ].position.y = bottom + topGap;
+    overlayVertices [ 3 ].textureCoordinate.x = 0.0;
+    overlayVertices [ 3 ].textureCoordinate.y = 0.0;
+
+    <b>BOOL</b>    overlayFlipped = <b>NO</b>;
+    <b>if</b> (overlayImg != <b>nil</b>)
+    {
+        Matrix44Data*   pt = [overlayImg.pixelTransform matrix];
+        overlayFlipped = (*pt)[1][1] &gt; 0.0;
+    }
+    <b>if</b> (overlayFlipped)
+    {
+        overlayVertices [ 0 ].textureCoordinate.y = 0.0;
+        overlayVertices [ 1 ].textureCoordinate.y = 0.0;
+        overlayVertices [ 2 ].textureCoordinate.y = 1.0;
+        overlayVertices [ 3 ].textureCoordinate.y = 1.0;
+    }
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxPictureInPicture.metal</span><em>28 lines</em></header><pre tabindex="0"><code><b>struct</b> PIPUniforms {
+    <b>float2</b>  location;
+    <b>float</b>   scale;
+};
+
+<b>fragment</b> <b>float4</b> fxGripShaderFragment(FxGripShaderVertexOut <b>in</b> [[stage_in]],
+                               <b>texture2d</b>&lt;<b>half</b>&gt; inputFrame [[ texture(0) ]],
+                               <b>texture2d</b>&lt;<b>half</b>&gt; overlayFrame [[ texture(1) ]],
+                               <b>constant</b> PIPUniforms &amp;pip [[ buffer(0) ]],
+                               <b>constant</b> FxGripShaderTile &amp;tile [[ buffer(1) ]])
+{
+    <b>constexpr</b> <b>sampler</b> textureSampler (mag_filter::linear,
+                                      min_filter::linear);
+
+    <i>// Sample the texture to obtain a color</i>
+    <b>float4</b>  result  = <b>float4</b>(inputFrame.sample(textureSampler, <b>in</b>.texCoord));
+
+    <i>// Composite the overlay where it covers this pixel</i>
+    <b>const</b> <b>float2</b>    overlayCoord    = fxGripShaderTexCoord(tile, 1, (<b>in</b>.imagePixel - pip.location) / pip.scale);
+    <b>if</b> (all(overlayCoord &gt;= 0.0) &amp;&amp; all(overlayCoord &lt; 1.0))
+    {
+        <b>const</b> <b>float4</b>    overlay = <b>float4</b>(overlayFrame.sample(textureSampler, overlayCoord));
+        result = overlay + result * (1.0 - overlay.a);
+    }
+
+    <i>// We return the color of the texture</i>
+    <b>return</b> result;
+}</code></pre></div></div></article>
+<article><h3>Which part of the overlay a tile needs</h3><p>Both versions intersect the output tile with the overlay. The conversions are now methods of the image tile.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxPictureInPicture.m</span><em>127 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)sourceTileRect:(nonnull FxRect *)sourceTileRect
+      sourceImageIndex:(NSUInteger)sourceImageIndex
+          sourceImages:(nonnull NSArray&lt;FxImageTile *&gt; *)sourceImages
+   destinationTileRect:(FxRect)destinationTileRect
+      destinationImage:(nonnull FxImageTile *)destinationImage
+           pluginState:(<b>nullable</b> NSData *)pluginState
+                atTime:(CMTime)renderTime
+                 error:(<b>NSError</b> * _Nullable * _Nullable)outError
+{
+    <i>// Ensure pluginState is valid</i>
+    <b>if</b> (pluginState == <b>nil</b>)
+    {
+        <b>if</b> (outError != <b>nil</b>)
+        {
+            *outError = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                            code:kFxError_InvalidParameter
+                                        userInfo:@{ NSLocalizedFailureReasonErrorKey : <q>@"Plugin state is invalid in -sourceTileRect:."</q> }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <i>// If this is the source image, then calculate this info for the source image</i>
+    <b>if</b> (sourceImageIndex == kImg_Source)
+    {
+        <b>return</b> [<b>self</b> sourceImageSourceTileRect:sourceTileRect
+                                  sourceImages:sourceImages
+                           destinationTileRect:destinationTileRect
+                              destinationImage:destinationImage
+                                   pluginState:pluginState
+                                        atTime:renderTime
+                                         error:outError];
+    }
+    <i>// Otherwise, we need to calculate this info for the overlay image</i>
+
+    <i>// Unpack our parameters</i>
+    PIPParams   params;
+    [pluginState getBytes:&amp;params
+                   length:sizeof(params)];
+
+    <i>// Get the source image&#x27;s full image space bounds</i>
+    FxPoint2D   srcLL;
+    FxPoint2D   srcUR;
+    [<b>self</b> getImageSpaceImageBounds:sourceImages [ kImg_Source ]
+                         lowerLeft:&amp;srcLL
+                        upperRight:&amp;srcUR];
+    <b>double</b>  srcWidth    = srcUR.x - srcLL.x;
+    <b>double</b>  srcHeight   = srcUR.y - srcLL.y;
+    FxPoint2D   paramCenterInSource = {
+        srcLL.x + srcWidth * params.location.x,
+        srcLL.y + srcHeight * params.location.y
+    };
+
+    <i>// Get the image space bounds of the entire overlay image</i>
+    FxPoint2D   overlayImgLL;
+    FxPoint2D   overlayImgUR;
+    [<b>self</b> getImageSpaceImageBounds:sourceImages [ kImg_Overlay ]
+                         lowerLeft:&amp;overlayImgLL
+                        upperRight:&amp;overlayImgUR];
+
+    <i>// Scale the parameter image bounds</i>
+    overlayImgLL.x *= params.scale;
+    overlayImgLL.y *= params.scale;
+    overlayImgUR.x *= params.scale;
+    overlayImgUR.y *= params.scale;
+
+    <i>// Offset by the point parameter</i>
+    <b>double</b>  paramWidth  = overlayImgUR.x - overlayImgLL.x;
+    <b>double</b>  paramHeight = overlayImgUR.y - overlayImgLL.y;
+    overlayImgLL.x = paramCenterInSource.x - paramWidth / 2.0;
+    overlayImgLL.y = paramCenterInSource.y - paramHeight / 2.0;
+    overlayImgUR.x = overlayImgLL.x + paramWidth;
+    overlayImgUR.y = overlayImgLL.y + paramHeight;
+
+    <i>// Convert the destination tile into image space</i>
+    FxPoint2D   dstLL   = { destinationTileRect.left, destinationTileRect.bottom };
+    FxPoint2D   dstUR   = { destinationTileRect.right, destinationTileRect.top };
+    dstLL = [destinationImage.inversePixelTransform transform2DPoint:dstLL];
+    dstUR = [destinationImage.inversePixelTransform transform2DPoint:dstUR];
+    [<b>self</b> orderLowerLeft:&amp;dstLL
+           andUpperRight:&amp;dstUR];
+
+    <i>// Intersect the destination tile rect with the overlay&#x27;s (scaled) full image rect</i>
+    CGRect  intersection    = [<b>self</b> intersectionOfLowerLeft1:overlayImgLL
+                                                 upperRight1:overlayImgUR
+                                               andLowerLeft2:dstLL
+                                                 upperRight2:dstUR];
+
+    <i>// If they don&#x27;t intersect, we&#x27;re done</i>
+    <b>if</b> (CGRectIsNull(intersection))
+    {
+        *sourceTileRect = kFxRect_Empty;
+        <b>return</b> <b>YES</b>;
+    }
+
+    <i>// Get the offset of the intersection within the overlay image</i>
+    FxPoint2D   overlayTileLL   = { intersection.origin.x, intersection.origin.y };
+    FxPoint2D   overlayTileUR   = {
+        intersection.origin.x + intersection.size.width,
+        intersection.origin.y + intersection.size.height
+    };
+
+    <i>// Remove the offset</i>
+    overlayTileLL.x -= paramCenterInSource.x;
+    overlayTileLL.y -= paramCenterInSource.y;
+    overlayTileUR.x -= paramCenterInSource.x;
+    overlayTileUR.y -= paramCenterInSource.y;
+
+    <i>// Remove the scale</i>
+    overlayTileLL.x /= params.scale;
+    overlayTileLL.y /= params.scale;
+    overlayTileUR.x /= params.scale;
+    overlayTileUR.y /= params.scale;
+
+    <i>// Convert from image space back to overlay pixel space</i>
+    [<b>self</b> convertLowerLeft:&amp;overlayTileLL
+                upperRight:&amp;overlayTileUR
+      toPixelSpaceForImage:sourceImages [ kImg_Overlay ]];
+
+    sourceTileRect-&gt;left = floor(overlayTileLL.x);
+    sourceTileRect-&gt;bottom = floor(overlayTileLL.y);
+    sourceTileRect-&gt;right = ceil(overlayTileUR.x);
+    sourceTileRect-&gt;top = ceil(overlayTileUR.y);
+
+    <b>return</b> <b>YES</b>;
+}
+
+#pragma mark Scehduling Frames</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxPictureInPicture.m</span><em>36 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)sourceTileRect:(FxRect *)sourceTileRect
+      sourceImageIndex:(NSUInteger)sourceImageIndex
+          sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+   destinationTileRect:(FxRect)destinationTileRect
+      destinationImage:(FxImageTile *)destinationImage
+           pluginCoder:(NSCoder *)pluginCoder
+                atTime:(CMTime)renderTime
+                 error:(<b>NSError</b> * _Nullable *)outError
+{
+    <b>if</b> (sourceImageIndex == kImg_Source)
+    {
+        *sourceTileRect = destinationTileRect;
+        <b>return</b> <b>YES</b>;
+    }
+
+    <i>// Intersect the output tile with the scaled overlay</i>
+    CGRect  overlay = [<b>self</b> overlayRectForSourceImages:sourceImages pluginCoder:pluginCoder];
+    CGRect  tile    = CGRectIntersection(overlay, [destinationImage imageRectForPixelBounds:destinationTileRect]);
+    <b>if</b> (CGRectIsEmpty(tile))
+    {
+        *sourceTileRect = kFxRect_Empty;
+        <b>return</b> <b>YES</b>;
+    }
+
+    <i>// Remove the offset and the scale</i>
+    <b>double</b>  scale   = [pluginCoder decodeDoubleAtIndex:kPIP_Scale];
+    CGRect  image   = sourceImages [ kImg_Overlay ].imageSpaceBounds;
+    tile = CGRectMake(CGRectGetMidX(image) + (tile.origin.x - CGRectGetMidX(overlay)) / scale,
+                      CGRectGetMidY(image) + (tile.origin.y - CGRectGetMidY(overlay)) / scale,
+                      tile.size.width / scale, tile.size.height / scale);
+    *sourceTileRect = [sourceImages [ kImg_Overlay ] pixelBoundsForImageRect:tile];
+
+    <b>return</b> <b>YES</b>;
+}
+
+- (<b>BOOL</b>)render</code></pre></div></div></article>
+<article><h3>Creating the controls</h3><p>Three records replace three creation calls and their error handling.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxPictureInPicture.m</span><em>36 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)addParametersWithError:(<b>NSError</b> * _Nullable * _Nullable)error
+{
+    <b>id</b>&lt;FxParameterCreationAPI_v5&gt;   paramAPI    = [_apiManager apiForProtocol:@protocol(FxParameterCreationAPI_v5)];
+    <b>if</b> (paramAPI == <b>nil</b>)
+    {
+        <b>if</b> (error != <b>nil</b>)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_APIUnavailable
+                                     userInfo:@{ NSLocalizedFailureReasonErrorKey : <q>@"Unable to retrieve parameter creation API"</q> }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    [paramAPI addImageReferenceWithName:<q>@"Image"</q>
+                            parameterID:kPIP_Image
+                         parameterFlags:kFxParameterFlag_DEFAULT];
+
+    [paramAPI addPointParameterWithName:<q>@"Location"</q>
+                            parameterID:kPIP_Location
+                               defaultX:1.0 / 3.0
+                               defaultY:2.0 / 3.0
+                         parameterFlags:kFxParameterFlag_DEFAULT];
+
+    [paramAPI addPercentSliderWithName:<q>@"Scale"</q>
+                           parameterID:kPIP_Scale
+                          defaultValue:0.25
+                          parameterMin:0.0
+                          parameterMax:2.0 / 3.0
+                             sliderMin:0.0
+                             sliderMax:2.0 / 3.0
+                                 delta:0.1
+                        parameterFlags:kFxParameterFlag_DEFAULT];
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxPictureInPicture.metal</span><em>12 lines</em></header><pre tabindex="0"><code><i>/* FxGripShader</i>
+<i>{</i>
+<i>    parameters: [</i>
+<i>        { id: 1, type: &quot;imageref&quot;, name: &quot;Image&quot;, key: &quot;overlayFrame&quot; },</i>
+<i>        { id: 2, type: &quot;point&quot;, name: &quot;Location&quot;, key: &quot;location&quot;,</i>
+<i>          x: 0.3333333333333333, y: 0.6666666666666666 },</i>
+<i>        { id: 3, type: &quot;percent&quot;, name: &quot;Scale&quot;, key: &quot;scale&quot;,</i>
+<i>          default: 0.25, minimum: 0.0, maximum: 0.6666666666666666,</i>
+<i>          slidermin: 0.0, slidermax: 0.6666666666666666, delta: 0.1 },</i>
+<i>    ],</i>
+<i>}</i>
+<i>*/</i></code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Full-frame renders match within 0.0009: no overlay, centered, over a corner, and at half scale.</li></ul></div><div><h2>Differences</h2><ul><li>A tile that cuts through the overlay differs by design. The port’s tile equals the same area of the full frame.</li></ul></div></section>
+<section><h2>Found in Apple’s version</h2><ul><li>A tile that cuts through the overlay does not match the same area of Apple’s own full frame. The overlay stretches at the cut.</li></ul></section>
+</main><footer><a href="FxTemporalBlur.html">FxTemporalBlur</a><a href="FxGradientCheckerboard.html">FxGradientCheckerboard</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

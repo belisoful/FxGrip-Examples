@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fx3DBox: Apple to FxGrip</title>
+<meta name="description" content="Draws a colored box with the host’s layer, view, and projection matrices. The box, its shader, and the draw call remain. The device cache and the matrix bookkeeping are gone.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html" aria-current=page>3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx3DBox</h1><p class="lede">Draws a colored box with the host’s layer, view, and projection matrices. The box, its shader, and the draw call remain. The device cache and the matrix bookkeeping are gone.</p><p class="big"><span>992</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>281</strong> lines of plug-in code</p><p class="small">The diff adds 67 lines and removes 774, project settings included.</p></div><figure class="cmp"><img src="images/Fx3DBox.webp" alt="A colored box in perspective on black" width="640" height="360"></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx3DBox<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:28.29%"></s></div><div class="num" role="cell"><span>403</span> <em>114</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Metal<wbr>Device<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:96.53%"></s><s class="g" style="--from:96.53%;width:0.00%"></s></div><div class="num" role="cell"><span>389</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Metal<wbr>Device<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:7.94%"></s><s class="g" style="--from:7.94%;width:0.00%"></s></div><div class="num" role="cell"><span>32</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx3DBox<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.47%"></s><s class="g" style="--from:3.47%;width:3.23%"></s></div><div class="num" role="cell"><span>14</span> <em>13</em></div></div></div><p class="small">Same length in both: BoxVertices.h, TileableRemoteBrightness.metal, TileableRemoteBrightnessShaderTypes.h, main.m.</p></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 5 of the 8.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="g"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="a"><strong>renderDestinationImage</strong><span>Render a tile</span></li><li class="a"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>Saving the matrices</h3><p>One call encodes the three matrices. Three calls read them back.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>Fx3DBox.m</span><em>134 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)pluginState:(NSData**)pluginState
+             atTime:(CMTime)renderTime
+            quality:(FxQuality)qualityLevel
+              error:(<b>NSError</b>**)error
+{
+    <b>BOOL</b>    succeeded = <b>NO</b>;
+    <b>id</b>&lt;Fx3DAPI_v5&gt;  threeDAPI   = [_apiManager apiForProtocol:@protocol(Fx3DAPI_v5)];
+    <b>if</b> (threeDAPI != <b>nil</b>)
+    {
+        NSMutableData* mutableState = [NSMutableData data];
+        FxMatrix44* modelMatrix = [threeDAPI layerMatrixAtTime:renderTime
+                                                         error:error];
+        <b>if</b> (modelMatrix == <b>nil</b>)
+        {
+            NSLog(<q>@"Unable to get model matrix due to error: %@"</q>, *error);
+            <b>return</b> <b>NO</b>;
+        }
+        Matrix44Data*   modelData   = [modelMatrix matrix];
+        FxMatrix44* viewMatrix = [threeDAPI viewMatrixAtTime:renderTime
+                                                       error:error];
+        <b>if</b> (viewMatrix == <b>nil</b>)
+        {
+            NSLog(<q>@"Unable to get view matrix due to error: %@"</q>, *error);
+            <b>return</b> <b>NO</b>;
+        }
+
+        FxMatrix44* projectionMatrix = [threeDAPI metalProjectionMatrixAtTime:renderTime
+                                                                        error:error];
+        <b>if</b> (projectionMatrix == <b>nil</b>)
+        {
+            NSLog (<q>@"Unable to get projection matrix due to error: %@"</q>, *error);
+            <b>return</b> <b>NO</b>;
+        }
+
+        [mutableState appendBytes:modelData
+                           length:sizeof(Matrix44Data)];
+        [mutableState appendBytes:[viewMatrix matrix]
+                           length:sizeof(Matrix44Data)];
+        [mutableState appendBytes:[projectionMatrix matrix]
+                           length:sizeof(Matrix44Data)];
+
+        *pluginState = mutableState;
+        <b>if</b> (*pluginState != <b>nil</b>)
+        {
+            succeeded = <b>YES</b>;
+        }
+        <b>else</b>
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_ThirdPartyDeveloperStart + 19
+                                     userInfo:@{
+                                                NSLocalizedDescriptionKey :
+                                                    <q>@"pluginState is nil."</q> }];
+            succeeded = <b>NO</b>;
+        }
+    }
+    <b>else</b>
+    {
+        <b>if</b> (error != NULL)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_ThirdPartyDeveloperStart + 20
+                                     userInfo:@{
+                                                NSLocalizedDescriptionKey :
+                                                    <q>@"Unable to retrieve Fx3DAPI_v5 in \
+                                                    [Fx3DBox pluginStateAtTime:]"</q> }];
+        }
+        succeeded = <b>NO</b>;
+    }
+
+    <b>return</b> succeeded;
+}
+
+<i>//---------------------------------------------------------</i>
+<i>// destinationImageRect:sourceImages:destinationImage:pluginState:atTime:error</i>
+<i>//</i>
+<i>// This method will calculate the rectangular bounds of the output</i>
+<i>// image given the various inputs and plug-in state</i>
+<i>// at the given render time.</i>
+<i>// It will pass in an array of images, the plug-in state</i>
+<i>// returned from your plug-in&#x27;s -pluginStateAtTime:error: method,</i>
+<i>// and the render time.</i>
+<i>//---------------------------------------------------------</i>
+
+- (<b>void</b>)doubleMatrix:(<b>double</b>*)doubleMatrix
+    toFloat4x4Matrix:(simd_float4x4*)floatMatrix;
+{
+    <i>// Transpose while copying</i>
+    <b>for</b> (<b>size_t</b> row = 0; row &lt; 4; row++)
+    {
+        <b>for</b> (<b>size_t</b> col = 0; col &lt; 4; col++)
+        {
+            floatMatrix-&gt;columns [ row ][ col ] = doubleMatrix [ col * 4 + row ];
+        }
+    }
+}
+
+- (<b>void</b>)retrieve:(NSData*)pluginState
+     modelMatrix:(simd_float4x4*)modelMatrix
+      viewMatrix:(simd_float4x4*)viewMatrix
+projectionMatrix:(simd_float4x4*)projectionMatrix
+{
+    <i>// This is where you would access parameter values and other info about the source tile</i>
+    <i>// from the pluginState.</i>
+    <b>double</b>  modelMatrixDouble[16];
+    <b>double</b>  viewMatrixDouble[16];
+    <b>double</b>  projectionMatrixDouble[16];
+    [pluginState getBytes:modelMatrixDouble
+                   length:sizeof(Matrix44Data)];
+    [pluginState getBytes:viewMatrixDouble
+                    range:NSMakeRange(sizeof(Matrix44Data), sizeof(Matrix44Data))];
+    [pluginState getBytes:projectionMatrixDouble
+                    range:NSMakeRange(sizeof(Matrix44Data) * 2, sizeof(Matrix44Data))];
+
+    [<b>self</b> doubleMatrix:modelMatrixDouble
+      toFloat4x4Matrix:modelMatrix];
+
+    [<b>self</b> doubleMatrix:viewMatrixDouble
+      toFloat4x4Matrix:viewMatrix];
+
+    [<b>self</b> doubleMatrix:projectionMatrixDouble
+      toFloat4x4Matrix:projectionMatrix];
+}
+
+<i>//---------------------------------------------------------</i>
+<i>// renderDestinationImage:sourceImages:pluginState:atTime:error:</i>
+<i>//</i>
+<i>// The host will call this method when it wants your plug-in to render an image</i>
+<i>// tile of the output image. It will pass in each of the input tiles needed as well</i>
+<i>// as the plug-in state needed for the calculations. Your plug-in should do all its</i>
+<i>// rendering in this method. It should not attempt to use the FxParameterRetrievalAPI*</i>
+<i>// object as it is invalid at this time. Note that this method will be called on</i>
+<i>// multiple threads at the same time.</i>
+<i>//---------------------------------------------------------</i></code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>Fx3DBox.m</span><em>27 lines</em></header><pre tabindex="0"><code><b>static</b> simd_float4x4 MetalMatrix(Matrix44Data *doubleMatrix)
+{
+    simd_float4x4 floatMatrix;
+    [NSCoder floatMatrix:&amp;floatMatrix fromDoubleMatrix:doubleMatrix];
+    <b>return</b> simd_transpose(floatMatrix);
+}
+
+- (<b>BOOL</b>)pluginCoder:(NSCoder *)coder
+             atTime:(CMTime)renderTime
+            quality:(FxQuality)qualityLevel
+              error:(<b>NSError</b> * _Nullable *)error
+{
+    <b>id</b>&lt;Fx3DAPI_v5&gt;  threeDAPI   = <b>self</b>.apiManager.spaceAPIv5;
+    <b>if</b> (threeDAPI == <b>nil</b>)
+    {
+        <b>if</b> (error != NULL)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_APIUnavailable
+                                     userInfo:@{ NSLocalizedDescriptionKey : <q>@"Unable to retrieve Fx3DAPI_v5"</q> }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+    [coder encodeFx3DAPI:threeDAPI];
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div></div></article>
+<article><h3>Rendering</h3><p>FxGrip’s device cache supplies the queue, the pipeline, and the depth texture. The queue returns to the cache when it leaves scope.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>Fx3DBox.m</span><em>136 lines</em></header><pre tabindex="0"><code>- (<b>void</b>)drawBoxWithEncoder:(<b>id</b>&lt;MTLRenderCommandEncoder&gt;)commandEncoder
+               modelMatrix:(simd_float4x4)modelMatrix
+                viewMatrix:(simd_float4x4)viewMatrix
+          projectionMatrix:(simd_float4x4)projectionMatrix;
+{
+    [commandEncoder setVertexBytes:vertices
+                            length:sizeof(vertices)
+                           atIndex:BVI_Vertices];
+
+    [commandEncoder setVertexBytes:&amp;modelMatrix
+                            length:sizeof(modelMatrix)
+                           atIndex:BVI_ModelMatrix];
+
+    [commandEncoder setVertexBytes:&amp;viewMatrix
+                            length:sizeof(viewMatrix)
+                           atIndex:BVI_ViewMatrix];
+
+    [commandEncoder setVertexBytes:&amp;projectionMatrix
+                            length:sizeof(projectionMatrix)
+                           atIndex:BVI_ProjectionMatrix];
+
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangle
+                       vertexStart:0
+                       vertexCount:sizeof(vertices) / (sizeof(vertices[0]))];
+
+    [commandEncoder endEncoding];
+}
+
+- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
+                  sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+                   pluginState:(NSData *)pluginState
+                        atTime:(CMTime)renderTime
+                         error:(<b>NSError</b> * _Nullable *)outError
+{
+    <b>if</b> ((pluginState == <b>nil</b>) || (destinationImage.ioSurface == <b>nil</b>))
+    {
+        NSDictionary*   userInfo    = @{
+                                        NSLocalizedDescriptionKey : <q>@"Invalid plugin state received from host"</q>
+                                        };
+        <b>if</b> (outError != NULL)
+        {
+            *outError = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                            code:kFxError_InvalidParameter
+                                        userInfo:userInfo];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <i>// This is where you would access parameter values and other info about the source tile</i>
+    <i>// from the pluginState.</i>
+    simd_float4x4 modelMatrix;
+    simd_float4x4 viewMatrix;
+    simd_float4x4 projectionMatrix;
+    [<b>self</b> retrieve:pluginState
+       modelMatrix:&amp;modelMatrix
+        viewMatrix:&amp;viewMatrix
+  projectionMatrix:&amp;projectionMatrix];
+
+    <i>// Set up the Metal rendering environment</i>
+    MetalDeviceCache*  deviceCache     = [MetalDeviceCache deviceCache];
+    MTLPixelFormat     pixelFormat     = [MetalDeviceCache MTLPixelFormatForImageTile:destinationImage];
+    <b>id</b>&lt;MTLCommandQueue&gt; commandQueue   = [deviceCache commandQueueWithRegistryID:destinationImage.deviceRegistryID
+                                                                     pixelFormat:pixelFormat];
+    <b>if</b> (commandQueue == <b>nil</b>)
+    {
+        <b>if</b> (outError != <b>nil</b>)
+        {
+            *outError = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                            code:kFxError_ThirdPartyDeveloperStart + 1
+                                        userInfo:@{ NSLocalizedDescriptionKey :
+                                                        <q>@"Unable to retrieve command queue from device cache"</q>
+                                        }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <b>id</b>&lt;MTLCommandBuffer&gt;    commandBuffer   = [commandQueue commandBuffer];
+    commandBuffer.label = <q>@"Fx3DBox Command Buffer"</q>;
+    [commandBuffer enqueue];
+
+    <b>id</b>&lt;MTLDevice&gt;   <b>device</b>          = [deviceCache deviceWithRegistryID:destinationImage.deviceRegistryID];
+    <b>id</b>&lt;MTLTexture&gt;  outputTexture   = [destinationImage metalTextureForDevice:<b>device</b>];
+
+    MTLRenderPassColorAttachmentDescriptor* colorAttachmentDescriptor   = [[MTLRenderPassColorAttachmentDescriptor alloc] <b>init</b>];
+    colorAttachmentDescriptor.texture = outputTexture;
+    colorAttachmentDescriptor.clearColor = MTLClearColorMake(0.0, 0.0, 0.0, 0.0);
+    colorAttachmentDescriptor.loadAction = MTLLoadActionClear;
+
+    MTLRenderPassDepthAttachmentDescriptor* depthAttachmentDescriptor   = [[MTLRenderPassDepthAttachmentDescriptor alloc] <b>init</b>];
+    depthAttachmentDescriptor.texture = [MetalDeviceCache depthTexture:destinationImage.tilePixelBounds
+                                                             forDevice:<b>device</b>];
+    depthAttachmentDescriptor.clearDepth = 1.0;
+    depthAttachmentDescriptor.loadAction = MTLLoadActionClear;
+    depthAttachmentDescriptor.storeAction = MTLStoreActionStore;
+
+    MTLRenderPassDescriptor*    renderPassDescriptor    = [MTLRenderPassDescriptor renderPassDescriptor];
+    renderPassDescriptor.colorAttachments [ 0 ] = colorAttachmentDescriptor;
+    renderPassDescriptor.depthAttachment = depthAttachmentDescriptor;
+    <b>id</b>&lt;MTLRenderCommandEncoder&gt;   commandEncoder  = [commandBuffer renderCommandEncoderWithDescriptor:renderPassDescriptor];
+    [commandEncoder setCullMode:MTLCullModeBack];
+    [commandEncoder setFrontFacingWinding:MTLWindingClockwise];
+
+    <i>// Rendering</i>
+    <b>float</b>   outputWidth     = (<b>float</b>)(destinationImage.tilePixelBounds.right - destinationImage.tilePixelBounds.left);
+    <b>float</b>   outputHeight    = (<b>float</b>)(destinationImage.tilePixelBounds.top - destinationImage.tilePixelBounds.bottom);
+
+    MTLViewport viewport    = {
+        0, 0, outputWidth, outputHeight, -1.0, 1.0
+    };
+    [commandEncoder setViewport:viewport];
+
+    <b>id</b>&lt;MTLRenderPipelineState&gt;  pipelineState  = [deviceCache pipelineStateWithRegistryID:destinationImage.deviceRegistryID
+                                                                              pixelFormat:pixelFormat];
+    <b>id</b>&lt;MTLDepthStencilState&gt;    depthState  = [deviceCache depthStateWithRegistryID:destinationImage.deviceRegistryID];
+    [commandEncoder setRenderPipelineState:pipelineState];
+    [commandEncoder setDepthStencilState:depthState];
+
+    [<b>self</b> drawBoxWithEncoder:commandEncoder
+                 modelMatrix:modelMatrix
+                  viewMatrix:viewMatrix
+            projectionMatrix:projectionMatrix];
+
+    [commandBuffer commit];
+
+    [commandBuffer waitUntilCompleted];
+
+    [colorAttachmentDescriptor release];
+    [depthAttachmentDescriptor release];
+
+    [deviceCache returnCommandQueueToCache:commandQueue];
+
+    <b>return</b> <b>YES</b>;
+
+}
+
+@end</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>Fx3DBox.m</span><em>44 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
+                  sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+                   pluginCoder:(NSCoder *)pluginCoder
+                        atTime:(CMTime)renderTime
+                         error:(<b>NSError</b> * _Nullable *)outError
+{
+    simd_float4x4 modelMatrix         = MetalMatrix([pluginCoder decodeFx3DModelMatrixData]);
+    simd_float4x4 viewMatrix          = MetalMatrix([pluginCoder decodeFx3DViewMatrixData]);
+    simd_float4x4 projectionMatrix    = MetalMatrix([pluginCoder decodeFx3DProjectionMatrixData]);
+
+    <i>// The queue goes back to the cache when it leaves scope</i>
+    FxGripMTLCommandQueue*      commandQueue    = [FxGripMTLDeviceCache scopedCommandQueueForImageTile:destinationImage];
+    FxGripMTLDeviceCacheItem*   deviceItem      = commandQueue.deviceCacheItem;
+    <b>id</b>&lt;MTLCommandBuffer&gt;        commandBuffer   = [commandQueue commandBuffer];
+    commandBuffer.label = <q>@"Fx3DBox Command Buffer"</q>;
+
+    MTLRenderPassDescriptor*    renderPassDescriptor    = [MTLRenderPassDescriptor renderPassDescriptor];
+    renderPassDescriptor.colorAttachments [ 0 ].texture = destinationImage.metalTexture;
+    renderPassDescriptor.colorAttachments [ 0 ].clearColor = MTLClearColorMake(0.0, 0.0, 0.0, 0.0);
+    renderPassDescriptor.colorAttachments [ 0 ].loadAction = MTLLoadActionClear;
+    renderPassDescriptor.depthAttachment.texture = [FxGripMTLDeviceCache depthTexture:destinationImage.tilePixelBounds
+                                                                            forDevice:deviceItem.gpuDevice];
+    renderPassDescriptor.depthAttachment.loadAction = MTLLoadActionClear;
+
+    <b>id</b>&lt;MTLRenderCommandEncoder&gt;   commandEncoder  = [commandBuffer renderCommandEncoderWithDescriptor:renderPassDescriptor];
+    [commandEncoder setCullMode:MTLCullModeBack];
+    [commandEncoder setFrontFacingWinding:MTLWindingClockwise];
+    [commandEncoder setRenderPipelineState:[deviceItem pipelineStateWithVertexShader:<q>@"vertexShader"</q>
+                                                                      fragmentShader:<q>@"fragmentShader"</q>]];
+    [commandEncoder setDepthStencilState:deviceItem.depthState];
+    [commandEncoder setVertexBytes:vertices length:sizeof(vertices) atIndex:BVI_Vertices];
+    [commandEncoder setVertexBytes:&amp;modelMatrix length:sizeof(modelMatrix) atIndex:BVI_ModelMatrix];
+    [commandEncoder setVertexBytes:&amp;viewMatrix length:sizeof(viewMatrix) atIndex:BVI_ViewMatrix];
+    [commandEncoder setVertexBytes:&amp;projectionMatrix length:sizeof(projectionMatrix) atIndex:BVI_ProjectionMatrix];
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangle
+                       vertexStart:0
+                       vertexCount:sizeof(vertices) / (sizeof(vertices[0]))];
+    [commandEncoder endEncoding];
+
+    [commandBuffer commit];
+    [commandBuffer waitUntilCompleted];
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Float and half-float renders are identical pixel for pixel.</li></ul></div><div><h2>Differences</h2><ul><li>This example subclasses <code>FxGripTileableGenerator</code> and keeps its own Metal shaders. The other nine subclass <code>FxGripShaderEffect</code>.</li></ul></div></section>
+</main><footer><a href="FxTimeCodeGenerator.html">FxTimeCodeGenerator</a><a href="FxBrightness.html">FxBrightness</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

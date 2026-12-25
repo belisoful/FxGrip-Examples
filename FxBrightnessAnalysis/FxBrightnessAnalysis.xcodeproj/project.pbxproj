@@ -1,0 +1,614 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 50;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F0C61F9A0000000000000002 /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0C61F9A0000000000000001 /* FxGrip.framework */; };
+		F0C61F9A0000000000000003 /* FxGrip.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = F0C61F9A0000000000000001 /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A222A19323AD7A54006284A9 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A222A18D23AD7A53006284A9 /* InfoPlist.strings */; };
+		A222A19423AD7A54006284A9 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = A222A18F23AD7A53006284A9 /* MainMenu.xib */; };
+		A222A19523AD7A54006284A9 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = A222A19123AD7A53006284A9 /* Credits.rtf */; };
+		A222A19B23AD7B7F006284A9 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A222A19923AD7B7F006284A9 /* InfoPlist.strings */; };
+		A253D6C8232964F7003F9B28 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A253D6C7232964F7003F9B28 /* Cocoa.framework */; };
+		A253D6CF232964F7003F9B28 /* FxBrightnessAnalysis.pluginkit in Embed PlugIns */ = {isa = PBXBuildFile; fileRef = A253D6CE232964F7003F9B28 /* FxBrightnessAnalysis.pluginkit */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A253D6D3232964F7003F9B28 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A253D6D2232964F7003F9B28 /* Foundation.framework */; };
+		A253D6D5232964F7003F9B28 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A253D6D4232964F7003F9B28 /* AppKit.framework */; };
+		A253D6D7232964F7003F9B28 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A253D6D6232964F7003F9B28 /* Accelerate.framework */; };
+		A253D6F0232964F7003F9B28 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = A253D6EF232964F7003F9B28 /* AppDelegate.m */; };
+		A253D6F2232964F7003F9B28 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = A253D6F1232964F7003F9B28 /* main.m */; };
+		A253D705232964F7003F9B28 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = A253D704232964F7003F9B28 /* main.m */; };
+		A253D72B23296683003F9B28 /* FxBrightnessAnalysis.m in Sources */ = {isa = PBXBuildFile; fileRef = A253D72A23296683003F9B28 /* FxBrightnessAnalysis.m */; };
+		A27783262C2DE31400E0261F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A27783242C2DE31400E0261F /* Localizable.strings */; };
+		A291E76323CCF3E400B1D1B3 /* FxPlug.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A291E76223CCF3E400B1D1B3 /* FxPlug.framework */; };
+		A291E76523CCF3FF00B1D1B3 /* PluginManager.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A291E76423CCF3FF00B1D1B3 /* PluginManager.framework */; };
+		A2DE5C202339858E00000E9B /* FxBrightnessAnalysis.metal in Resources */ = {isa = PBXBuildFile; fileRef = A2DE5C1F2339858E00000E9B /* FxBrightnessAnalysis.metal */; };
+		D6C82492246323F000D9C626 /* FxPlug.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = A291E76223CCF3E400B1D1B3 /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F0164A4A2F7C6F6C00000B0A /* PluginManager.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = A291E76423CCF3FF00B1D1B3 /* PluginManager.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A253D6D0232964F7003F9B28 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A253D6BC232964F7003F9B28 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A253D6CD232964F7003F9B28;
+			remoteInfo = "XPC Service";
+		};
+		A253D6E7232964F7003F9B28 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A253D6BC232964F7003F9B28 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A253D6CD232964F7003F9B28;
+			remoteInfo = "XPC Service";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A253D71D232964F7003F9B28 /* Embed PlugIns */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+			);
+			name = "Embed PlugIns";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A253D721232964F7003F9B28 /* Embed PlugIns */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A253D6CF232964F7003F9B28 /* FxBrightnessAnalysis.pluginkit in Embed PlugIns */,
+			);
+			name = "Embed PlugIns";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6C82491246323E400D9C626 /* Copy Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				F0C61F9A0000000000000003 /* FxGrip.framework in Copy Frameworks */,
+				F0164A4A2F7C6F6C00000B0A /* PluginManager.framework in Copy Frameworks */,
+				D6C82492246323F000D9C626 /* FxPlug.framework in Copy Frameworks */,
+			);
+			name = "Copy Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		F0C61F9A0000000000000001 /* FxGrip.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FxGrip.framework; path = ../Frameworks/FxGrip.framework; sourceTree = SOURCE_ROOT; };
+		3515C1EB2466C39D0038C4DA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = "Wrapper Application/Base.lproj/MainMenu.xib"; sourceTree = "<group>"; };
+		A222A18E23AD7A53006284A9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "Wrapper Application/en.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A222A19223AD7A53006284A9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = en; path = "Wrapper Application/en.lproj/Credits.rtf"; sourceTree = "<group>"; };
+		A222A19A23AD7B7F006284A9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = PlugIn/en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A253D6C4232964F7003F9B28 /* FxBrightnessAnalysis.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FxBrightnessAnalysis.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A253D6C7232964F7003F9B28 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		A253D6CE232964F7003F9B28 /* FxBrightnessAnalysis.pluginkit */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FxBrightnessAnalysis.pluginkit; sourceTree = BUILT_PRODUCTS_DIR; };
+		A253D6D2232964F7003F9B28 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		A253D6D4232964F7003F9B28 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		A253D6D6232964F7003F9B28 /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
+		A253D6ED232964F7003F9B28 /* Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Prefix.pch; path = "Wrapper Application/Prefix.pch"; sourceTree = "<group>"; };
+		A253D6EE232964F7003F9B28 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = "Wrapper Application/AppDelegate.h"; sourceTree = "<group>"; };
+		A253D6EF232964F7003F9B28 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = "Wrapper Application/AppDelegate.m"; sourceTree = "<group>"; };
+		A253D6F1232964F7003F9B28 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = "Wrapper Application/main.m"; sourceTree = "<group>"; };
+		A253D6F3232964F7003F9B28 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = "Wrapper Application/Info.plist"; sourceTree = "<group>"; };
+		A253D6FD232964F7003F9B28 /* SandboxEntitlements.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = SandboxEntitlements.entitlements; path = "Wrapper Application/SandboxEntitlements.entitlements"; sourceTree = "<group>"; };
+		A253D700232964F7003F9B28 /* Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Prefix.pch; path = PlugIn/Prefix.pch; sourceTree = "<group>"; };
+		A253D704232964F7003F9B28 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = PlugIn/main.m; sourceTree = "<group>"; };
+		A253D706232964F7003F9B28 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = PlugIn/Info.plist; sourceTree = "<group>"; };
+		A253D72923296683003F9B28 /* FxBrightnessAnalysis.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = FxBrightnessAnalysis.h; path = PlugIn/FxBrightnessAnalysis.h; sourceTree = "<group>"; };
+		A253D72A23296683003F9B28 /* FxBrightnessAnalysis.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = FxBrightnessAnalysis.m; path = PlugIn/FxBrightnessAnalysis.m; sourceTree = "<group>"; };
+		A27783252C2DE31400E0261F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = PlugIn/en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A291E76223CCF3E400B1D1B3 /* FxPlug.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FxPlug.framework; path = /Library/Developer/Frameworks/FxPlug.framework; sourceTree = "<absolute>"; };
+		A291E76423CCF3FF00B1D1B3 /* PluginManager.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PluginManager.framework; path = /Library/Developer/Frameworks/PluginManager.framework; sourceTree = "<absolute>"; };
+		A2DE5C1F2339858E00000E9B /* FxBrightnessAnalysis.metal */ = {isa = PBXFileReference; lastKnownFileType = text; name = FxBrightnessAnalysis.metal; path = PlugIn/FxBrightnessAnalysis.metal; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A253D6C1232964F7003F9B28 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A253D6C8232964F7003F9B28 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A253D6CA232964F7003F9B28 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0C61F9A0000000000000002 /* FxGrip.framework in Frameworks */,
+				A291E76523CCF3FF00B1D1B3 /* PluginManager.framework in Frameworks */,
+				A291E76323CCF3E400B1D1B3 /* FxPlug.framework in Frameworks */,
+				A253D6D7232964F7003F9B28 /* Accelerate.framework in Frameworks */,
+				A253D6D3232964F7003F9B28 /* Foundation.framework in Frameworks */,
+				A253D6D5232964F7003F9B28 /* AppKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A253D6BB232964F7003F9B28 = {
+			isa = PBXGroup;
+			children = (
+				A253D6EB232964F7003F9B28 /* FxBrightnessAnalysis */,
+				A253D6C6232964F7003F9B28 /* Frameworks */,
+				A253D6C5232964F7003F9B28 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A253D6C5232964F7003F9B28 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A253D6C4232964F7003F9B28 /* FxBrightnessAnalysis.app */,
+				A253D6CE232964F7003F9B28 /* FxBrightnessAnalysis.pluginkit */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A253D6C6232964F7003F9B28 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A291E76423CCF3FF00B1D1B3 /* PluginManager.framework */,
+				F0C61F9A0000000000000001 /* FxGrip.framework */,
+				A291E76223CCF3E400B1D1B3 /* FxPlug.framework */,
+				A253D6C7232964F7003F9B28 /* Cocoa.framework */,
+				A253D6D2232964F7003F9B28 /* Foundation.framework */,
+				A253D6D4232964F7003F9B28 /* AppKit.framework */,
+				A253D6D6232964F7003F9B28 /* Accelerate.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A253D6EB232964F7003F9B28 /* FxBrightnessAnalysis */ = {
+			isa = PBXGroup;
+			children = (
+				A253D6EC232964F7003F9B28 /* Wrapper Application */,
+				A253D6FF232964F7003F9B28 /* XPC Service */,
+			);
+			path = FxBrightnessAnalysis;
+			sourceTree = "<group>";
+		};
+		A253D6EC232964F7003F9B28 /* Wrapper Application */ = {
+			isa = PBXGroup;
+			children = (
+				A253D6ED232964F7003F9B28 /* Prefix.pch */,
+				A253D6EE232964F7003F9B28 /* AppDelegate.h */,
+				A253D6EF232964F7003F9B28 /* AppDelegate.m */,
+				A253D6F1232964F7003F9B28 /* main.m */,
+				A253D6F3232964F7003F9B28 /* Info.plist */,
+				A222A19123AD7A53006284A9 /* Credits.rtf */,
+				A222A18D23AD7A53006284A9 /* InfoPlist.strings */,
+				A222A18F23AD7A53006284A9 /* MainMenu.xib */,
+				A253D6FD232964F7003F9B28 /* SandboxEntitlements.entitlements */,
+			);
+			name = "Wrapper Application";
+			sourceTree = "<group>";
+		};
+		A253D6FF232964F7003F9B28 /* XPC Service */ = {
+			isa = PBXGroup;
+			children = (
+				A253D700232964F7003F9B28 /* Prefix.pch */,
+				A253D704232964F7003F9B28 /* main.m */,
+				A253D706232964F7003F9B28 /* Info.plist */,
+				A222A19923AD7B7F006284A9 /* InfoPlist.strings */,
+				A27783242C2DE31400E0261F /* Localizable.strings */,
+				A253D72923296683003F9B28 /* FxBrightnessAnalysis.h */,
+				A253D72A23296683003F9B28 /* FxBrightnessAnalysis.m */,
+				A2DE5C1F2339858E00000E9B /* FxBrightnessAnalysis.metal */,
+			);
+			name = "XPC Service";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A253D6C3232964F7003F9B28 /* Wrapper Application */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A253D722232964F7003F9B28 /* Build configuration list for PBXNativeTarget "Wrapper Application" */;
+			buildPhases = (
+				A253D6C0232964F7003F9B28 /* Sources */,
+				A253D6C1232964F7003F9B28 /* Frameworks */,
+				A253D6C2232964F7003F9B28 /* Resources */,
+				A253D721232964F7003F9B28 /* Embed PlugIns */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A253D6D1232964F7003F9B28 /* PBXTargetDependency */,
+				A253D6E8232964F7003F9B28 /* PBXTargetDependency */,
+			);
+			name = "Wrapper Application";
+			productName = "Wrapper Application";
+			productReference = A253D6C4232964F7003F9B28 /* FxBrightnessAnalysis.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A253D6CD232964F7003F9B28 /* XPC Service */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A253D71E232964F7003F9B28 /* Build configuration list for PBXNativeTarget "XPC Service" */;
+			buildPhases = (
+				A253D6C9232964F7003F9B28 /* Sources */,
+				A253D6CA232964F7003F9B28 /* Frameworks */,
+				A253D6CB232964F7003F9B28 /* Resources */,
+				A253D71D232964F7003F9B28 /* Embed PlugIns */,
+				D6C82491246323E400D9C626 /* Copy Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "XPC Service";
+			productName = "XPC Service";
+			productReference = A253D6CE232964F7003F9B28 /* FxBrightnessAnalysis.pluginkit */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A253D6BC232964F7003F9B28 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1030;
+				ORGANIZATIONNAME = Example;
+				TargetAttributes = {
+					A253D6C3232964F7003F9B28 = {
+						CreatedOnToolsVersion = 10.3;
+					};
+					A253D6CD232964F7003F9B28 = {
+						CreatedOnToolsVersion = 10.3;
+					};
+				};
+			};
+			buildConfigurationList = A253D6BF232964F7003F9B28 /* Build configuration list for PBXProject "FxBrightnessAnalysis" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A253D6BB232964F7003F9B28;
+			productRefGroup = A253D6C5232964F7003F9B28 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A253D6C3232964F7003F9B28 /* Wrapper Application */,
+				A253D6CD232964F7003F9B28 /* XPC Service */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A253D6C2232964F7003F9B28 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A222A19323AD7A54006284A9 /* InfoPlist.strings in Resources */,
+				A222A19423AD7A54006284A9 /* MainMenu.xib in Resources */,
+				A222A19523AD7A54006284A9 /* Credits.rtf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A253D6CB232964F7003F9B28 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2DE5C202339858E00000E9B /* FxBrightnessAnalysis.metal in Resources */,
+				A222A19B23AD7B7F006284A9 /* InfoPlist.strings in Resources */,
+				A27783262C2DE31400E0261F /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A253D6C0232964F7003F9B28 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A253D6F2232964F7003F9B28 /* main.m in Sources */,
+				A253D6F0232964F7003F9B28 /* AppDelegate.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A253D6C9232964F7003F9B28 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A253D705232964F7003F9B28 /* main.m in Sources */,
+				A253D72B23296683003F9B28 /* FxBrightnessAnalysis.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A253D6D1232964F7003F9B28 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A253D6CD232964F7003F9B28 /* XPC Service */;
+			targetProxy = A253D6D0232964F7003F9B28 /* PBXContainerItemProxy */;
+		};
+		A253D6E8232964F7003F9B28 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A253D6CD232964F7003F9B28 /* XPC Service */;
+			targetProxy = A253D6E7232964F7003F9B28 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A222A18D23AD7A53006284A9 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A222A18E23AD7A53006284A9 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A222A18F23AD7A53006284A9 /* MainMenu.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				3515C1EB2466C39D0038C4DA /* Base */,
+			);
+			name = MainMenu.xib;
+			sourceTree = "<group>";
+		};
+		A222A19123AD7A53006284A9 /* Credits.rtf */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A222A19223AD7A53006284A9 /* en */,
+			);
+			name = Credits.rtf;
+			sourceTree = "<group>";
+		};
+		A222A19923AD7B7F006284A9 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A222A19A23AD7B7F006284A9 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A27783242C2DE31400E0261F /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A27783252C2DE31400E0261F /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		A253D718232964F7003F9B28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADDITIONAL_SDKS = /Library/Developer/SDKs/FxPlug.sdk;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../Frameworks",
+					/Library/Frameworks,
+					"$(inherited)",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		A253D719232964F7003F9B28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADDITIONAL_SDKS = /Library/Developer/SDKs/FxPlug.sdk;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../Frameworks",
+					/Library/Frameworks,
+					"$(inherited)",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A253D71F232964F7003F9B28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = FxBrightnessAnalysis/PlugIn/Prefix.pch;
+				INFOPLIST_FILE = FxBrightnessAnalysis/PlugIn/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				PRODUCT_BUNDLE_IDENTIFIER = FxBrightnessAnalysis;
+				PRODUCT_NAME = FxBrightnessAnalysis;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Debug;
+		};
+		A253D720232964F7003F9B28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = FxBrightnessAnalysis/PlugIn/Prefix.pch;
+				INFOPLIST_FILE = FxBrightnessAnalysis/PlugIn/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				PRODUCT_BUNDLE_IDENTIFIER = FxBrightnessAnalysis;
+				PRODUCT_NAME = FxBrightnessAnalysis;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Release;
+		};
+		A253D723232964F7003F9B28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "FxBrightnessAnalysis/Wrapper Application/SandboxEntitlements.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "FxBrightnessAnalysis/Wrapper Application/Prefix.pch";
+				INFOPLIST_FILE = "FxBrightnessAnalysis/Wrapper Application/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = FxBrightnessAnalysis;
+				PRODUCT_NAME = FxBrightnessAnalysis;
+			};
+			name = Debug;
+		};
+		A253D724232964F7003F9B28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "FxBrightnessAnalysis/Wrapper Application/SandboxEntitlements.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "FxBrightnessAnalysis/Wrapper Application/Prefix.pch";
+				INFOPLIST_FILE = "FxBrightnessAnalysis/Wrapper Application/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = FxBrightnessAnalysis;
+				PRODUCT_NAME = FxBrightnessAnalysis;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A253D6BF232964F7003F9B28 /* Build configuration list for PBXProject "FxBrightnessAnalysis" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A253D718232964F7003F9B28 /* Debug */,
+				A253D719232964F7003F9B28 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A253D71E232964F7003F9B28 /* Build configuration list for PBXNativeTarget "XPC Service" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A253D71F232964F7003F9B28 /* Debug */,
+				A253D720232964F7003F9B28 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A253D722232964F7003F9B28 /* Build configuration list for PBXNativeTarget "Wrapper Application" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A253D723232964F7003F9B28 /* Debug */,
+				A253D724232964F7003F9B28 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A253D6BC232964F7003F9B28 /* Project object */;
+}

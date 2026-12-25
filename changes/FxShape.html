@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxShape: Apple to FxGrip</title>
+<meta name="description" content="Draws a rectangle and a circle that you move with on-screen controls. Two FxGrip parts, each bound to its parameters, replace the control’s drawing, hit testing, and dragging.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html" aria-current=page>Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx<wbr>Shape</h1><p class="lede">Draws a rectangle and a circle that you move with on-screen controls. Two FxGrip parts, each bound to its parameters, replace the control’s drawing, hit testing, and dragging.</p><p class="big"><span>2,168</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>245</strong> lines of plug-in code</p><p class="small">The diff adds 117 lines and removes 2,046, project settings included.</p></div><figure class="cmp"><img src="images/FxShape.webp" alt="With shapes" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with With shapes"><span class="t l">Source</span><span class="t r">With shapes</span></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Shape<wbr>OSC.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:5.27%"></s></div><div class="num" role="cell"><span>702</span> <em>37</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Shape<wbr>Plug<wbr>In<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:96.15%"></s><s class="g" style="--from:96.15%;width:15.24%"></s></div><div class="num" role="cell"><span>675</span> <em>107</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:63.25%"></s><s class="g" style="--from:63.25%;width:0.00%"></s></div><div class="num" role="cell"><span>444</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Sample<wbr>Image<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:11.82%"></s><s class="g" style="--from:11.82%;width:0.00%"></s></div><div class="num" role="cell"><span>83</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Shape<wbr>OSC.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:10.40%"></s><s class="g" style="--from:10.40%;width:0.00%"></s></div><div class="num" role="cell"><span>73</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Shape<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:7.98%"></s><s class="g" style="--from:7.98%;width:0.00%"></s></div><div class="num" role="cell"><span>56</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Shape<wbr>Shader<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:6.13%"></s><s class="g" style="--from:6.13%;width:7.55%"></s></div><div class="num" role="cell"><span>43</span> <em>53</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:4.56%"></s><s class="g" style="--from:4.56%;width:0.00%"></s></div><div class="num" role="cell"><span>32</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Shape<wbr>Plug<wbr>In<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.85%"></s><s class="g" style="--from:3.85%;width:3.13%"></s></div><div class="num" role="cell"><span>27</span> <em>22</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Shape<wbr>OSC.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:2.85%"></s><s class="g" style="--from:2.85%;width:1.85%"></s></div><div class="num" role="cell"><span>20</span> <em>13</em></div></div></div><p class="small">Same length in both: Prefix.pch, main.m.</p></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 8 of the 11.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="g"><strong>drawOSC</strong><span>Draw the on-screen control</span></li><li class="g"><strong>hitTestOSC</strong><span>Hit-test the control</span></li><li class="g"><strong>mouseDragged</strong><span>Drag the control</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="a"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="a"><strong>renderDestinationImage</strong><span>Render a tile</span></li></ul></div></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>The on-screen control</h3><p>Naming the parameters is enough. FxGrip draws each part, finds the one under the mouse, and writes the parameters during a drag.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxShapeOSC.m</span><em>298 lines</em></header><pre tabindex="0"><code>- (<b>void</b>)drawRectangleWithImageSize:(NSSize)imageSize
+                   commandEncoder:(<b>id</b>&lt;MTLRenderCommandEncoder&gt;)commandEncoder
+                       activePart:(NSInteger)activePart
+                           atTime:(CMTime)time;
+{
+    <b>double</b>  destImageWidth  = imageSize.width;
+    <b>double</b>  destImageHeight = imageSize.height;
+    <i>// Get the rectangle&#x27;s lower left and upper right coordinates</i>
+    CGPoint ll  = { 0.0, 0.0 };
+    CGPoint ur  = { 0.0, 0.0 };
+    <b>id</b>&lt;FxParameterRetrievalAPI_v6&gt;  paramAPI    = [apiManager apiForProtocol:@protocol(FxParameterRetrievalAPI_v6)];
+    [paramAPI getXValue:&amp;ll.x
+                 YValue:&amp;ll.y
+          fromParameter:kLowerLeftID
+                 atTime:time];
+    [paramAPI getXValue:&amp;ur.x
+                 YValue:&amp;ur.y
+          fromParameter:kUpperRightID
+                 atTime:time];
+
+    <i>// Convert from object to canvas space</i>
+    <b>id</b>&lt;FxOnScreenControlAPI_v4&gt; oscAPI  = [apiManager apiForProtocol:@protocol(FxOnScreenControlAPI_v4)];
+    CGPoint canvasLL    = { 0.0, 0.0 };
+    CGPoint canvasUR    = { 0.0, 0.0 };
+    CGPoint canvasLR    = { 0.0, 0.0 };
+    CGPoint canvasUL    = { 0.0, 0.0 };
+    [oscAPI convertPointFromSpace:kFxDrawingCoordinates_OBJECT
+                            fromX:ll.x
+                            fromY:ll.y
+                          toSpace:kFxDrawingCoordinates_CANVAS
+                              toX:&amp;canvasLL.x
+                              toY:&amp;canvasLL.y];
+
+    [oscAPI convertPointFromSpace:kFxDrawingCoordinates_OBJECT
+                            fromX:ur.x
+                            fromY:ur.y
+                          toSpace:kFxDrawingCoordinates_CANVAS
+                              toX:&amp;canvasUR.x
+                              toY:&amp;canvasUR.y];
+    [oscAPI convertPointFromSpace:kFxDrawingCoordinates_OBJECT
+                            fromX:ll.x
+                            fromY:ur.y
+                          toSpace:kFxDrawingCoordinates_CANVAS
+                              toX:&amp;canvasUL.x
+                              toY:&amp;canvasUL.y];
+
+    [oscAPI convertPointFromSpace:kFxDrawingCoordinates_OBJECT
+                            fromX:ur.x
+                            fromY:ll.y
+                          toSpace:kFxDrawingCoordinates_CANVAS
+                              toX:&amp;canvasLR.x
+                              toY:&amp;canvasLR.y];
+
+    <i>// Flip the Y since Metal is Y-down</i>
+    canvasLL.y = destImageHeight - canvasLL.y;
+    canvasUR.y = destImageHeight - canvasUR.y;
+    canvasUL.y = destImageHeight - canvasUL.y;
+    canvasLR.y = destImageHeight - canvasLR.y;
+
+    <i>// The vertex shader has everything centered at the origin, so subtract off half the width</i>
+    <i>// and height</i>
+    canvasLL.x -= destImageWidth / 2.0;
+    canvasLL.y -= destImageHeight / 2.0;
+    canvasUR.x -= destImageWidth / 2.0;
+    canvasUR.y -= destImageHeight / 2.0;
+    canvasUL.x -= destImageWidth / 2.0;
+    canvasUL.y -= destImageHeight / 2.0;
+    canvasLR.x -= destImageWidth / 2.0;
+    canvasLR.y -= destImageHeight / 2.0;
+
+    <i>// Make vertices to send to the vertex shader</i>
+    Vertex2D    vertices[4] = {
+        { { canvasLR.x, canvasLR.y }, { 1.0, 0.0 } },
+        { { canvasLL.x, canvasLL.y }, { 0.0, 0.0 } },
+        { { canvasUR.x, canvasUR.y }, { 1.0, 1.0 } },
+        { { canvasUL.x, canvasUL.y }, { 0.0, 1.0 } }
+    };
+
+    simd_uint2  viewportSize = {
+        (unsigned <b>int</b>)(destImageWidth),
+        (unsigned <b>int</b>)(destImageHeight)
+    };
+
+    <i>// Draw the inner rectangle</i>
+    [commandEncoder setVertexBytes:vertices
+                            length:sizeof(vertices)
+                           atIndex:FSVI_Vertices];
+
+    [commandEncoder setVertexBytes:&amp;viewportSize
+                            length:sizeof(viewportSize)
+                           atIndex:FSVI_ViewportSize];
+
+    <b>if</b> (activePart == kFSPart_Rectangle)
+    {
+        [commandEncoder setFragmentBytes:&amp;kSelectedColor
+                                  length:sizeof(kSelectedColor)
+                                 atIndex:FSFI_DrawColor];
+    }
+    <b>else</b>
+    {
+        [commandEncoder setFragmentBytes:&amp;kUnselectedColor
+                                  length:sizeof(kUnselectedColor)
+                                 atIndex:FSFI_DrawColor];
+    }
+
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangleStrip
+                       vertexStart:0
+                       vertexCount:4];
+
+    <i>// Draw the outline of the rectangle</i>
+
+    <i>// Shadow first</i>
+    Vertex2D    shadowVertices[] = {
+        { { canvasLL.x + 1.0, canvasLL.y + 1.0 }, { 0.0, 0.0 } },
+        { { canvasLR.x + 1.0, canvasLR.y + 1.0 }, { 1.0, 0.0 } },
+        { { canvasUR.x + 1.0, canvasUR.y + 1.0 }, { 1.0, 1.0 } },
+        { { canvasUL.x + 1.0, canvasUL.y + 1.0 }, { 0.0, 1.0 } },
+        { { canvasLL.x + 1.0, canvasLL.y + 1.0 }, { 0.0, 0.0 } },
+    };
+
+    [commandEncoder setVertexBytes:shadowVertices
+                            length:sizeof(shadowVertices)
+                           atIndex:FSVI_Vertices];
+
+    [commandEncoder setVertexBytes:&amp;viewportSize
+                            length:sizeof(viewportSize)
+                           atIndex:FSVI_ViewportSize];
+
+    [commandEncoder setFragmentBytes:&amp;kShadowColor
+                              length:sizeof(kShadowColor)
+                             atIndex:FSFI_DrawColor];
+
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeLineStrip
+                       vertexStart:0
+                       vertexCount:5];
+
+    <i>// Regular outline</i>
+    Vertex2D    outlineVertices[] = {
+        { { canvasLL.x, canvasLL.y }, { 0.0, 0.0 } },
+        { { canvasLR.x, canvasLR.y }, { 1.0, 0.0 } },
+        { { canvasUR.x, canvasUR.y }, { 1.0, 1.0 } },
+        { { canvasUL.x, canvasUL.y }, { 0.0, 1.0 } },
+        { { canvasLL.x, canvasLL.y }, { 0.0, 0.0 } },
+    };
+
+    [commandEncoder setVertexBytes:outlineVertices
+                            length:sizeof(outlineVertices)
+                           atIndex:FSVI_Vertices];
+
+    [commandEncoder setVertexBytes:&amp;viewportSize
+                            length:sizeof(viewportSize)
+                           atIndex:FSVI_ViewportSize];
+
+    [commandEncoder setFragmentBytes:&amp;kOutlineColor
+                              length:sizeof(kOutlineColor)
+                             atIndex:FSFI_DrawColor];
+
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeLineStrip
+                       vertexStart:0
+                       vertexCount:5];
+
+}
+
+- (<b>void</b>)hitTestOSCAtMousePositionX:(<b>double</b>)mousePositionX
+                    mousePositionY:(<b>double</b>)mousePositionY
+                        activePart:(NSInteger*)activePart
+                            atTime:(CMTime)time;
+{
+    <b>id</b>&lt;FxOnScreenControlAPI_v4&gt;    oscAPI  = [apiManager apiForProtocol:@protocol(FxOnScreenControlAPI_v4)];
+    CGPoint objectPosition  = { 0.0, 0.0 };
+    [oscAPI convertPointFromSpace:kFxDrawingCoordinates_CANVAS
+                            fromX:mousePositionX
+                            fromY:mousePositionY
+                          toSpace:kFxDrawingCoordinates_OBJECT
+                              toX:&amp;objectPosition.x
+                              toY:&amp;objectPosition.y];
+
+    <b>id</b>&lt;FxParameterRetrievalAPI_v6&gt;  paramAPI    = [apiManager apiForProtocol:@protocol(FxParameterRetrievalAPI_v6)];
+    CGPoint ll  = { 0.0, 0.0 };
+    CGPoint ur  = { 0.0, 0.0 };
+    CGPoint cc  = { 0.0, 0.0 };
+    <b>double</b>  circleRadius    = 0.0;
+    [paramAPI getXValue:&amp;ll.x
+                 YValue:&amp;ll.y
+          fromParameter:kLowerLeftID
+                 atTime:time];
+
+    [paramAPI getXValue:&amp;ur.x
+                 YValue:&amp;ur.y
+          fromParameter:kUpperRightID
+                 atTime:time];
+
+    [paramAPI getXValue:&amp;cc.x
+                 YValue:&amp;cc.y
+          fromParameter:kCircleCenter
+                 atTime:time];
+
+    [paramAPI getFloatValue:&amp;circleRadius
+              fromParameter:kCircleRadius
+                     atTime:time];
+
+    NSRect  inputBounds = [oscAPI inputBounds];
+
+    *activePart = 0;
+    <b>if</b> ((ll.x &lt;= objectPosition.x) &amp;&amp; (objectPosition.x &lt;= ur.x) &amp;&amp;
+        (ll.y &lt;= objectPosition.y) &amp;&amp; (objectPosition.y &lt;= ur.y))
+    {
+        *activePart = kFSPart_Rectangle;
+    }
+    <b>else</b>
+    {
+        <b>double</b>  objectRadius = circleRadius / inputBounds.size.width;
+
+        CGPoint delta   = {
+            objectPosition.x - cc.x,
+            (objectPosition.y - cc.y) * inputBounds.size.height / inputBounds.size.width
+        };
+        <b>double</b>  dist    = sqrt(delta.x * delta.x + delta.y * delta.y);
+        <b>if</b> (dist &lt; objectRadius)
+        {
+            *activePart = kFSPart_Circle;
+        }
+    }
+}
+
+#pragma mark -
+#pragma mark Key Events
+
+- (<b>void</b>)mouseDraggedAtPositionX:(<b>double</b>)mousePositionX
+                      positionY:(<b>double</b>)mousePositionY
+                     activePart:(NSInteger)activePart
+                      modifiers:(FxModifierKeys)modifiers
+                    forceUpdate:(<b>BOOL</b> *)forceUpdate
+                         atTime:(CMTime)time
+{
+    <b>id</b>&lt;FxOnScreenControlAPI_v4&gt; oscAPI  = [apiManager apiForProtocol:@protocol(FxOnScreenControlAPI_v4)];
+    CGPoint objectPos = { 0.0, 0.0 };
+    [oscAPI convertPointFromSpace:kFxDrawingCoordinates_CANVAS
+                            fromX:mousePositionX
+                            fromY:mousePositionY
+                          toSpace:kFxDrawingCoordinates_OBJECT
+                              toX:&amp;objectPos.x
+                              toY:&amp;objectPos.y];
+
+    [lastPositionLock lock];
+    CGPoint delta   = { objectPos.x - lastObjectPosition.x, objectPos.y - lastObjectPosition.y };
+    lastObjectPosition = objectPos;
+    [lastPositionLock unlock];
+
+    <b>id</b>&lt;FxParameterSettingAPI_v5&gt;    paramSetAPI = [apiManager apiForProtocol:@protocol(FxParameterSettingAPI_v5)];
+    <b>id</b>&lt;FxParameterRetrievalAPI_v6&gt;  paramGetAPI = [apiManager apiForProtocol:@protocol(FxParameterRetrievalAPI_v6)];
+
+    <b>if</b> (activePart == kFSPart_Rectangle)
+    {
+        CGPoint ll  = { 0.0, 0.0 };
+        CGPoint ur  = { 0.0, 0.0 };
+        [paramGetAPI getXValue:&amp;ll.x
+                        YValue:&amp;ll.y
+                 fromParameter:kLowerLeftID
+                        atTime:time];
+        [paramGetAPI getXValue:&amp;ur.x
+                        YValue:&amp;ur.y
+                 fromParameter:kUpperRightID
+                        atTime:time];
+
+        ll.x += delta.x;
+        ll.y += delta.y;
+        ur.x += delta.x;
+        ur.y += delta.y;
+
+        [paramSetAPI setXValue:ll.x
+                        YValue:ll.y
+                   toParameter:kLowerLeftID
+                        atTime:time];
+        [paramSetAPI setXValue:ur.x
+                        YValue:ur.y
+                   toParameter:kUpperRightID
+                        atTime:time];
+    }
+    <b>else</b> <b>if</b> (activePart == kFSPart_Circle)
+    {
+        CGPoint cc  = { 0.0, 0.0 };
+        [paramGetAPI getXValue:&amp;cc.x
+                        YValue:&amp;cc.y
+                 fromParameter:kCircleCenter
+                        atTime:time];
+
+        cc.x += delta.x;
+        cc.y += delta.y;
+
+        [paramSetAPI setXValue:cc.x
+                        YValue:cc.y
+                   toParameter:kCircleCenter
+                        atTime:time];
+    }
+
+    *forceUpdate = <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxShapeOSC.m</span><em>17 lines</em></header><pre tabindex="0"><code>- (instancetype)initWithAPIManager:(<b>id</b>&lt;PROAPIAccessing&gt;)newAPIManager
+{
+    <b>self</b> = [<b>super</b> initWithAPIManager:newAPIManager];
+
+    <b>if</b> (<b>self</b> != <b>nil</b>)
+    {
+        <i>// The last part added is the first one the mouse hits</i>
+        [<b>self</b> addPart:[FxGripOSCCirclePart partWithID:kFSPart_Circle
+                                    centerParameterID:kCircleCenter
+                                    radiusParameterID:kCircleRadius]];
+        [<b>self</b> addPart:[FxGripOSCRectPart partWithID:kFSPart_Rectangle
+                               lowerLeftParameterID:kLowerLeftID
+                              upperRightParameterID:kUpperRightID]];
+    }
+
+    <b>return</b> <b>self</b>;
+}</code></pre></div></div></article>
+<article><h3>Drawing the shapes</h3><p>Apple builds vertices and draws them over the image in a second pass. The port decides in one shader whether a pixel is inside a shape.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxShapePlugIn.m</span><em>107 lines</em></header><pre tabindex="0"><code>- (<b>void</b>)drawCircle:(Shapes)shapeState
+   withSourceImage:(FxImageTile*)sourceImage
+  destinationImage:(FxImageTile*)destinationImage
+         modelView:(matrix_float4x4)modelView
+        projection:(matrix_float4x4)projection
+    commandEncoder:(<b>id</b>&lt;MTLRenderCommandEncoder&gt;)commandEncoder;
+{
+    <i>// Get the circle center in image space</i>
+    <b>float</b>   inputImageWidth     = sourceImage.imagePixelBounds.right - sourceImage.imagePixelBounds.left;
+    <b>float</b>   inputImageHeight    = sourceImage.imagePixelBounds.top - sourceImage.imagePixelBounds.bottom;
+    FxPoint2D imageCircleCenter    = {
+        shapeState.circleCenter.x * inputImageWidth,
+        shapeState.circleCenter.y * inputImageHeight
+    };
+    imageCircleCenter = [sourceImage.inversePixelTransform transform2DPoint:imageCircleCenter];
+
+    <i>// Create the vertices of the circle</i>
+    <b>const</b> <b>size_t</b> kNumCircleVertices = 24;
+    ShapeVertex circleVertices [ kNumCircleVertices * 3 ];  <i>// Times 3 because we&#x27;re drawing triangles</i>
+    <b>float</b> circleRadius = shapeState.circleRadius;
+    <b>float</b> theta = 0.0;
+    <b>float</b> deltaTheta = M_PI * 2.0 / (<b>float</b>)kNumCircleVertices;
+    <b>for</b> (<b>size_t</b> nextVertexIndex = 0; nextVertexIndex &lt; kNumCircleVertices; nextVertexIndex++)
+    {
+        <i>// Circle center</i>
+        circleVertices [ nextVertexIndex * 3 + 0 ].position.x = imageCircleCenter.x;
+        circleVertices [ nextVertexIndex * 3 + 0 ].position.y = imageCircleCenter.y;
+
+        <i>// Point on the circle</i>
+        circleVertices [ nextVertexIndex * 3 + 1 ].position.x = circleRadius * cos(theta) + imageCircleCenter.x;
+        circleVertices [ nextVertexIndex * 3 + 1 ].position.y = circleRadius * sin(theta) + imageCircleCenter.y;
+
+        <i>// Advance the angle</i>
+        theta += deltaTheta;
+
+        <i>// Next point on the circle</i>
+        circleVertices [ nextVertexIndex * 3 + 2 ].position.x = circleRadius * cos(theta) + imageCircleCenter.x;
+        circleVertices [ nextVertexIndex * 3 + 2 ].position.y = circleRadius * sin(theta) + imageCircleCenter.y;
+    }
+
+    <i>// Send everything to the shaders for drawing</i>
+    [commandEncoder setVertexBytes:&amp;circleVertices[0]
+                            length:sizeof(circleVertices)
+                           atIndex:FSSI_Vertices];
+
+    [commandEncoder setVertexBytes:&amp;modelView
+                            length:sizeof(modelView)
+                           atIndex: FSSI_ModelView];
+
+    [commandEncoder setVertexBytes:&amp;projection
+                            length:sizeof(projection)
+                           atIndex:FSSI_Projection];
+
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangle
+                       vertexStart:0
+                       vertexCount:kNumCircleVertices * 3];
+}
+
+- (<b>void</b>)drawRectangle:(Shapes)shapeState
+    withSourceImage:(FxImageTile*)sourceImage
+   destinationImage:(FxImageTile*)destinationImage
+          modelView:(matrix_float4x4)modelView
+         projection:(matrix_float4x4)projection
+     commandEncoder:(<b>id</b>&lt;MTLRenderCommandEncoder&gt;)commandEncoder;
+{
+    <i>// Get the rectangle corners in image space</i>
+    <b>float</b>   inputImageWidth     = sourceImage.imagePixelBounds.right - sourceImage.imagePixelBounds.left;
+    <b>float</b>   inputImageHeight    = sourceImage.imagePixelBounds.top - sourceImage.imagePixelBounds.bottom;
+    FxPoint2D   rectLowerLeft = {
+        shapeState.lowerLeft.x * inputImageWidth,
+        shapeState.lowerLeft.y * inputImageHeight
+    };
+    FxPoint2D   rectUpperRight  = {
+        shapeState.upperRight.x * inputImageWidth,
+        shapeState.upperRight.y * inputImageHeight
+    };
+    rectLowerLeft = [sourceImage.inversePixelTransform transform2DPoint:rectLowerLeft];
+    rectUpperRight = [sourceImage.inversePixelTransform transform2DPoint:rectUpperRight];
+
+    <i>// Create the vertices out of them</i>
+    ShapeVertex rectVertices[] = {
+        { { rectUpperRight.x, rectLowerLeft.y } },
+        { { rectUpperRight.x, rectUpperRight.y } },
+        { { rectLowerLeft.x, rectLowerLeft.y } },
+        { { rectLowerLeft.x, rectLowerLeft.y } },
+        { { rectUpperRight.x, rectUpperRight.y } },
+        { { rectLowerLeft.x, rectUpperRight.y } }
+    };
+    <b>size_t</b> numRectVertices = sizeof(rectVertices) / sizeof (rectVertices[0]);
+
+    <i>// Pass everything to the shaders for drawing</i>
+    [commandEncoder setVertexBytes:&amp;rectVertices[0]
+                            length:numRectVertices * sizeof(rectVertices[0])
+                           atIndex:FSSI_Vertices];
+
+    [commandEncoder setVertexBytes:&amp;modelView
+                            length:sizeof(modelView)
+                           atIndex:FSSI_ModelView];
+
+    [commandEncoder setVertexBytes:&amp;projection
+                            length:sizeof(projection)
+                           atIndex:FSSI_Projection];
+
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangle
+                       vertexStart:0
+                       vertexCount:numRectVertices];
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxShapeShader.metal</span><em>26 lines</em></header><pre tabindex="0"><code><b>constant</b> <b>float</b>  kNumCircleVertices  = 24.0;
+
+<b>fragment</b> <b>float4</b> fxGripShaderFragment(FxGripShaderVertexOut <b>in</b> [[ stage_in ]],
+                                     <b>texture2d</b>&lt;<b>half</b>&gt; inputImage [[ texture(0) ]],
+                                     <b>constant</b> Shapes &amp;shapes [[ buffer(0) ]],
+                                     <b>constant</b> FxGripShaderTile &amp;tile [[ buffer(1) ]])
+{
+    <b>constexpr</b> <b>sampler</b> textureSampler (mag_filter::linear, min_filter::linear);
+
+    <b>const</b> <b>float2</b>    ll  = min(shapes.lowerLeft, shapes.upperRight);
+    <b>const</b> <b>float2</b>    ur  = max(shapes.lowerLeft, shapes.upperRight);
+    <b>const</b> <b>bool</b>  inRect  = all(<b>in</b>.imagePixel &gt;= ll) &amp;&amp; all(<b>in</b>.imagePixel &lt; ur);
+
+    <i>// The circle is a polygon. Its nearest side is halfway between two of its corners.</i>
+    <b>const</b> <b>float2</b>    offset  = (<b>in</b>.imagePixel - shapes.circleCenter) / tile.pixelScale;
+    <b>const</b> <b>float</b>     halfAngle   = M_PI_F / kNumCircleVertices;
+    <b>const</b> <b>float</b>     corner  = floor(atan2(offset.y, offset.x) / (2.0 * halfAngle));
+    <b>const</b> <b>float</b>     side    = (2.0 * corner + 1.0) * halfAngle;
+    <b>const</b> <b>bool</b>  inCircle    = dot(offset, <b>float2</b>(cos(side), sin(side))) &lt; shapes.circleRadius * cos(halfAngle);
+
+    <b>if</b> (inRect || inCircle)
+    {
+        <b>return</b> <b>float4</b>(1.0, 0.5, 0.0, 1.0);
+    }
+    <b>return</b> <b>float4</b>(inputImage.sample(textureSampler, <b>in</b>.texCoord));
+}</code></pre></div></div></article>
+<article><h3>Creating the controls</h3><p>The names are keys in Localizable.strings, as in Apple’s version.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxShapePlugIn.m</span><em>58 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)addParametersWithError:(<b>NSError</b> * _Nullable * _Nullable)error
+{
+    <b>id</b>&lt;FxParameterCreationAPI_v5&gt;   parmsApi;
+
+    parmsApi = [_apiManager apiForProtocol:@protocol(FxParameterCreationAPI_v5)];
+    <b>if</b> (parmsApi == <b>nil</b>)
+    {
+        <b>if</b> (error != <b>nil</b>)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_APIUnavailable
+                                     userInfo:@{ NSLocalizedFailureReasonErrorKey :
+                                                     <q>@"Unable to get the FxParameterCreationAPI_v5 in -addParametersWithError:"</q> }];
+        }
+
+        <b>return</b> <b>NO</b>;
+    }
+
+    NSBundle *bundle = [NSBundle bundleForClass:[<b>self</b> <b>class</b>]];
+
+    [parmsApi addPointParameterWithName:[bundle localizedStringForKey:<q>@"FxShape::Lower Left"</q>
+                                                                value:<b>nil</b>
+                                                                table:<b>nil</b>]
+                            parameterID:kLowerLeftID
+                               defaultX:0.25
+                               defaultY:0.25
+                         parameterFlags:kFxParameterFlag_DEFAULT];
+
+    [parmsApi addPointParameterWithName:[bundle localizedStringForKey:<q>@"FxShape::Upper Right"</q>
+                                                                value:<b>nil</b>
+                                                                table:<b>nil</b>]
+                            parameterID:kUpperRightID
+                               defaultX:0.5
+                               defaultY:0.5
+                         parameterFlags:kFxParameterFlag_DEFAULT];
+
+    [parmsApi addPointParameterWithName:[bundle localizedStringForKey:<q>@"FxShape::Circle Center"</q>
+                                                                value:<b>nil</b>
+                                                                table:<b>nil</b>]
+                            parameterID:kCircleCenter
+                               defaultX:0.75
+                               defaultY:0.75
+                         parameterFlags:kFxParameterFlag_DEFAULT];
+
+    [parmsApi addFloatSliderWithName:[bundle localizedStringForKey:<q>@"FxShape::Circle Radius"</q>
+                                                             value:<b>nil</b>
+                                                             table:<b>nil</b>]
+                         parameterID:kCircleRadius
+                        defaultValue:50.0
+                        parameterMin:0.0
+                        parameterMax:4000.0
+                           sliderMin:0.0
+                           sliderMax:1000.0
+                               delta:1.0
+                      parameterFlags:kFxParameterFlag_DEFAULT];
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxShapeShader.metal</span><em>11 lines</em></header><pre tabindex="0"><code><i>/* FxGripShader</i>
+<i>{</i>
+<i>    parameters: [</i>
+<i>        { id: 1, type: &quot;point&quot;, name: &quot;FxShape::Lower Left&quot;, key: &quot;lowerLeft&quot;, x: 0.25, y: 0.25 },</i>
+<i>        { id: 2, type: &quot;point&quot;, name: &quot;FxShape::Upper Right&quot;, key: &quot;upperRight&quot;, x: 0.5, y: 0.5 },</i>
+<i>        { id: 3, type: &quot;point&quot;, name: &quot;FxShape::Circle Center&quot;, key: &quot;circleCenter&quot;, x: 0.75, y: 0.75 },</i>
+<i>        { id: 4, type: &quot;float&quot;, name: &quot;FxShape::Circle Radius&quot;, key: &quot;circleRadius&quot;,</i>
+<i>          default: 50.0, minimum: 0.0, maximum: 4000.0, slidermin: 0.0, slidermax: 1000.0, delta: 1.0 },</i>
+<i>    ],</i>
+<i>}</i>
+<i>*/</i></code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Renders with the shapes inside the frame are identical pixel for pixel, including half scale, half float, and a tile.</li><li>Hit tests and drags produce identical logs, 54 lines each.</li></ul></div><div><h2>Differences</h2><ul><li>Where a shape extends past the frame, the port draws it where its control is.</li><li>FxGrip draws a control’s shadow under the shape, and Apple draws it over the fill. This changes at most 0.2% of the control’s pixels.</li></ul></div></section>
+<section><h2>Found in Apple’s version</h2><ul><li>When a shape makes the output larger on one side, Apple’s shapes shift away from their controls.</li><li>The on-screen control pipeline is fixed to one pixel format.</li></ul></section>
+</main><footer><a href="FxGradientCheckerboard.html">FxGradientCheckerboard</a><a href="FxSimpleColorCorrector.html">FxSimpleColorCorrector</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxBrightnessAnalysis: Apple to FxGrip</title>
+<meta name="description" content="Measures the average luminance of each frame, then scales the clip to a brightness you choose. FxGrip stores the measurements and saves them with the document.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html" aria-current=page>BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx<wbr>Brightness<wbr>Analysis</h1><p class="lede">Measures the average luminance of each frame, then scales the clip to a brightness you choose. FxGrip stores the measurements and saves them with the document.</p><p class="big"><span>1,374</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>225</strong> lines of plug-in code</p><p class="small">The diff adds 116 lines and removes 1,263, project settings included.</p></div><figure class="cmp"><img src="images/FxBrightnessAnalysis.webp" alt="Equalized to 0.6" width="640" height="360"><div class="top"><img src="images/source-frame1.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with Equalized to 0.6"><span class="t l">Source</span><span class="t r">Equalized to 0.6</span></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Brightness<wbr>Analysis<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:16.83%"></s></div><div class="num" role="cell"><span>808</span> <em>136</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:45.54%"></s><s class="g" style="--from:45.54%;width:0.00%"></s></div><div class="num" role="cell"><span>368</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Brightness<wbr>Analysis<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:12.62%"></s><s class="g" style="--from:12.62%;width:7.30%"></s></div><div class="num" role="cell"><span>102</span> <em>59</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Brightness<wbr>Analysis<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:4.21%"></s><s class="g" style="--from:4.21%;width:0.00%"></s></div><div class="num" role="cell"><span>34</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.96%"></s><s class="g" style="--from:3.96%;width:0.00%"></s></div><div class="num" role="cell"><span>32</span> <em>removed</em></div></div></div><p class="small">Same length in both: FxBrightnessAnalysis.h, Prefix.pch, main.m.</p></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 10 of the 13.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="g"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="g"><strong>renderDestinationImage</strong><span>Render a tile</span></li><li class="g"><strong>classesForCustomParameterID</strong><span>List the saved classes</span></li><li class="g"><strong>setupAnalysis</strong><span>Set up an analysis</span></li><li class="g"><strong>cleanupAnalysis</strong><span>Finish an analysis</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>parameterChanged</strong><span>React to a parameter edit</span></li><li class="a"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="a"><strong>analyzeFrame</strong><span>Analyze a frame</span></li></ul></div></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>Analyzing a frame</h3><p>FxGrip averages the frame and files the returned number under the frame’s time.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxBrightnessAnalysis.m</span><em>124 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)analyzeFrame:(FxImageTile *)frame
+              atTime:(CMTime)frameTime
+               error:(<b>NSError</b> **)error
+{
+    <b>id</b>&lt;FxParameterRetrievalAPI_v7&gt; getParamAPI = [_apiManager apiForProtocol:@protocol(FxParameterRetrievalAPI_v7)];
+    <b>if</b> (getParamAPI == <b>nil</b>)
+    {
+        <b>if</b> (error != NULL)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_APIUnavailable
+                                     userInfo:@{ NSLocalizedDescriptionKey : <q>@"Unable to retrieve the FxParameterRetrievalAPI_v7 in -setupAnalysisForTimeRange:::"</q> }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <b>int</b> location = kParamLocation_CPU;
+    [getParamAPI getIntValue:&amp;location fromParameter:kParam_Location atTime:kCMTimeZero];
+
+    <b>if</b> ((location == kParamLocation_CPU &amp;&amp; frame.ioSurface.pixelFormat != kCVPixelFormatType_128RGBAFloat) ||
+        (location == kParamLocation_GPU &amp;&amp; frame.ioSurface.pixelFormat != kCVPixelFormatType_64RGBAHalf))
+    {
+        <b>if</b> (error != <b>nil</b>)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_AnalysisError
+                                     userInfo:@{ NSLocalizedDescriptionKey : <q>@"Invalid bit depth for analysis data"</q> }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <i>// Calculate the average brightness of the next frames</i>
+    <b>double</b> averageLuminance = 0;
+    NSInteger   width   = frame.ioSurface.width;
+    NSInteger   height  = frame.ioSurface.height;
+
+    [frame.ioSurface lockWithOptions:kIOSurfaceLockReadOnly
+                                seed:<b>nil</b>];
+    <b>if</b> (location == kParamLocation_CPU)
+    {
+        NSUInteger  rowBytes= frame.ioSurface.bytesPerRow;
+        <b>float</b>*      pixels  = frame.ioSurface.baseAddress;
+        <b>for</b> (NSInteger row = 0; row &lt; height; row++)
+        {
+            <b>float</b>*  nextPixel = (<b>float</b>*)((UInt8*)pixels + (row * rowBytes));
+            <b>for</b> (NSInteger col = 0; col &lt; width; col++)
+            {
+                <b>double</b>  red = *nextPixel;
+                nextPixel++;
+                <b>double</b>  green = *nextPixel;
+                nextPixel++;
+                <b>double</b>  blue = *nextPixel;
+                nextPixel++;
+                nextPixel++; <i>// skip alpha</i>
+
+                <b>double</b> luminance = luminanceRed * red + luminanceGreen * green + luminanceBlue * blue;
+                averageLuminance += luminance;
+            }
+        }
+        averageLuminance /= (<b>double</b>)width * (<b>double</b>)height;
+    }
+    <b>else</b> <i>// GPU</i>
+    {
+        CGRect bounds = { 0, 0, width, height };
+        <i>// Set up the CI renderer.</i>
+        CIContext* context = [CIContext contextWithOptions:@{kCIContextCacheIntermediates : @(<b>NO</b>)}];
+        CIImage* sourceCIImage = [CIImage imageWithIOSurface:(IOSurfaceRef)(frame.ioSurface)];
+        CIFilter* gammaAdjust = [CIFilter filterWithName:<q>@"CIGammaAdjust"</q>];
+        [gammaAdjust setValue:sourceCIImage forKey:kCIInputImageKey];
+        [gammaAdjust setValue:@1.1 forKey:<q>@"inputPower"</q>];
+
+        <i>// Process with CI average Filter</i>
+        CIFilter* areaAverage = [CIFilter filterWithName:<q>@"CIAreaAverage"</q>];
+        [areaAverage setValue:gammaAdjust.outputImage forKey:kCIInputImageKey];
+        [areaAverage setValue:[CIVector vectorWithCGRect:bounds] forKey:kCIInputExtentKey];
+
+        <i>// Sample the average result (1 pixel in size)</i>
+        CGRect singlePixel = {0, 0, 1, 1};
+        CGColorSpaceRef colorSpace = CGColorSpaceCreateWithName(kCGColorSpaceGenericRGB);
+        CGImageRef averageCGImage = [context createCGImage:areaAverage.outputImage
+                                                  fromRect:singlePixel
+                                                    format:kCIFormatRGBA8
+                                                colorSpace:colorSpace];
+        UInt8 * color = (UInt8 *) CFDataGetBytePtr(CGDataProviderCopyData(CGImageGetDataProvider(averageCGImage)));
+        averageLuminance = (luminanceRed * (<b>double</b>)color[0] + luminanceGreen * (<b>double</b>)color[1] + luminanceBlue * (<b>double</b>)color[2]) / 255.0;
+        }
+
+
+    [frame.ioSurface unlockWithOptions:kIOSurfaceLockReadOnly
+                                  seed:<b>nil</b>];
+
+
+    <b>BOOL</b> backwardsAnalysis = <b>NO</b>;
+    [getParamAPI getBoolValue:&amp;backwardsAnalysis fromParameter:kParam_Backwards atTime:kCMTimeZero];
+
+    [analysisLock lock];
+
+    <i>// Add our analysis data to the array</i>
+    analyzedData [ nextAnalyzedFrameNum ].frameTime = frameTime;
+    analyzedData [ nextAnalyzedFrameNum ].averageLuminance = averageLuminance;
+    <b>if</b> (backwardsAnalysis)
+    {
+        nextAnalyzedFrameNum--;
+    }
+    <b>else</b>
+    {
+        nextAnalyzedFrameNum++;
+    }
+
+    <i>// Attempt to save partial data. If it fails, don&#x27;t worry because we&#x27;ll save it all at the end</i>
+    <i>// Also, don&#x27;t save on every frame, as it slows down the analysis too much. Save every 10th</i>
+    <i>// frame instead</i>
+    <b>if</b> ((nextAnalyzedFrameNum % 10) == 0)
+    {
+        <b>if</b> (![<b>self</b> saveAnalyzedData:<b>nil</b>])
+        {
+            NSLog (<q>@"Unable to save partial analysis data"</q>);
+        }
+    }
+
+    [analysisLock unlock];
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxBrightnessAnalysis.m</span><em>14 lines</em></header><pre tabindex="0"><code>- (<b>id</b>&lt;NSSecureCoding, NSCopying&gt;)analyzeImageTile:(FxImageTile *)frame
+                                           atTime:(CMTime)frameTime
+                                       frameIndex:(NSInteger)frameIndex
+                                            error:(<b>NSError</b> * _Nullable *)error
+{
+    <b>double</b>  red, green, blue;
+    <b>if</b> (![FxBrightnessAnalysis averageColorOfImageTile:frame red:&amp;red green:&amp;green blue:&amp;blue alpha:NULL])
+    {
+        <b>return</b> <b>nil</b>;
+    }
+
+    Matrix44Data*   rgbToYCbCr  = [[<b>self</b>.apiManager.colorGamutAPIv2 colorMatrixFromDesiredRGBToYCbCr] matrix];
+    <b>return</b> @((*rgbToYCbCr)[0][0] * red + (*rgbToYCbCr)[0][1] * green + (*rgbToYCbCr)[0][2] * blue);
+}</code></pre></div></div></article>
+<article><h3>Saving and finding the results</h3><p>Apple’s version packs a C array into a custom parameter and computes an index into it. The port asks for the record at the render time.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxBrightnessAnalysis.m</span><em>84 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)saveAnalyzedData:(<b>NSError</b>**)error
+{
+    <b>BOOL</b> result = <b>NO</b>;
+    <b>id</b>&lt;FxParameterSettingAPI_v5&gt;    paramAPI    = [_apiManager apiForProtocol:@protocol(FxParameterSettingAPI_v5)];
+    <b>if</b> (paramAPI != <b>nil</b>)
+    {
+        NSData* analysisData    = [NSData dataWithBytes:analyzedData
+                                                 length:totalFramesToAnalyze * sizeof (*analyzedData)];
+        NSDictionary*   paramData   = [NSDictionary dictionaryWithObjectsAndKeys:
+                                       [(NSDictionary*)CMTimeCopyAsDictionary(analysisFrameDuration, kCFAllocatorDefault) autorelease], kKey_FrameDuration,
+                                       analysisData, kKey_AnalysisData,
+                                       [NSNumber numberWithInteger:nextAnalyzedFrameNum], kKey_NumAnalyzedFrames,
+                                       <b>nil</b>];
+
+        [paramAPI setCustomParameterValue:paramData
+                              toParameter:kParam_AnalysisData
+                                   atTime:kCMTimeZero];
+
+        result = <b>YES</b>;
+    }
+    <b>else</b>
+    {
+        <b>if</b> (error != NULL)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_APIUnavailable
+                                     userInfo:@{ NSLocalizedDescriptionKey : <q>@"Unable to retrieve the FxParameterSettingAPI_v5 in -saveAnalyzedData:"</q> }];
+        }
+    }
+
+    <b>return</b> result;
+}
+
+- (<b>BOOL</b>)cleanupAnalysis:(<b>NSError</b> **)error
+{
+    <i>// Update our parameters</i>
+    <b>BOOL</b>    result  = <b>NO</b>;
+    [analysisLock lock];
+    {
+        [<b>self</b> saveAnalyzedData:error];
+        free(analyzedData);
+        analyzedData = NULL;
+        result = <b>YES</b>;
+    }
+    [analysisLock unlock];
+
+    <b>return</b> result;
+}
+
+- (<b>double</b>)brightnessAtTime:(CMTime)renderTime
+             frameDuration:(CMTime)frameDuration
+                 numFrames:(NSInteger)numFramesAnalyzed
+            totalToAnalyze:(NSInteger)totalToAnalyze
+                  fromData:(BrightnessAnalysis*)brightnessAnalysis
+                 backwards:(<b>BOOL</b>)backwardsAnalysis
+{
+    <b>double</b>  result = 0.0;
+    <b>if</b> (brightnessAnalysis != NULL)
+    {
+        <b>if</b> (backwardsAnalysis)
+        {
+            CMTime  endFrame  = brightnessAnalysis [ totalToAnalyze - 1 ].frameTime;
+            CMTime  timeDiff    = CMTimeSubtract(endFrame, renderTime);
+            <b>double</b>  index = round(CMTimeGetSeconds(timeDiff) / CMTimeGetSeconds(frameDuration));
+            index = (totalToAnalyze - 1) - index;
+            <b>if</b> ((index &gt;= 0) &amp;&amp; (index &lt; totalToAnalyze))
+            {
+                result = brightnessAnalysis [ (<b>size_t</b>)index ].averageLuminance;
+            }
+        }
+        <b>else</b>
+        {
+            CMTime  startFrame  = brightnessAnalysis [ 0 ].frameTime;
+            CMTime  timeDiff    = CMTimeSubtract(renderTime, startFrame);
+            <b>double</b>  index = round(CMTimeGetSeconds(timeDiff) / CMTimeGetSeconds(frameDuration));
+            <b>if</b> (index &lt; numFramesAnalyzed)
+            {
+                result = brightnessAnalysis [ (<b>size_t</b>)index ].averageLuminance;
+            }
+        }
+    }
+
+    <b>return</b> result;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxBrightnessAnalysis.m</span><em>19 lines</em></header><pre tabindex="0"><code>- (FxGripShaderValues *)shaderValuesAtTime:(CMTime)renderTime
+{
+    FxGripShaderValues* values  = [<b>super</b> shaderValuesAtTime:renderTime];
+
+    <i>// Change the desired brightness into the change this frame needs</i>
+    <b>double</b>  frameBrightness = [(NSNumber *)[<b>self</b> analysisRecordAtTime:renderTime] doubleValue];
+    <b>double</b>  desired         = [[values componentsForKey:<q>@"brightness"</q>].firstObject doubleValue];
+    [values setDouble:(frameBrightness == 0.0) ? 1.0 : desired / frameBrightness forKey:<q>@"brightness"</q>];
+
+    <i>// The Y&#x27; row of one matrix and the Y&#x27; column of the other</i>
+    Matrix44Data*   toYCbCr = [[<b>self</b>.apiManager.colorGamutAPIv2 colorMatrixFromDesiredRGBToYCbCr] matrix];
+    Matrix44Data*   toRGB   = [[<b>self</b>.apiManager.colorGamutAPIv2 colorMatrixFromYCbCrToDesiredRGB] matrix];
+    [values setComponents:@[ @((*toYCbCr)[0][0]), @((*toYCbCr)[0][1]), @((*toYCbCr)[0][2]), @((*toYCbCr)[0][3]) ]
+                   forKey:<q>@"rgbToLuminance"</q>];
+    [values setComponents:@[ @((*toRGB)[0][0]), @((*toRGB)[1][0]), @((*toRGB)[2][0]) ]
+                   forKey:<q>@"luminanceToRGB"</q>];
+
+    <b>return</b> values;
+}</code></pre></div></div></article>
+<article><h3>Creating the controls</h3><p>Seven controls, two of them tied to methods by name.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxBrightnessAnalysis.m</span><em>86 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)addParametersWithError:(<b>NSError</b> * _Nullable * _Nullable)error {
+    <b>id</b>&lt;FxParameterCreationAPI_v5&gt;   paramAPI    = [_apiManager apiForProtocol:@protocol(FxParameterCreationAPI_v5)];
+    <b>if</b> (paramAPI == <b>nil</b>)
+    {
+        <b>return</b> <b>NO</b>;
+    }
+
+    [paramAPI addFloatSliderWithName:<q>@"Desired Brightness"</q>
+                         parameterID:kParam_Brightness
+                        defaultValue:0.5
+                        parameterMin:0.0
+                        parameterMax:10.0
+                           sliderMin:0.0
+                           sliderMax:10.0
+                               delta:1.0
+                      parameterFlags:kFxParameterFlag_DEFAULT];
+
+    [paramAPI addPushButtonWithName:<q>@"Start Analysis"</q>
+                        parameterID:kParam_StartAnalysis
+                           selector:@selector(startAnalysis)
+                     parameterFlags:kFxParameterFlag_DEFAULT];
+
+    [paramAPI addCustomParameterWithName:<q>@"Analysis Data"</q>
+                             parameterID:kParam_AnalysisData
+                            defaultValue:[NSDictionary dictionary]
+                          parameterFlags:kFxParameterFlag_HIDDEN | kFxParameterFlag_NOT_ANIMATABLE];
+
+    [paramAPI addToggleButtonWithName:<q>@"Backwards Analysis"</q>
+                          parameterID:kParam_Backwards
+                         defaultValue:<b>NO</b>
+                       parameterFlags:kFxParameterFlag_DEFAULT];
+
+    NSArray*    locationItems   = [NSArray arrayWithObjects:
+                                <q>@"GPU"</q>,
+                                <q>@"CPU"</q>,
+                                <b>nil</b>];
+
+    [paramAPI addPopupMenuWithName:<q>@"Analysis Location"</q>
+                       parameterID:kParam_Location
+                      defaultValue:kParamLocation_CPU
+                       menuEntries:locationItems
+                    parameterFlags:kFxParameterFlag_DEFAULT];
+
+    [paramAPI addToggleButtonWithName:<q>@"Analyze Image Well"</q>
+                          parameterID:kParam_UseImageWell
+                         defaultValue:<b>NO</b>
+                       parameterFlags:kFxParameterFlag_DEFAULT];
+
+    [paramAPI addImageReferenceWithName:<q>@"Image Well"</q>
+                            parameterID:kParam_ImageWell
+                         parameterFlags:kFxParameterFlag_DEFAULT | kFxParameterFlag_HIDDEN];
+
+    <b>return</b> <b>YES</b>;
+}
+
+- (<b>BOOL</b>)parameterChanged:(UInt32)paramID
+                  atTime:(CMTime)time
+                   error:(<b>NSError</b> * _Nullable *)error
+{
+    <b>if</b> (paramID == kParam_UseImageWell)
+    {
+        <b>id</b>&lt;FxParameterRetrievalAPI_v7&gt; getParamAPI = [_apiManager apiForProtocol:@protocol(FxParameterRetrievalAPI_v7)];
+        <b>id</b>&lt;FxParameterSettingAPI_v6&gt; setParamAPI = [_apiManager apiForProtocol:@protocol(FxParameterSettingAPI_v6)];
+        <b>if</b> (getParamAPI != <b>nil</b> &amp;&amp; setParamAPI != <b>nil</b>)
+        {
+            <b>BOOL</b> showImageWell;
+            [getParamAPI getBoolValue:&amp;showImageWell
+                        fromParameter:kParam_UseImageWell
+                               atTime:time];
+            <b>if</b> (showImageWell)
+            {
+                [setParamAPI removeFlags:kFxParameterFlag_HIDDEN fromParameter:kParam_ImageWell];
+            }
+            <b>else</b>
+            {
+                [setParamAPI addFlags:kFxParameterFlag_HIDDEN toParameter:kParam_ImageWell];
+            }
+        }
+        <b>else</b>
+        {
+            NSLog (<q>@"Couldn't initialize parameter APIs in %s"</q>, __func__);
+            <b>return</b> <b>NO</b>;
+        }
+    }
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxBrightnessAnalysis.metal</span><em>16 lines</em></header><pre tabindex="0"><code><i>/* FxGripShader</i>
+<i>{</i>
+<i>    colorSpace: { transfer: &quot;gamma&quot; },</i>
+<i>    parameters: [</i>
+<i>        { id: 2, type: &quot;float&quot;, name: &quot;Desired Brightness&quot;, key: &quot;brightness&quot;,</i>
+<i>          default: 0.5, minimum: 0.0, maximum: 10.0, slidermin: 0.0, slidermax: 10.0, delta: 1.0 },</i>
+<i>        { id: 1, type: &quot;button&quot;, name: &quot;Start Analysis&quot;, selector: &quot;clickStartAnalysis&quot; },</i>
+<i>        { id: 4, type: &quot;toggle&quot;, name: &quot;Backwards Analysis&quot;, default: false },</i>
+<i>        { id: 5, type: &quot;menu&quot;, name: &quot;Analysis Location&quot;, items: [&quot;GPU&quot;, &quot;CPU&quot;], default: 1 },</i>
+<i>        { id: 6, type: &quot;toggle&quot;, name: &quot;Analyze Image Well&quot;, default: false, selector: &quot;manageImageWell&quot; },</i>
+<i>        { id: 7, type: &quot;imageref&quot;, name: &quot;Image Well&quot;, flags: &quot;hidden&quot; },</i>
+<i>        { id: 8, type: &quot;rgba&quot;, name: &quot;RGB to Luminance&quot;, key: &quot;rgbToLuminance&quot; },</i>
+<i>        { id: 9, type: &quot;rgb&quot;, name: &quot;Luminance to RGB&quot;, key: &quot;luminanceToRGB&quot; },</i>
+<i>    ],</i>
+<i>}</i>
+<i>*/</i></code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Renders before and after analysis, at two frame times and as a tile, match within 0.0013 on a 0 to 1 scale.</li><li>The buttons, menu, and image well start the same analyses with the same arguments.</li></ul></div><div><h2>Differences</h2><ul><li>Apple keeps its results in a hidden “Analysis Data” parameter. FxGrip keeps them in its own storage, so documents saved with Apple’s version need a new analysis.</li><li>Past the last analyzed frame, Apple’s version stops correcting. FxGrip holds the last measurement.</li><li>FxGrip requests the image well along with the input at each render.</li></ul></div></section>
+<section><h2>Found in Apple’s version</h2><ul><li>A render before the first analyzed frame reads memory outside the results array.</li><li>The luminance weights are set when the button is pressed. An analysis that starts any other way measures red alone.</li></ul></section>
+</main><footer><a href="FxBrightness.html">FxBrightness</a><a href="FxDynamicRegistration.html">FxDynamicRegistration</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

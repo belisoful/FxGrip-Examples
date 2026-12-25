@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxBrightness: Apple to FxGrip</title>
+<meta name="description" content="A Swift brightness filter. The slider and the drawing now live in one Metal file, and the Swift class says which file to use.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html" aria-current=page>Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx<wbr>Brightness</h1><p class="lede">A Swift brightness filter. The slider and the drawing now live in one Metal file, and the Swift class says which file to use.</p><p class="big"><span>489</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>78</strong> lines of plug-in code</p><p class="small">The diff adds 41 lines and removes 450, project settings included.</p></div><figure class="cmp"><img src="images/FxBrightness.webp" alt="Brightness 1.8" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Brightness 1.0" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Brightness 1.0 with Brightness 1.8"><span class="t l">Brightness 1.0</span><span class="t r">Brightness 1.8</span></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.swift</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:0.00%"></s></div><div class="num" role="cell"><span>243</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Brightness<wbr>Plug<wbr>In<wbr>.swift</span></div><div class="track" aria-hidden="true"><s class="a" style="width:46.50%"></s><s class="g" style="--from:46.50%;width:10.29%"></s></div><div class="num" role="cell"><span>113</span> <em>25</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>PAETileable<wbr>Remote<wbr>Brightness<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:34.57%"></s><s class="g" style="--from:34.57%;width:15.23%"></s></div><div class="num" role="cell"><span>84</span> <em>37</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>PAETileable<wbr>Remote<wbr>Brightness<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:13.17%"></s><s class="g" style="--from:13.17%;width:0.00%"></s></div><div class="num" role="cell"><span>32</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service-Bridging-Header<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:2.47%"></s><s class="g" style="--from:2.47%;width:2.06%"></s></div><div class="num" role="cell"><span>6</span> <em>5</em></div></div></div><p class="small">Same length in both: main.swift.</p></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 8 of the 8.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="g"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="g"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="g"><strong>renderDestinationImage</strong><span>Render a tile</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class=none>Nothing left to answer.</li></ul></div></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>The plug-in class</h3><p>Apple’s class creates the slider, reads it, stores it, sizes the tiles, and encodes the draw. FxGripShaderEffect does that work from the metadata in the shader file.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxBrightnessPlugIn.swift</span><em>100 lines</em></header><pre tabindex="0"><code>    required <b>init</b>?(apiManager: PROAPIAccessing) {
+        _apiManager = apiManager
+    }
+
+    <b>func</b> addParameters() throws {
+        <b>let</b> paramAPI = _apiManager!.api(<b>for</b>: FxParameterCreationAPI_v5.<b>self</b>) as! FxParameterCreationAPI_v5
+
+        paramAPI.addFloatSlider(withName: <q>"Brightness"</q>, parameterID: 1, defaultValue: 1.0, parameterMin: 0.0, parameterMax: 100.0, sliderMin: 0.0, sliderMax: 5.0, delta: 0.1, parameterFlags: FxParameterFlags(kFxParameterFlag_DEFAULT))
+    }
+
+    <b>func</b> properties(_ properties: AutoreleasingUnsafeMutablePointer&lt;NSDictionary&gt;?) throws {
+        <b>let</b> swiftProps = [
+            kFxPropertyKey_MayRemapTime : NSNumber(booleanLiteral: <b>false</b>),
+            kFxPropertyKey_PixelTransformSupport : NSNumber(value: kFxPixelTransform_Full),
+            kFxPropertyKey_VariesWhenParamsAreStatic: NSNumber(booleanLiteral: <b>false</b>),
+            kFxPropertyKey_ChangesOutputSize : NSNumber(booleanLiteral: <b>false</b>)
+        ]
+        <b>let</b> props = NSDictionary(dictionary: swiftProps)
+        properties?.pointee = props
+    }
+
+    <b>func</b> pluginState(_ pluginState: AutoreleasingUnsafeMutablePointer&lt;NSData&gt;?, at renderTime: CMTime, quality qualityLevel: UInt) throws {
+        <b>let</b> paramAPI = _apiManager!.api(<b>for</b>: FxParameterRetrievalAPI_v6.<b>self</b>) as! FxParameterRetrievalAPI_v6
+
+        <b>var</b> brightness : Double = 1.0
+        paramAPI.getFloatValue(&amp;brightness, fromParameter: 1, at: renderTime)
+
+        pluginState?.pointee = NSData.<b>init</b>(bytes: &amp;brightness, length: MemoryLayout.size(ofValue: brightness))
+    }
+
+    <b>func</b> destinationImageRect(_ destinationImageRect: UnsafeMutablePointer&lt;FxRect&gt;, sourceImages: [FxImageTile], destinationImage: FxImageTile, pluginState: Data?, at renderTime: CMTime) throws {
+        destinationImageRect.pointee = sourceImages[0].imagePixelBounds
+    }
+
+    <b>func</b> sourceTileRect(_ sourceTileRect: UnsafeMutablePointer&lt;FxRect&gt;, sourceImageIndex: UInt, sourceImages: [FxImageTile], destinationTileRect: FxRect, destinationImage: FxImageTile, pluginState: Data?, at renderTime: CMTime) throws {
+        sourceTileRect.pointee = destinationTileRect;
+    }
+
+    <b>func</b> renderDestinationImage(_ destinationImage: FxImageTile, sourceImages: [FxImageTile], pluginState: Data?, at renderTime: CMTime) throws {
+        <i>// Get the brightness from our plug-in state</i>
+        <b>let</b> brightness = pluginState?.withUnsafeBytes{(ptr: UnsafeRawBufferPointer) <b>in</b>
+            <b>return</b> ptr.bindMemory(to: Double.<b>self</b>).baseAddress?.pointee
+        }
+
+        <b>let</b> deviceCache = FxMTLDeviceCache.deviceCache
+        <b>let</b> pixelFormat = FxMTLDeviceCache.FxMTLPixelFormat(<b>for</b>: destinationImage)
+        <b>let</b> commandQueue = deviceCache.commandQueue(with: sourceImages[0].deviceRegistryID, pixelFormat: pixelFormat)!
+
+        <b>let</b> commandBuffer = commandQueue.makeCommandBuffer()!
+        commandBuffer.label = <q>"FxBrightness Command Buffer"</q>
+        commandBuffer.enqueue()
+
+        <b>let</b> inputTexture = sourceImages[0].metalTexture(<b>for</b>: deviceCache.<b>device</b>(with: sourceImages[0].deviceRegistryID))
+        <b>let</b> outputTexture = destinationImage.metalTexture(<b>for</b>: deviceCache.<b>device</b>(with: destinationImage.deviceRegistryID))
+
+        <b>let</b> colorAttachmentDescriptor = MTLRenderPassColorAttachmentDescriptor.<b>init</b>()
+        colorAttachmentDescriptor.texture = outputTexture
+        colorAttachmentDescriptor.clearColor = MTLClearColorMake(1.0, 0.5, 0.0, 1.0)
+        colorAttachmentDescriptor.loadAction = MTLLoadAction.clear
+        <b>let</b> renderPassDescriptor = MTLRenderPassDescriptor.<b>init</b>()
+        renderPassDescriptor.colorAttachments [ 0 ] = colorAttachmentDescriptor
+        <b>let</b> commandEncoder = commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor)!
+
+        <i>// Do rendering</i>
+        <b>let</b> outputWidth = destinationImage.tilePixelBounds.right - destinationImage.tilePixelBounds.left
+        <b>let</b> outputHeight = destinationImage.tilePixelBounds.top - destinationImage.tilePixelBounds.bottom
+        <b>var</b> vertices = [
+            Vertex2D(position: vector_float2(Float(outputWidth) / 2.0, Float(-outputHeight) / 2.0), textureCoordinate: vector_float2(1.0, 1.0)),
+            Vertex2D(position: vector_float2(Float(-outputWidth) / 2.0, Float(-outputHeight) / 2.0), textureCoordinate: vector_float2(0.0, 1.0)),
+            Vertex2D(position: vector_float2(Float(outputWidth) / 2.0, Float(outputHeight) / 2.0), textureCoordinate: vector_float2(1.0, 0.0)),
+            Vertex2D(position: vector_float2(Float(-outputWidth) / 2.0, Float(outputHeight) / 2.0), textureCoordinate: vector_float2(0.0, 0.0))
+        ]
+
+        <b>let</b> viewport = MTLViewport(originX: 0, originY: 0, width: Double(outputWidth), height: Double(outputHeight), znear: -1.0, zfar: 1.0)
+        commandEncoder.setViewport(viewport)
+
+        <b>let</b> pipelineState = deviceCache.pipelineState(with: sourceImages[0].deviceRegistryID, pixelFormat: pixelFormat)
+        commandEncoder.setRenderPipelineState(pipelineState!)
+
+        commandEncoder.setVertexBytes(&amp;vertices, length: MemoryLayout&lt;Vertex2D&gt;.size * 4, index: Int(BVI_Vertices.rawValue))
+
+        <b>var</b> viewportSize = simd_uint2(UInt32(outputWidth), UInt32(outputHeight))
+        commandEncoder.setVertexBytes(&amp;viewportSize, length: MemoryLayout.size(ofValue: viewportSize), index: Int(BVI_ViewportSize.rawValue))
+
+        commandEncoder.setFragmentTexture(inputTexture, index: Int(BTI_InputImage.rawValue))
+
+        <b>var</b> fragmentBrightness = Float(brightness!)
+        commandEncoder.setFragmentBytes(&amp;fragmentBrightness, length: MemoryLayout.size(ofValue: fragmentBrightness), index: Int(BFI_Brightness.rawValue))
+
+        commandEncoder.drawPrimitives(type: MTLPrimitiveType.triangleStrip, vertexStart: 0, vertexCount: 4)
+
+        <i>// Clean up</i>
+        commandEncoder.endEncoding()
+        commandBuffer.commit()
+        commandBuffer.waitUntilScheduled()
+
+        deviceCache.returnCommandQueueToCache(commandQueue: commandQueue)
+    }
+
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxBrightnessPlugIn.swift</span><em>15 lines</em></header><pre tabindex="0"><code>@objc(FxBrightnessPlugIn) <b>class</b> FxBrightnessPlugIn : FxGripShaderEffect {
+
+    required <b>init</b>?(apiManager: PROAPIAccessing?) {
+        <b>super</b>.<b>init</b>(apiManager: apiManager)
+        mayRemapTime = <b>false</b>
+        changesOutputSize = <b>false</b>
+        pixelTransformSupport = FxPixelTransformSupport(kFxPixelTransform_Full)
+    }
+
+    <i>// PAETileableRemoteBrightness.metal declares the Brightness parameter and draws the frame</i>
+    <b>override</b> <b>func</b> shaderSource() -&gt; String? {
+        <b>guard</b> <b>let</b> url = Bundle(<b>for</b>: FxBrightnessPlugIn.<b>self</b>).url(forResource: <q>"PAETileableRemoteBrightness"</q>, withExtension: <q>"metal"</q>) <b>else</b> { <b>return</b> <b>nil</b> }
+        <b>return</b> try? String(contentsOf: url, encoding: .utf8)
+    }
+}</code></pre></div></div></article>
+<article><h3>The shader</h3><p>The comment block declares the parameter: its ID, name, range, and the uniform it fills. FxGrip supplies the vertex stage.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>PAETileableRemoteBrightness.metal</span><em>76 lines</em></header><pre tabindex="0"><code>#include &lt;metal_stdlib&gt;
+#include &lt;simd/simd.h&gt;
+
+using namespace metal;
+
+#include <q>"PAETileableRemoteBrightnessShaderTypes.h"</q>
+
+<b>typedef</b> <b>struct</b>
+{
+    <i>// The [[position]] attribute of this member indicates that this value is the clip space</i>
+    <i>// position of the vertex when this structure is returned from the vertex function</i>
+    <b>float4</b> clipSpacePosition [[position]];
+
+    <i>// Since this member does not have a special attribute, the rasterizer interpolates</i>
+    <i>// its value with the values of the other triangle vertices and then passes</i>
+    <i>// the interpolated value to the fragment shader for each fragment in the triangle</i>
+    <b>float2</b> textureCoordinate;
+
+} RasterizerData;
+
+<b>vertex</b> RasterizerData
+vertexShader(<b>uint</b> vertexID [[vertex_id]],
+             <b>constant</b> Vertex2D *vertexArray [[buffer(BVI_Vertices)]],
+             <b>constant</b> vector_uint2 *viewportSizePointer [[buffer(BVI_ViewportSize)]])
+{
+    RasterizerData out;
+
+    <i>// Index into our array of positions to get the current vertex</i>
+    <i>//   Our positions are specified in pixel dimensions (i.e. a value of 100 is 100 pixels from</i>
+    <i>//   the origin)</i>
+    <b>float2</b> pixelSpacePosition = vertexArray[vertexID].position.xy;
+
+    <i>// Get the size of the drawable so that we can convert to normalized device coordinates,</i>
+    <b>float2</b> viewportSize = <b>float2</b>(*viewportSizePointer);
+
+    <i>// The output position of every vertex shader is in clip space (also known as normalized device</i>
+    <i>//   coordinate space, or NDC). A value of (-1.0, -1.0) in clip-space represents the</i>
+    <i>//   lower-left corner of the viewport whereas (1.0, 1.0) represents the upper-right corner of</i>
+    <i>//   the viewport.</i>
+
+    <i>// In order to convert from positions in pixel space to positions in clip space we divide the</i>
+    <i>//   pixel coordinates by half the size of the viewport.</i>
+    out.clipSpacePosition.xy = pixelSpacePosition / (viewportSize / 2.0);
+
+    <i>// Set the z component of our clip space position 0 (since we&#x27;re only rendering in</i>
+    <i>//   2-Dimensions for this sample)</i>
+    out.clipSpacePosition.z = 0.0;
+
+    <i>// Set the w component to 1.0 since we don&#x27;t need a perspective divide, which is also not</i>
+    <i>//   necessary when rendering in 2-Dimensions</i>
+    out.clipSpacePosition.w = 1.0;
+
+    <i>// Pass our input textureCoordinate straight to our output RasterizerData. This value will be</i>
+    <i>//   interpolated with the other textureCoordinate values in the vertices that make up the</i>
+    <i>//   triangle.</i>
+    out.textureCoordinate = vertexArray[vertexID].textureCoordinate;
+
+    <b>return</b> out;
+}
+
+<i>// Fragment function</i>
+<b>fragment</b> <b>float4</b> fragmentShader(RasterizerData <b>in</b> [[stage_in]],
+                               <b>texture2d</b>&lt;<b>half</b>&gt; colorTexture [[ texture(BTI_InputImage) ]],
+                               <b>constant</b> <b>float</b>* brightness [[ buffer(BFI_Brightness) ]])
+{
+    <b>constexpr</b> <b>sampler</b> textureSampler (mag_filter::linear,
+                                      min_filter::linear);
+
+    <i>// Sample the texture to obtain a color</i>
+    <b>half4</b> colorSample = colorTexture.sample(textureSampler, <b>in</b>.textureCoordinate);
+    <b>const</b> <b>half</b> hBrightness = static_cast&lt;<b>half</b>&gt;(*brightness);
+    colorSample.rgb = colorSample.rgb * hBrightness;
+
+    <i>// We return the color of the texture</i>
+    <b>return</b> <b>float4</b>(colorSample);
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>PAETileableRemoteBrightness.metal</span><em>29 lines</em></header><pre tabindex="0"><code><i>/* FxGripShader</i>
+<i>{</i>
+<i>    parameters: [</i>
+<i>        { id: 1, type: &quot;float&quot;, name: &quot;Brightness&quot;, key: &quot;brightness&quot;,</i>
+<i>          default: 1.0, minimum: 0.0, maximum: 100.0, slidermin: 0.0, slidermax: 5.0, delta: 0.1 },</i>
+<i>    ],</i>
+<i>}</i>
+<i>*/</i>
+
+<b>struct</b> BrightnessUniforms {
+    <b>float</b> brightness;
+};
+
+<i>// Fragment function</i>
+<b>fragment</b> <b>float4</b> fxGripShaderFragment(FxGripShaderVertexOut <b>in</b> [[stage_in]],
+                               <b>texture2d</b>&lt;<b>half</b>&gt; colorTexture [[ texture(0) ]],
+                               <b>constant</b> BrightnessUniforms &amp;uniforms [[ buffer(0) ]])
+{
+    <b>constexpr</b> <b>sampler</b> textureSampler (mag_filter::linear,
+                                      min_filter::linear);
+
+    <i>// Sample the texture to obtain a color</i>
+    <b>half4</b> colorSample = colorTexture.sample(textureSampler, <b>in</b>.texCoord);
+    <b>const</b> <b>half</b> hBrightness = static_cast&lt;<b>half</b>&gt;(uniforms.brightness);
+    colorSample.rgb = colorSample.rgb * hBrightness;
+
+    <i>// We return the color of the texture</i>
+    <b>return</b> <b>float4</b>(colorSample);
+}</code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Default, bright, half-scale, tiled, and half-float renders are identical pixel for pixel.</li></ul></div><div><h2>Differences</h2><ul><li>The port leaves plug-in properties at their defaults out of the properties dictionary.</li><li>FxGrip renders in the pixel format of the destination tile. Apple’s version logs a message for a half-float surface.</li></ul></div></section>
+</main><footer><a href="Fx3DBox.html">Fx3DBox</a><a href="FxBrightnessAnalysis.html">FxBrightnessAnalysis</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

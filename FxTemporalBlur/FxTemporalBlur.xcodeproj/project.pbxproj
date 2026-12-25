@@ -1,0 +1,599 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 50;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F0C61F9A0000000000000002 /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0C61F9A0000000000000001 /* FxGrip.framework */; };
+		F0C61F9A0000000000000003 /* FxGrip.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = F0C61F9A0000000000000001 /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A20738012399CDA10055512D /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = A20737FC2399CDA10055512D /* MainMenu.xib */; };
+		A20738072399CE510055512D /* FxTemporalBlur.metal in Resources */ = {isa = PBXBuildFile; fileRef = A20738062399CE510055512D /* FxTemporalBlur.metal */; };
+		A207380D2399DE140055512D /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A207380B2399DE140055512D /* InfoPlist.strings */; };
+		A244A5222113BCA40019A98F /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A244A5212113BCA40019A98F /* Cocoa.framework */; };
+		A244A5292113BCA40019A98F /* FxTemporalBlur.pluginkit in Embed PlugIns */ = {isa = PBXBuildFile; fileRef = A244A5282113BCA40019A98F /* FxTemporalBlur.pluginkit */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A244A52D2113BCA40019A98F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A244A52C2113BCA40019A98F /* Foundation.framework */; };
+		A244A52F2113BCA40019A98F /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A244A52E2113BCA40019A98F /* AppKit.framework */; };
+		A244A5312113BCA40019A98F /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A244A5302113BCA40019A98F /* Accelerate.framework */; };
+		A244A5352113BCA40019A98F /* FxPlug.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A244A5342113BCA40019A98F /* FxPlug.framework */; };
+		A244A54A2113BCA40019A98F /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = A244A5492113BCA40019A98F /* AppDelegate.m */; };
+		A244A54C2113BCA40019A98F /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = A244A54B2113BCA40019A98F /* main.m */; };
+		A244A55F2113BCA40019A98F /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = A244A55E2113BCA40019A98F /* main.m */; };
+		A244A5812113BE480019A98F /* FxTemporalBlur.m in Sources */ = {isa = PBXBuildFile; fileRef = A244A57F2113BE480019A98F /* FxTemporalBlur.m */; };
+		A244A5842113BF230019A98F /* FxPlug.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = A244A5342113BCA40019A98F /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A277832F2C2DE42F00E0261F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A277832D2C2DE42F00E0261F /* Localizable.strings */; };
+		A28AB5E2239F20B80091EE84 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = A28AB5DE239F20B80091EE84 /* Credits.rtf */; };
+		A28AB5E3239F20B80091EE84 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A28AB5E0239F20B80091EE84 /* InfoPlist.strings */; };
+		F0164A552F7C70F900000B0A /* PluginManager.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = A244A5322113BCA40019A98F /* PluginManager.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A244A52A2113BCA40019A98F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A244A5162113BCA40019A98F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A244A5272113BCA40019A98F;
+			remoteInfo = "XPC Service";
+		};
+		A244A5412113BCA40019A98F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A244A5162113BCA40019A98F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A244A5272113BCA40019A98F;
+			remoteInfo = "XPC Service";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A244A57B2113BCA40019A98F /* Embed PlugIns */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A244A5292113BCA40019A98F /* FxTemporalBlur.pluginkit in Embed PlugIns */,
+			);
+			name = "Embed PlugIns";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A244A5822113BF0B0019A98F /* Copy Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				F0C61F9A0000000000000003 /* FxGrip.framework in Copy Frameworks */,
+				F0164A552F7C70F900000B0A /* PluginManager.framework in Copy Frameworks */,
+				A244A5842113BF230019A98F /* FxPlug.framework in Copy Frameworks */,
+			);
+			name = "Copy Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		F0C61F9A0000000000000001 /* FxGrip.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FxGrip.framework; path = ../Frameworks/FxGrip.framework; sourceTree = SOURCE_ROOT; };
+		A20738062399CE510055512D /* FxTemporalBlur.metal */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = FxTemporalBlur.metal; path = FxTemporalBlur/PlugIn/FxTemporalBlur.metal; sourceTree = SOURCE_ROOT; };
+		A207380C2399DE140055512D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = PlugIn/en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A244A51E2113BCA40019A98F /* FxTemporalBlur.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FxTemporalBlur.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A244A5212113BCA40019A98F /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		A244A5282113BCA40019A98F /* FxTemporalBlur.pluginkit */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FxTemporalBlur.pluginkit; sourceTree = BUILT_PRODUCTS_DIR; };
+		A244A52C2113BCA40019A98F /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		A244A52E2113BCA40019A98F /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		A244A5302113BCA40019A98F /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
+		A244A5322113BCA40019A98F /* PluginManager.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PluginManager.framework; path = /Library/Developer/Frameworks/PluginManager.framework; sourceTree = "<absolute>"; };
+		A244A5342113BCA40019A98F /* FxPlug.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FxPlug.framework; path = /Library/Developer/Frameworks/FxPlug.framework; sourceTree = "<absolute>"; };
+		A244A5472113BCA40019A98F /* Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Prefix.pch; path = "Wrapper Application/Prefix.pch"; sourceTree = "<group>"; };
+		A244A5482113BCA40019A98F /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = "Wrapper Application/AppDelegate.h"; sourceTree = "<group>"; };
+		A244A5492113BCA40019A98F /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = "Wrapper Application/AppDelegate.m"; sourceTree = "<group>"; };
+		A244A54B2113BCA40019A98F /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = "Wrapper Application/main.m"; sourceTree = "<group>"; };
+		A244A54D2113BCA40019A98F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = "Wrapper Application/Info.plist"; sourceTree = "<group>"; };
+		A244A5572113BCA40019A98F /* SandboxEntitlements.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = SandboxEntitlements.entitlements; path = "Wrapper Application/SandboxEntitlements.entitlements"; sourceTree = "<group>"; };
+		A244A55A2113BCA40019A98F /* Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Prefix.pch; path = PlugIn/Prefix.pch; sourceTree = "<group>"; };
+		A244A55E2113BCA40019A98F /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = PlugIn/main.m; sourceTree = "<group>"; };
+		A244A5602113BCA40019A98F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = PlugIn/Info.plist; sourceTree = "<group>"; };
+		A244A57F2113BE480019A98F /* FxTemporalBlur.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = FxTemporalBlur.m; path = PlugIn/FxTemporalBlur.m; sourceTree = "<group>"; };
+		A244A5802113BE480019A98F /* FxTemporalBlur.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = FxTemporalBlur.h; path = PlugIn/FxTemporalBlur.h; sourceTree = "<group>"; };
+		A277832E2C2DE42F00E0261F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = PlugIn/en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A28AB5DD239F20680091EE84 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = "Wrapper Application/Base.lproj/MainMenu.xib"; sourceTree = "<group>"; };
+		A28AB5DF239F20B80091EE84 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = Base; path = "Wrapper Application/Base.lproj/Credits.rtf"; sourceTree = "<group>"; };
+		A28AB5E1239F20B80091EE84 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Base; path = "Wrapper Application/Base.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A244A51B2113BCA40019A98F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A244A5222113BCA40019A98F /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A244A5242113BCA40019A98F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0C61F9A0000000000000002 /* FxGrip.framework in Frameworks */,
+				A244A5312113BCA40019A98F /* Accelerate.framework in Frameworks */,
+				A244A52D2113BCA40019A98F /* Foundation.framework in Frameworks */,
+				A244A52F2113BCA40019A98F /* AppKit.framework in Frameworks */,
+				A244A5352113BCA40019A98F /* FxPlug.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A244A5152113BCA40019A98F = {
+			isa = PBXGroup;
+			children = (
+				A244A5452113BCA40019A98F /* FxTemporalBlur */,
+				A244A5202113BCA40019A98F /* Frameworks */,
+				A244A51F2113BCA40019A98F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A244A51F2113BCA40019A98F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A244A51E2113BCA40019A98F /* FxTemporalBlur.app */,
+				A244A5282113BCA40019A98F /* FxTemporalBlur.pluginkit */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A244A5202113BCA40019A98F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A244A5212113BCA40019A98F /* Cocoa.framework */,
+				A244A52C2113BCA40019A98F /* Foundation.framework */,
+				A244A52E2113BCA40019A98F /* AppKit.framework */,
+				A244A5302113BCA40019A98F /* Accelerate.framework */,
+				A244A5322113BCA40019A98F /* PluginManager.framework */,
+				F0C61F9A0000000000000001 /* FxGrip.framework */,
+				A244A5342113BCA40019A98F /* FxPlug.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A244A5452113BCA40019A98F /* FxTemporalBlur */ = {
+			isa = PBXGroup;
+			children = (
+				A244A5462113BCA40019A98F /* Wrapper Application */,
+				A244A5592113BCA40019A98F /* PlugIn */,
+			);
+			path = FxTemporalBlur;
+			sourceTree = "<group>";
+		};
+		A244A5462113BCA40019A98F /* Wrapper Application */ = {
+			isa = PBXGroup;
+			children = (
+				A244A5472113BCA40019A98F /* Prefix.pch */,
+				A244A5482113BCA40019A98F /* AppDelegate.h */,
+				A244A5492113BCA40019A98F /* AppDelegate.m */,
+				A244A54B2113BCA40019A98F /* main.m */,
+				A244A54D2113BCA40019A98F /* Info.plist */,
+				A28AB5DE239F20B80091EE84 /* Credits.rtf */,
+				A28AB5E0239F20B80091EE84 /* InfoPlist.strings */,
+				A20737FC2399CDA10055512D /* MainMenu.xib */,
+				A244A5572113BCA40019A98F /* SandboxEntitlements.entitlements */,
+			);
+			name = "Wrapper Application";
+			sourceTree = "<group>";
+		};
+		A244A5592113BCA40019A98F /* PlugIn */ = {
+			isa = PBXGroup;
+			children = (
+				A244A5802113BE480019A98F /* FxTemporalBlur.h */,
+				A244A57F2113BE480019A98F /* FxTemporalBlur.m */,
+				A20738062399CE510055512D /* FxTemporalBlur.metal */,
+				A244A55A2113BCA40019A98F /* Prefix.pch */,
+				A244A55E2113BCA40019A98F /* main.m */,
+				A244A5602113BCA40019A98F /* Info.plist */,
+				A207380B2399DE140055512D /* InfoPlist.strings */,
+				A277832D2C2DE42F00E0261F /* Localizable.strings */,
+			);
+			name = PlugIn;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A244A51D2113BCA40019A98F /* Wrapper Application */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A244A57C2113BCA40019A98F /* Build configuration list for PBXNativeTarget "Wrapper Application" */;
+			buildPhases = (
+				A244A51A2113BCA40019A98F /* Sources */,
+				A244A51B2113BCA40019A98F /* Frameworks */,
+				A244A51C2113BCA40019A98F /* Resources */,
+				A244A57B2113BCA40019A98F /* Embed PlugIns */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A244A52B2113BCA40019A98F /* PBXTargetDependency */,
+				A244A5422113BCA40019A98F /* PBXTargetDependency */,
+			);
+			name = "Wrapper Application";
+			productName = "Wrapper Application";
+			productReference = A244A51E2113BCA40019A98F /* FxTemporalBlur.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A244A5272113BCA40019A98F /* XPC Service */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A244A5782113BCA40019A98F /* Build configuration list for PBXNativeTarget "XPC Service" */;
+			buildPhases = (
+				A244A5232113BCA40019A98F /* Sources */,
+				A244A5242113BCA40019A98F /* Frameworks */,
+				A244A5252113BCA40019A98F /* Resources */,
+				A244A5822113BF0B0019A98F /* Copy Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "XPC Service";
+			productName = "XPC Service";
+			productReference = A244A5282113BCA40019A98F /* FxTemporalBlur.pluginkit */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A244A5162113BCA40019A98F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1030;
+				ORGANIZATIONNAME = "Apple, Inc.";
+				TargetAttributes = {
+					A244A51D2113BCA40019A98F = {
+						CreatedOnToolsVersion = 9.3;
+					};
+					A244A5272113BCA40019A98F = {
+						CreatedOnToolsVersion = 9.3;
+					};
+				};
+			};
+			buildConfigurationList = A244A5192113BCA40019A98F /* Build configuration list for PBXProject "FxTemporalBlur" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A244A5152113BCA40019A98F;
+			productRefGroup = A244A51F2113BCA40019A98F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A244A51D2113BCA40019A98F /* Wrapper Application */,
+				A244A5272113BCA40019A98F /* XPC Service */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A244A51C2113BCA40019A98F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A28AB5E3239F20B80091EE84 /* InfoPlist.strings in Resources */,
+				A28AB5E2239F20B80091EE84 /* Credits.rtf in Resources */,
+				A20738012399CDA10055512D /* MainMenu.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A244A5252113BCA40019A98F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20738072399CE510055512D /* FxTemporalBlur.metal in Resources */,
+				A207380D2399DE140055512D /* InfoPlist.strings in Resources */,
+				A277832F2C2DE42F00E0261F /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A244A51A2113BCA40019A98F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A244A54C2113BCA40019A98F /* main.m in Sources */,
+				A244A54A2113BCA40019A98F /* AppDelegate.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A244A5232113BCA40019A98F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A244A55F2113BCA40019A98F /* main.m in Sources */,
+				A244A5812113BE480019A98F /* FxTemporalBlur.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A244A52B2113BCA40019A98F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A244A5272113BCA40019A98F /* XPC Service */;
+			targetProxy = A244A52A2113BCA40019A98F /* PBXContainerItemProxy */;
+		};
+		A244A5422113BCA40019A98F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A244A5272113BCA40019A98F /* XPC Service */;
+			targetProxy = A244A5412113BCA40019A98F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A20737FC2399CDA10055512D /* MainMenu.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A28AB5DD239F20680091EE84 /* Base */,
+			);
+			name = MainMenu.xib;
+			sourceTree = "<group>";
+		};
+		A207380B2399DE140055512D /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A207380C2399DE140055512D /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A277832D2C2DE42F00E0261F /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A277832E2C2DE42F00E0261F /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A28AB5DE239F20B80091EE84 /* Credits.rtf */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A28AB5DF239F20B80091EE84 /* Base */,
+			);
+			name = Credits.rtf;
+			sourceTree = "<group>";
+		};
+		A28AB5E0239F20B80091EE84 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A28AB5E1239F20B80091EE84 /* Base */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		A244A5722113BCA40019A98F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADDITIONAL_SDKS = /Library/Developer/SDKs/FxPlug.sdk;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../Frameworks",
+					/Library/Frameworks,
+					"$(inherited)",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		A244A5732113BCA40019A98F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADDITIONAL_SDKS = /Library/Developer/SDKs/FxPlug.sdk;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../Frameworks",
+					/Library/Frameworks,
+					"$(inherited)",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A244A5792113BCA40019A98F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = FxTemporalBlur/PlugIn/Prefix.pch;
+				INFOPLIST_FILE = FxTemporalBlur/PlugIn/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = FxTemporalBlur;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Debug;
+		};
+		A244A57A2113BCA40019A98F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = FxTemporalBlur/PlugIn/Prefix.pch;
+				INFOPLIST_FILE = FxTemporalBlur/PlugIn/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = FxTemporalBlur;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Release;
+		};
+		A244A57D2113BCA40019A98F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "FxTemporalBlur/Wrapper Application/SandboxEntitlements.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "FxTemporalBlur/Wrapper Application/Prefix.pch";
+				INFOPLIST_FILE = "FxTemporalBlur/Wrapper Application/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = FxTemporalBlur;
+			};
+			name = Debug;
+		};
+		A244A57E2113BCA40019A98F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "FxTemporalBlur/Wrapper Application/SandboxEntitlements.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "FxTemporalBlur/Wrapper Application/Prefix.pch";
+				INFOPLIST_FILE = "FxTemporalBlur/Wrapper Application/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = FxTemporalBlur;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A244A5192113BCA40019A98F /* Build configuration list for PBXProject "FxTemporalBlur" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A244A5722113BCA40019A98F /* Debug */,
+				A244A5732113BCA40019A98F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A244A5782113BCA40019A98F /* Build configuration list for PBXNativeTarget "XPC Service" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A244A5792113BCA40019A98F /* Debug */,
+				A244A57A2113BCA40019A98F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A244A57C2113BCA40019A98F /* Build configuration list for PBXNativeTarget "Wrapper Application" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A244A57D2113BCA40019A98F /* Debug */,
+				A244A57E2113BCA40019A98F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A244A5162113BCA40019A98F /* Project object */;
+}

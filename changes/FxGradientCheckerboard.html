@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxGradientCheckerboard: Apple to FxGrip</title>
+<meta name="description" content="A checkerboard generator whose second color can be a gradient. FxGrip samples the gradient, uploads it, and hands it to the shader by name.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html" aria-current=page>GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx<wbr>Gradient<wbr>Checkerboard</h1><p class="lede">A checkerboard generator whose second color can be a gradient. FxGrip samples the gradient, uploads it, and hands it to the shader by name.</p><p class="big"><span>924</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>195</strong> lines of plug-in code</p><p class="small">The diff adds 93 lines and removes 820, project settings included.</p></div><figure class="cmp"><img src="images/FxGradientCheckerboard-gradient.webp" alt="Gradient" width="640" height="360"><div class="top"><img src="images/FxGradientCheckerboard.webp" alt="Color" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Color with Gradient"><span class="t l">Color</span><span class="t r">Gradient</span></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Gradient<wbr>Checkerboard<wbr>.mm</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:23.32%"></s></div><div class="num" role="cell"><span>476</span> <em>111</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:55.25%"></s><s class="g" style="--from:55.25%;width:0.00%"></s></div><div class="num" role="cell"><span>263</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Gradient<wbr>Checkerboard<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:19.96%"></s><s class="g" style="--from:19.96%;width:12.18%"></s></div><div class="num" role="cell"><span>95</span> <em>58</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Gradient<wbr>Checkerboard<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:7.56%"></s><s class="g" style="--from:7.56%;width:0.00%"></s></div><div class="num" role="cell"><span>36</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:5.46%"></s><s class="g" style="--from:5.46%;width:0.00%"></s></div><div class="num" role="cell"><span>26</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Gradient<wbr>Checkerboard<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.15%"></s><s class="g" style="--from:3.15%;width:2.73%"></s></div><div class="num" role="cell"><span>15</span> <em>13</em></div></div></div><p class="small">Same length in both: Prefix.pch, main.m.</p></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 5 of the 9.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>parameterChanged</strong><span>React to a parameter edit</span></li><li class="a"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="a"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="a"><strong>renderDestinationImage</strong><span>Render a tile</span></li></ul></div></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>Reading the parameters</h3><p>Apple reads five parameters and packs them, with the gradient samples, into one buffer. The port declares them.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxGradientCheckerboard.mm</span><em>98 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)pluginState:(NSData * _Nonnull *)pluginState
+             atTime:(CMTime)renderTime
+            quality:(FxQuality)qualityLevel
+              error:(<b>NSError</b> * _Nullable *)error
+{
+    <b>id</b>&lt;FxParameterRetrievalAPI_v6&gt;  paramAPI    =
+        [_apiManager apiForProtocol:@protocol(FxParameterRetrievalAPI_v6)];
+    <b>if</b> (paramAPI == <b>nil</b>)
+    {
+        NSString*   description =
+        [NSString stringWithFormat:<q>@"Unable to get the FxParameterRetrievalAPI_v6 "</q>
+         <q>"in %s"</q>, __func__];
+        <b>if</b> (error != <b>nil</b>)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_APIUnavailable
+                                     userInfo:@{ NSLocalizedDescriptionKey : description }];
+        }
+
+        <b>return</b> <b>NO</b>;
+    }
+
+    <b>BOOL</b>                result = <b>NO</b>;
+    CheckerboardParams  params;
+
+    <b>double</b>  checkerSize = 80.0;
+    [paramAPI getFloatValue:&amp;checkerSize
+              fromParameter:kCB_CheckerSize
+                      atTime:renderTime];
+    params.checkerSize = static_cast&lt;<b>float</b>&gt;(checkerSize);
+
+    <b>BOOL</b>    useGradient = <b>NO</b>;
+    [paramAPI getBoolValue:&amp;useGradient
+             fromParameter:kCB_UseGradient
+                    atTime:renderTime];
+    params.useGradient = useGradient;
+
+    <b>double</b> red1 = 0.0;
+    <b>double</b> green1 = 0.0;
+    <b>double</b> blue1 = 0.0;
+    <b>double</b> alpha1 = 1.0;
+    [paramAPI getRedValue:&amp;red1
+               greenValue:&amp;green1
+                blueValue:&amp;blue1
+               alphaValue:&amp;alpha1
+            fromParameter:kCB_CheckerColor1
+                   atTime:renderTime];
+    <b>float</b>   alpha   = static_cast&lt;<b>float</b>&gt;(alpha1);
+    params.red1 = static_cast&lt;<b>float</b>&gt;(red1) * alpha;
+    params.green1 = static_cast&lt;<b>float</b>&gt;(green1) * alpha;
+    params.blue1 = static_cast&lt;<b>float</b>&gt;(blue1) * alpha;
+    params.alpha1 = alpha;
+
+    <b>double</b>  red2    = 1.0;
+    <b>double</b>  green2  = 1.0;
+    <b>double</b>  blue2   = 1.0;
+    <b>double</b>  alpha2  = 1.0;
+    [paramAPI getRedValue:&amp;red2
+               greenValue:&amp;green2
+                blueValue:&amp;blue2
+               alphaValue:&amp;alpha2
+                 fromParameter:kCB_CheckerColor2
+                 atTime:renderTime];
+    alpha = static_cast&lt;<b>float</b>&gt;(alpha2);
+    params.red2 = static_cast&lt;<b>float</b>&gt;(red2) * alpha;
+    params.green2 = static_cast&lt;<b>float</b>&gt;(green2) * alpha;
+    params.blue2 = static_cast&lt;<b>float</b>&gt;(blue2) * alpha;
+    params.alpha2 = alpha;
+
+    NSMutableData*  paramData   = [NSMutableData data];
+    [paramData appendBytes:&amp;params
+                    length:sizeof(params)];
+
+    <b>const</b> <b>int</b> numSamples = 256;
+    <b>float</b>*  samples = new <b>float</b> [ numSamples * 4 ];
+    [paramAPI getGradientSamples:samples
+                      numSamples:numSamples
+                           depth:4
+                   fromParameter:kCB_Gradient
+                          atTime:renderTime];
+
+    [paramData appendBytes:&amp;numSamples
+                    length:sizeof(numSamples)];
+    [paramData appendBytes:samples
+                    length:sizeof(<b>float</b>) * 4 * numSamples];
+
+    <b>if</b> (paramData == <b>nil</b>)
+    {
+        NSLog(<q>@"Generated nil state!"</q>);
+    }
+    <b>else</b>
+    {
+        *pluginState = paramData;
+        result = <b>YES</b>;
+    }
+
+    <b>return</b> result;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxGradientCheckerboard.metal</span><em>18 lines</em></header><pre tabindex="0"><code><i>/* FxGripShader</i>
+<i>{</i>
+<i>    parameters: [</i>
+<i>        { id: 1, type: &quot;float&quot;, name: &quot;Cell Size&quot;, key: &quot;checkerSize&quot;,</i>
+<i>          default: 80.0, minimum: 1.0, maximum: 1000.0, slidermin: 1.0, slidermax: 1000.0, delta: 1.0 },</i>
+<i>        { id: 2, type: &quot;rgba&quot;, name: &quot;Color 1&quot;, key: &quot;color1&quot;,</i>
+<i>          default: { red: 1.0, green: 0.0, blue: 0.0, alpha: 1.0 } },</i>
+<i>        { id: 5, type: &quot;toggle&quot;, name: &quot;Use Gradient for Color 2&quot;, key: &quot;useGradient&quot;,</i>
+<i>          default: false, selector: &quot;manageUseGradient&quot; },</i>
+<i>        { id: 3, type: &quot;rgba&quot;, name: &quot;Color 2&quot;, key: &quot;color2&quot;,</i>
+<i>          default: { red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0 } },</i>
+<i>        { id: 4, type: &quot;gradient&quot;, name: &quot;Gradient&quot;, key: &quot;gradient&quot;, flags: &quot;disabled&quot;,</i>
+<i>          gradientsamples: 256, gradientdepth: &quot;float&quot; },</i>
+<i>        { id: 6, type: &quot;point&quot;, name: &quot;Image Origin&quot;, key: &quot;imageOrigin&quot; },</i>
+<i>        { id: 7, type: &quot;point&quot;, name: &quot;Image Size&quot;, key: &quot;imageSize&quot; },</i>
+<i>    ],</i>
+<i>}</i>
+<i>*/</i></code></pre></div></div></article>
+<article><h3>Enabling the right control</h3><p>The checkbox names this method. FxGrip changes the flags.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxGradientCheckerboard.mm</span><em>50 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)parameterChanged:(UInt32)paramID
+                  atTime:(CMTime)time
+                   error:(<b>NSError</b> * _Nullable *)error
+{
+    <b>if</b> (paramID == kCB_UseGradient)
+    {
+        <b>id</b>&lt;FxParameterRetrievalAPI_v6&gt;  getAPI  = [_apiManager apiForProtocol:@protocol(FxParameterRetrievalAPI_v6)];
+        <b>id</b>&lt;FxParameterSettingAPI_v5&gt;    setAPI  = [_apiManager apiForProtocol:@protocol(FxParameterSettingAPI_v5)];
+        <b>if</b> ((getAPI == <b>nil</b>) || (setAPI == <b>nil</b>))
+        {
+            <b>if</b> (error)
+            {
+                *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                             code:kFxError_APIUnavailable
+                                         userInfo:@{ NSLocalizedDescriptionKey : <q>@"Unable to get the param get/set API in -parameterChanged:"</q> }];
+            }
+            <b>return</b> <b>NO</b>;
+        }
+
+        <b>BOOL</b>    useGradient = <b>NO</b>;
+        [getAPI getBoolValue:&amp;useGradient
+               fromParameter:kCB_UseGradient
+                      atTime:time];
+
+        FxParameterFlags    colorFlags  = kFxParameterFlag_DEFAULT;
+        FxParameterFlags    gradientFlags   = kFxParameterFlag_DEFAULT;
+        [getAPI getParameterFlags:&amp;colorFlags
+                    fromParameter:kCB_CheckerColor2];
+        [getAPI getParameterFlags:&amp;gradientFlags
+                    fromParameter:kCB_Gradient];
+
+        <b>if</b> (useGradient)
+        {
+            colorFlags |= kFxParameterFlag_DISABLED;
+            gradientFlags &amp;= ~kFxParameterFlag_DISABLED;
+        }
+        <b>else</b>
+        {
+            colorFlags &amp;= ~kFxParameterFlag_DISABLED;
+            gradientFlags |= kFxParameterFlag_DISABLED;
+        }
+
+        [setAPI setParameterFlags:colorFlags
+                      toParameter:kCB_CheckerColor2];
+        [setAPI setParameterFlags:gradientFlags
+                      toParameter:kCB_Gradient];
+    }
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxGradientCheckerboard.mm</span><em>10 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)manageUseGradient:(FxParameterId)paramID
+                   atTime:(CMTime)time
+                    error:(<b>NSError</b> * _Nullable *)error
+{
+    <b>BOOL</b>    useGradient = [(FxGripToggleParameter *)<b>self</b>[paramID] valueAtTime:time];
+    <b>self</b>[kCB_CheckerColor2].flagDisabled = useGradient;
+    <b>self</b>[kCB_Gradient].flagDisabled = !useGradient;
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div></div></article>
+<article><h3>Rendering</h3><p>The port adds the image’s origin and size, which exist only at render time.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxGradientCheckerboard.mm</span><em>171 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
+                  sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+                   pluginState:(NSData *)pluginState
+                        atTime:(CMTime)renderTime
+                         error:(<b>NSError</b> * _Nullable *)outError
+{
+    <b>if</b> (pluginState == <b>nil</b>)
+    {
+        <b>if</b> (outError != <b>nil</b>)
+        {
+            *outError = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                            code:kFxError_InvalidParameter
+                                        userInfo:@{ NSLocalizedDescriptionKey : <q>@"Plugin State is nil"</q> }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <i>// Metal setup</i>
+    FxMTLDeviceCache*  deviceCache      = [FxMTLDeviceCache deviceCache];
+    <b>id</b>&lt;MTLCommandQueue&gt; commandQueue    = [deviceCache commandQueueWithRegistryID:destinationImage.deviceRegistryID];
+    <b>if</b> (commandQueue == <b>nil</b>)
+    {
+        NSLog (<q>@"Unable to get command queue! May need to increase cache size!"</q>);
+        <b>return</b> <b>NO</b>;
+    }
+    <b>id</b>&lt;MTLCommandBuffer&gt;    commandBuffer   = [commandQueue commandBuffer];
+    commandBuffer.label = <q>@"TileableRemoteCheckerboard Command Buffer"</q>;
+    [commandBuffer enqueue];
+
+    <i>// Unpack the gradient samples</i>
+    <b>const</b> CheckerboardParams*   unpackedState   = (CheckerboardParams*)[pluginState bytes];
+    <b>int</b> numSamples = *reinterpret_cast&lt;<b>const</b> <b>int</b>*&gt;(reinterpret_cast&lt;<b>const</b> UInt8*&gt;(unpackedState) + sizeof(CheckerboardParams));
+    <b>const</b> FxRGBA32* gradientSamples  = reinterpret_cast&lt;<b>const</b> FxRGBA32*&gt;(reinterpret_cast&lt;<b>const</b> UInt8*&gt;(unpackedState) + sizeof(CheckerboardParams) + sizeof(<b>int</b>));
+
+    <i>// Make a texture out of the gradient samples</i>
+    MTLTextureDescriptor*   textureDescriptor   = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA32Float
+                                                                                                     width:numSamples
+                                                                                                    height:1
+                                                                                                 mipmapped:<b>NO</b>];
+    <b>id</b>&lt;MTLDevice&gt;   <b>device</b> = [deviceCache deviceWithRegistryID:destinationImage.deviceRegistryID];
+    <b>id</b>&lt;MTLTexture&gt;  inputTexture    = [<b>device</b> newTextureWithDescriptor:textureDescriptor];
+    MTLRegion   region = {
+        { 0, 0, 0 },
+        { static_cast&lt;NSUInteger&gt;(numSamples), 1, 1 }
+    };
+    [inputTexture replaceRegion:region
+                    mipmapLevel:0
+                      withBytes:gradientSamples
+                    bytesPerRow:numSamples * sizeof(FxRGBA32)];
+    <b>id</b>&lt;MTLTexture&gt;  outputTexture   = [destinationImage metalTextureForDevice:<b>device</b>];
+
+    <i>// Set up our color pass attachment descriptor with the output texture</i>
+    MTLRenderPassColorAttachmentDescriptor* colorAttachmentDescriptor   = [[MTLRenderPassColorAttachmentDescriptor alloc] <b>init</b>];
+    colorAttachmentDescriptor.texture = outputTexture;
+    colorAttachmentDescriptor.clearColor = MTLClearColorMake(0.0, 0.5, 1.0, 1.0);
+    colorAttachmentDescriptor.loadAction = MTLLoadActionClear;
+    MTLRenderPassDescriptor*    renderPassDescriptor    = [MTLRenderPassDescriptor renderPassDescriptor];
+    renderPassDescriptor.colorAttachments [ 0 ] = colorAttachmentDescriptor;
+    <b>id</b>&lt;MTLRenderCommandEncoder&gt;   commandEncoder  = [commandBuffer renderCommandEncoderWithDescriptor:renderPassDescriptor];
+
+    <i>// Rendering</i>
+
+    <i>// Calculate the vertex coordinates and the texture coordinates</i>
+    <b>float</b>   outputWidth     = static_cast&lt;<b>float</b>&gt;(destinationImage.tilePixelBounds.right - destinationImage.tilePixelBounds.left);
+    <b>float</b>   outputHeight    = static_cast&lt;<b>float</b>&gt;(destinationImage.tilePixelBounds.top - destinationImage.tilePixelBounds.bottom);
+
+    <b>float</b>   fullWidth       = static_cast&lt;<b>float</b>&gt;(destinationImage.imagePixelBounds.right - destinationImage.imagePixelBounds.left);
+    <b>float</b>   fullHeight      = static_cast&lt;<b>float</b>&gt;(destinationImage.imagePixelBounds.top - destinationImage.imagePixelBounds.bottom);
+
+    <b>float</b>   textureLeft     = static_cast&lt;<b>float</b>&gt;(destinationImage.tilePixelBounds.left - destinationImage.imagePixelBounds.left) / fullWidth;
+    <b>float</b>   textureRight    = static_cast&lt;<b>float</b>&gt;(destinationImage.tilePixelBounds.right - destinationImage.imagePixelBounds.left) / fullWidth;
+    <b>float</b>   textureBottom   = static_cast&lt;<b>float</b>&gt;(destinationImage.tilePixelBounds.bottom - destinationImage.imagePixelBounds.bottom) / fullHeight;
+    <b>float</b>   textureTop      = static_cast&lt;<b>float</b>&gt;(destinationImage.tilePixelBounds.top - destinationImage.imagePixelBounds.bottom) / fullHeight;
+
+    Vertex2D    vertices[]  = {
+        { {  outputWidth / 2.0f, -outputHeight / 2.0f }, { textureRight, textureTop } },
+        { { -outputWidth / 2.0f, -outputHeight / 2.0f }, { textureLeft, textureTop } },
+        { {  outputWidth / 2.0f,  outputHeight / 2.0f }, { textureRight, textureBottom } },
+        { { -outputWidth / 2.0f,  outputHeight / 2.0f }, { textureLeft, textureBottom } }
+    };
+
+    <i>// Set up our vertex and fragment shader arguments</i>
+    MTLViewport viewport    = {
+        0, 0, outputWidth, outputHeight, -1.0, 1.0
+    };
+    [commandEncoder setViewport:viewport];
+
+    <b>id</b>&lt;MTLRenderPipelineState&gt;  pipelineState   = [deviceCache pipelineStateWithRegistryID:destinationImage.deviceRegistryID
+                                                                           andFragmentName:<q>@"checkerboard"</q>];
+    [commandEncoder setRenderPipelineState:pipelineState];
+
+    [commandEncoder setVertexBytes:vertices
+                            length:sizeof(vertices)
+                           atIndex:CVI_Vertices];
+
+    [commandEncoder setFragmentTexture:inputTexture
+                               atIndex:CTI_Gradient];
+
+    simd_uint2  viewportSize = {
+        static_cast&lt;unsigned <b>int</b>&gt;(outputWidth),
+        static_cast&lt;unsigned <b>int</b>&gt;(outputHeight)
+    };
+    [commandEncoder setVertexBytes:&amp;viewportSize
+                            length:sizeof(viewportSize)
+                           atIndex:CVI_ViewportSize];
+
+
+    FxMatrix44* inversePT = [destinationImage inversePixelTransform];
+    Matrix44Data*   matrix = [inversePT matrix];
+
+    simd_float2 checkerSize = {
+        unpackedState-&gt;checkerSize / static_cast&lt;<b>float</b>&gt;((*matrix)[0][0]),
+        unpackedState-&gt;checkerSize / static_cast&lt;<b>float</b>&gt;((*matrix)[1][1])
+    };
+
+    simd_float4 color1 = {
+        unpackedState-&gt;red1,
+        unpackedState-&gt;green1,
+        unpackedState-&gt;blue1,
+        unpackedState-&gt;alpha1
+    };
+
+    simd_float4 color2  = {
+        unpackedState-&gt;red2,
+        unpackedState-&gt;green2,
+        unpackedState-&gt;blue2,
+        unpackedState-&gt;alpha2
+    };
+
+    simd_float2 imageDimensions = {
+        fullWidth,
+        fullHeight
+    };
+
+    <b>bool</b> useGradient = unpackedState-&gt;useGradient;
+    [commandEncoder setFragmentBytes:&amp;checkerSize
+                              length:sizeof(checkerSize)
+                             atIndex:CFI_CheckerSize];
+    [commandEncoder setFragmentBytes:&amp;color1
+                              length:sizeof(color1)
+                             atIndex:CFI_CheckerColor1];
+    [commandEncoder setFragmentBytes:&amp;color2
+                              length:sizeof(color2)
+                             atIndex:CFI_CheckerColor2];
+    [commandEncoder setFragmentBytes:&amp;imageDimensions
+                              length:sizeof(imageDimensions)
+                             atIndex:CFI_ImageSize];
+    [commandEncoder setFragmentBytes:&amp;useGradient
+                              length:sizeof(useGradient)
+                             atIndex:CFI_UseGradient];
+
+    <i>// Draw the results</i>
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangleStrip
+                       vertexStart:0
+                       vertexCount:4];
+
+    <i>// Clean up</i>
+    [commandEncoder endEncoding];
+    [commandBuffer commit];
+    [commandBuffer waitUntilScheduled];
+
+    [colorAttachmentDescriptor release];
+
+    [deviceCache returnCommandQueueToCache:commandQueue];
+
+    [inputTexture release];
+
+    <b>return</b> <b>YES</b>;
+}
+
+@end</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxGradientCheckerboard.mm</span><em>21 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
+                  sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+                   pluginCoder:(NSCoder *)pluginCoder
+                        atTime:(CMTime)renderTime
+                         error:(<b>NSError</b> * _Nullable *)outError
+{
+    FxGripShaderValues* values  = [pluginCoder decodeObjectOfClass:[FxGripShaderValues <b>class</b>]
+                                                            forKey:kFxGripShaderValuesCoderKey];
+    FxRect              bounds  = destinationImage.imagePixelBounds;
+    [values setComponents:@[ @(bounds.left), @(bounds.bottom) ] forKey:<q>@"imageOrigin"</q>];
+    [values setComponents:@[ @(bounds.right - bounds.left), @(bounds.top - bounds.bottom) ] forKey:<q>@"imageSize"</q>];
+
+    <b>return</b> [<b>self</b>.shaderPipeline renderDestinationImage:destinationImage
+                                          sourceImages:sourceImages
+                                         keyedTextures:@{ <q>@"gradient"</q> : [pluginCoder decodeGradientAtIndex:kCB_Gradient
+                                                                                                    <b>device</b>:destinationImage.<b>device</b>] }
+                                                values:values
+                                         hostPrimaries:kFxColorPrimaries_Rec709
+                                             colorInfo:<b>self</b>.desiredProcessingColorInfo
+                                                 error:outError];
+}</code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Default, translucent, gradient, half-scale, and tiled renders are identical pixel for pixel.</li></ul></div><div><h2>Differences</h2><ul><li>The image origin and size are extra shader records, removed from the inspector by <code>parametersConfiguration</code>.</li><li>FxGrip draws in the pixel format of the destination tile. Apple’s pipeline is fixed to half float.</li></ul></div></section>
+<section><h2>Found in Apple’s version</h2><ul><li>The gradient is requested with a depth of 4, the number of bytes. The constant for 32-bit float, <code>kFxDepth_FLOAT32</code>, is 3.</li></ul></section>
+</main><footer><a href="FxPictureInPicture.html">FxPictureInPicture</a><a href="FxShape.html">FxShape</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

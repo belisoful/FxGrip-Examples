@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxSimpleColorCorrector: Apple to FxGrip</title>
+<meta name="description" content="Tints the clip with a color wheel in the inspector or in a window, and moves the playhead between instances of the effect. FxGrip supplies the window, the instance list, and the view’s link to its parameter.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html" aria-current=page>SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx<wbr>Simple<wbr>Color<wbr>Corrector</h1><p class="lede">Tints the clip with a color wheel in the inspector or in a window, and moves the playhead between instances of the effect. FxGrip supplies the window, the instance list, and the view’s link to its parameter.</p><p class="big"><span>1,780</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>714</strong> lines of plug-in code</p><p class="small">The diff adds 173 lines and removes 1,243, project settings included.</p></div><figure class="cmp"><img src="images/FxSimpleColorCorrector.webp" alt="Default tint" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with Default tint"><span class="t l">Source</span><span class="t r">Default tint</span></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Simple<wbr>Color<wbr>Corrector<wbr>Plug<wbr>In<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:23.98%"></s></div><div class="num" role="cell"><span>538</span> <em>129</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:65.61%"></s><s class="g" style="--from:65.61%;width:0.00%"></s></div><div class="num" role="cell"><span>353</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Simple<wbr>Color<wbr>Corrector<wbr>View<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:56.88%"></s><s class="g" style="--from:56.88%;width:53.35%"></s></div><div class="num" role="cell"><span>306</span> <em>287</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Simple<wbr>CCInstance<wbr>List<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:28.25%"></s><s class="g" style="--from:28.25%;width:0.00%"></s></div><div class="num" role="cell"><span>152</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Simple<wbr>Color<wbr>Corrector<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:15.61%"></s><s class="g" style="--from:15.61%;width:8.55%"></s></div><div class="num" role="cell"><span>84</span> <em>46</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Simple<wbr>CCInstance<wbr>List<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:5.95%"></s><s class="g" style="--from:5.95%;width:0.00%"></s></div><div class="num" role="cell"><span>32</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Simple<wbr>Color<wbr>Corrector<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:5.95%"></s><s class="g" style="--from:5.95%;width:0.00%"></s></div><div class="num" role="cell"><span>32</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Simple<wbr>Color<wbr>Corrector<wbr>View<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:5.95%"></s><s class="g" style="--from:5.95%;width:7.06%"></s></div><div class="num" role="cell"><span>32</span> <em>38</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:5.39%"></s><s class="g" style="--from:5.39%;width:0.00%"></s></div><div class="num" role="cell"><span>29</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Simple<wbr>Color<wbr>Corrector<wbr>Plug<wbr>In<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.90%"></s><s class="g" style="--from:3.90%;width:2.60%"></s></div><div class="num" role="cell"><span>21</span> <em>14</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Hue<wbr>Saturation<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.72%"></s><s class="g" style="--from:3.72%;width:3.53%"></s></div><div class="num" role="cell"><span>20</span> <em>19</em></div></div></div><p class="small">Same length in both: FxHueSaturation.m, FxSimpleColorCorrectorHSVTools.h, FxSimpleColorCorrectorHSVTools.m, Prefix.pch, main.m.</p></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 7 of the 10.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="g"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="g"><strong>renderDestinationImage</strong><span>Render a tile</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="a"><strong>classesForCustomParameterID</strong><span>List the saved classes</span></li><li class="a"><strong>createViewForParameterID</strong><span>Create a custom view</span></li></ul></div></div></section>
+<section><div class="side"><figure><img src="images/FxSimpleColorCorrector-wheel.webp" alt="Hue and saturation wheel with its knob" width="200" height="200"><figcaption>The wheel, drawn by the port</figcaption></figure><div><h2>The wheel is still Apple’s</h2><p>The wheel’s drawing, its HSV functions, and the hue and saturation value class are the parts specific to this example, so they stay. This is why the port keeps more code than the others.</p><p>The view used to receive the API manager and a parameter ID. It now receives a parameter object, and reads and writes the value there.</p></div></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>Moving between instances</h3><p>Apple keeps a locked list of weak pointers and compares start times. The port turns on FxGrip’s instance tracker.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxSimpleCCInstanceList.m, FxSimpleColorCorrectorPlugIn.m</span><em>211 lines</em></header><pre tabindex="0"><code>@implementation FxSimpleCCInstanceList
+{
+    NSMutableArray&lt;NSValue*&gt;*  instanceList;
+    NSLock* instanceListLock;
+}
+
+- (<b>nullable</b> instancetype)<b>init</b>;
+{
+    <b>self</b> = [<b>super</b> <b>init</b>];
+
+    <b>if</b> (<b>self</b> != <b>nil</b>)
+    {
+        instanceList = [[NSMutableArray alloc] <b>init</b>];
+        instanceListLock = [[NSLock alloc] <b>init</b>];
+    }
+
+    <b>return</b> <b>self</b>;
+}
+
+- (<b>void</b>)addInstance:(<b>id</b>&lt;FxTileableEffect&gt;)effect
+{
+    [instanceListLock lock];
+
+    <i>// We don&#x27;t want to retain the effect, so we make a pointer value out of it.</i>
+    [instanceList addObject:[NSValue valueWithPointer:effect]];
+
+    [instanceListLock unlock];
+}
+
+- (<b>void</b>)removeInstance:(<b>id</b>&lt;FxTileableEffect&gt;)effect;
+{
+    [instanceListLock lock];
+
+    [instanceList removeObject:[NSValue valueWithPointer:effect]];
+
+    [instanceListLock unlock];
+}
+
+- (CMTime)startTimeOfNextEffect:(<b>id</b>&lt;FxTileableEffect&gt;)effect;
+{
+    CMTime  effectTime  = kCMTimeInvalid;
+    <b>id</b>&lt;PROAPIAccessing&gt; effectAPIManager    = [(FxSimpleColorCorrectorPlugIn*)effect apiManager];
+    <b>id</b>&lt;FxTimingAPI_v4&gt;  effectTimingAPI = [effectAPIManager apiForProtocol:@protocol(FxTimingAPI_v4)];
+    [effectTimingAPI startTimeForEffect:&amp;effectTime];
+
+    CMTime  timelineEffectTime  = kCMTimeInvalid;
+    [effectTimingAPI timelineTime:&amp;timelineEffectTime
+                    fromInputTime:effectTime];
+
+    CMTime  startTime   = kCMTimeInvalid;
+
+    [instanceListLock lock];
+
+    CMTime  nextTimelineTime    = kCMTimePositiveInfinity;
+    <b>for</b> (NSValue* pluginValue <b>in</b> instanceList)
+    {
+        FxSimpleColorCorrectorPlugIn*   plugin  = (FxSimpleColorCorrectorPlugIn*)[pluginValue pointerValue];
+        <b>if</b> (plugin != effect)
+        {
+            <b>id</b>&lt;PROAPIAccessing&gt; apiManager = [plugin apiManager];
+            <b>id</b>&lt;FxCustomParameterActionAPI_v4&gt;   actionAPI = [apiManager apiForProtocol:@protocol(FxCustomParameterActionAPI_v4)];
+            [actionAPI startAction:plugin];
+            <b>id</b>&lt;FxTimingAPI_v4&gt;  timingAPI   = [apiManager apiForProtocol:@protocol(FxTimingAPI_v4)];
+            <b>if</b> (timingAPI != <b>nil</b>)
+            {
+                CMTime  pluginStartTime = kCMTimeInvalid;
+                [timingAPI startTimeForEffect:&amp;pluginStartTime];
+
+                CMTime  pluginTimelineTime  = kCMTimeInvalid;
+                [timingAPI timelineTime:&amp;pluginTimelineTime
+                          fromInputTime:pluginStartTime];
+                <b>if</b> (CMTimeCompare(timelineEffectTime, pluginTimelineTime) &lt; 0)
+                {
+                    <b>if</b> (CMTimeCompare(pluginTimelineTime, nextTimelineTime) &lt; 0)
+                    {
+                        nextTimelineTime = pluginTimelineTime;
+                    }
+                }
+            }
+            [actionAPI endAction:plugin];
+        }
+    }
+
+    startTime = nextTimelineTime;
+
+    [instanceListLock unlock];
+
+    <b>return</b> startTime;
+}
+
+- (CMTime)startTimeOfPreviousEffect:(<b>id</b>&lt;FxTileableEffect&gt;)effect;
+{
+    CMTime  effectTime  = kCMTimeInvalid;
+    <b>id</b>&lt;PROAPIAccessing&gt; effectAPIManager    = [(FxSimpleColorCorrectorPlugIn*)effect apiManager];
+    <b>id</b>&lt;FxTimingAPI_v4&gt;  effectTimingAPI = [effectAPIManager apiForProtocol:@protocol(FxTimingAPI_v4)];
+    [effectTimingAPI startTimeForEffect:&amp;effectTime];
+
+    CMTime  timelineEffectTime  = kCMTimeInvalid;
+    [effectTimingAPI timelineTime:&amp;timelineEffectTime
+                    fromInputTime:effectTime];
+
+    CMTime  startTime   = kCMTimeInvalid;
+
+    [instanceListLock lock];
+
+    CMTime  prevTimelineTime    = kCMTimeNegativeInfinity;
+    <b>for</b> (NSValue* pluginValue <b>in</b> instanceList)
+    {
+        FxSimpleColorCorrectorPlugIn*   plugin = (FxSimpleColorCorrectorPlugIn*)[pluginValue pointerValue];
+        <b>if</b> (plugin != effect)
+        {
+            <b>id</b>&lt;PROAPIAccessing&gt; apiManager = [plugin apiManager];
+            <b>id</b>&lt;FxCustomParameterActionAPI_v4&gt;   customAPI   = [apiManager apiForProtocol:@protocol(FxCustomParameterActionAPI_v4)];
+            [customAPI startAction:plugin];
+            <b>id</b>&lt;FxTimingAPI_v4&gt;  timingAPI   = [apiManager apiForProtocol:@protocol(FxTimingAPI_v4)];
+            <b>if</b> (timingAPI != <b>nil</b>)
+            {
+                CMTime  pluginStartTime = kCMTimeInvalid;
+                [timingAPI startTimeForEffect:&amp;pluginStartTime];
+                CMTime  pluginTimelineTime  = kCMTimeInvalid;
+                [timingAPI timelineTime:&amp;pluginTimelineTime
+                          fromInputTime:pluginStartTime];
+
+                <b>if</b> (CMTimeCompare(timelineEffectTime, pluginTimelineTime) &gt; 0)
+                {
+                    <b>if</b> (CMTimeCompare(pluginTimelineTime, prevTimelineTime) &gt; 0)
+                    {
+                        prevTimelineTime = pluginTimelineTime;
+                    }
+                }
+            }
+            [customAPI endAction:plugin];
+        }
+    }
+    startTime = prevTimelineTime;
+    [instanceListLock unlock];
+
+    <b>return</b> startTime;
+}
+
+@end
+
+- (<b>void</b>)goToNextInstance
+{
+    NSLog (<q>@"Go to next instance pressed"</q>);
+    <b>id</b>&lt;FxCustomParameterActionAPI_v4&gt;   actionAPI   =
+        [_apiManager apiForProtocol:@protocol(FxCustomParameterActionAPI_v4)];
+    <b>if</b> (actionAPI != <b>nil</b>)
+    {
+        [actionAPI startAction:<b>self</b>];
+        <b>id</b>&lt;FxCommandAPI_v2&gt; commandAPI  = [_apiManager apiForProtocol:@protocol(FxCommandAPI_v2)];
+
+        <b>if</b> (commandAPI != <b>nil</b>)
+        {
+            CMTime  nextStartTime   = kCMTimeInvalid;
+            nextStartTime = [gInstanceList startTimeOfNextEffect:<b>self</b>];
+
+            <b>if</b> (CMTIME_IS_VALID(nextStartTime))
+            {
+                <b>NSError</b>*    error   = <b>nil</b>;
+                [commandAPI movePlayheadToTime:nextStartTime
+                                         error:&amp;error];
+            }
+        }
+        <b>else</b>
+        {
+            NSLog (<q>@"Unable to retrieve the command API in %s"</q>, __func__);
+        }
+
+        [actionAPI endAction:<b>self</b>];
+    }
+    <b>else</b>
+    {
+        NSLog (<q>@"Unable to get the custom parameter action API in %s"</q>, __func__);
+    }
+}
+
+- (<b>void</b>)goToPreviousInstance
+{
+    NSLog (<q>@"Go to previous instance pressed"</q>);
+    <b>id</b>&lt;FxCustomParameterActionAPI_v4&gt;   actionAPI   =
+        [_apiManager apiForProtocol:@protocol(FxCustomParameterActionAPI_v4)];
+    <b>if</b> (actionAPI != <b>nil</b>)
+    {
+        [actionAPI startAction:<b>self</b>];
+        <b>id</b>&lt;FxCommandAPI_v2&gt; commandAPI  = [_apiManager apiForProtocol:@protocol(FxCommandAPI_v2)];
+
+        <b>if</b> (commandAPI != <b>nil</b>)
+        {
+            CMTime  previousStartTime   = kCMTimeInvalid;
+            previousStartTime = [gInstanceList startTimeOfPreviousEffect:<b>self</b>];
+
+            <b>if</b> (CMTIME_IS_VALID(previousStartTime))
+            {
+                <b>NSError</b>*    error   = <b>nil</b>;
+                [commandAPI movePlayheadToTime:previousStartTime
+                                         error:&amp;error];
+            }
+        }
+        <b>else</b>
+        {
+            NSLog (<q>@"Unable to retrieve the command API in %s"</q>, __func__);
+        }
+
+        [actionAPI endAction:<b>self</b>];
+    }
+    <b>else</b>
+    {
+        NSLog (<q>@"Unable to get the custom parameter action API in %s"</q>, __func__);
+    }
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxSimpleColorCorrectorPlugIn.m</span><em>24 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)isTrackingInstances
+{
+    <b>return</b> <b>YES</b>;
+}
+
+- (<b>void</b>)clickNextInstance
+{
+    [<b>self</b> movePlayheadToTime:[<b>self</b>.instanceTracker startTimeOfNextEffect:<b>self</b>]];
+}
+
+- (<b>void</b>)clickPreviousInstance
+{
+    [<b>self</b> movePlayheadToTime:[<b>self</b>.instanceTracker startTimeOfPreviousEffect:<b>self</b>]];
+}
+
+- (<b>void</b>)movePlayheadToTime:(CMTime)time
+{
+    <b>if</b> (CMTIME_IS_VALID(time))
+    {
+        <b>NSError</b>*    error   = <b>nil</b>;
+        [<b>self</b>.apiManager.commandAPIv2 movePlayheadToTime:time
+                                                   error:&amp;error];
+    }
+}</code></pre></div></div></article>
+<article><h3>The window</h3><p>FxGrip’s window extension opens the host’s remote window.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxSimpleColorCorrectorPlugIn.m</span><em>35 lines</em></header><pre tabindex="0"><code>- (<b>void</b>)showWindow
+{
+    <b>id</b>&lt;FxRemoteWindowAPI&gt;   windowAPI   = [_apiManager apiForProtocol:@protocol(FxRemoteWindowAPI)];
+    <b>if</b> (windowAPI == <b>nil</b>)
+    {
+        NSLog (<q>@"Unable to get window API!"</q>);
+        <b>return</b>;
+    }
+
+    CGSize  contentSize = CGSizeMake(kColorWheelSize, kColorWheelSize);
+    [windowAPI remoteWindowOfSize:contentSize
+                            reply:^(NSView *parentView, <b>NSError</b> *error) {
+        <b>if</b> (parentView != <b>nil</b>)
+        {
+            NSView* wheelView   = [[<b>self</b> createViewForParameterID:SCC_HueSaturation] autorelease];
+            [parentView addSubview:wheelView];
+        }
+        <b>else</b>
+        {
+            NSLog (<q>@"Error creating new remote window: %@"</q>, error);
+        }
+    }];
+}
+
+- (<b>void</b>)closePluginWindow
+{
+    <b>id</b>&lt;FxRemoteWindowAPI_v3&gt; windowAPI = [_apiManager apiForProtocol:@protocol(FxRemoteWindowAPI_v3)];
+    <b>if</b> (windowAPI == <b>nil</b>)
+    {
+        NSLog(<q>@"Unable to get window API v3"</q>);
+        <b>return</b>;
+    }
+
+    [windowAPI closeRemoteWindow];
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxSimpleColorCorrectorPlugIn.m</span><em>23 lines</em></header><pre tabindex="0"><code>- (NSMutableArray&lt;<b>id</b>&lt;FxGripExtension&gt;&gt; *)loadExtensions
+{
+    NSMutableArray* extensions  = [<b>super</b> loadExtensions];
+    [extensions addObject:[<b>self</b> newWindowExtension]];
+    <b>return</b> extensions;
+}
+
+- (<b>void</b>)clickShowWindow
+{
+    <b>self</b>.windowExtension.contentView = [<b>self</b> createViewForParameterID:SCC_HueSaturation];
+    [<b>self</b>.windowExtension presentWindowOfSize:CGSizeMake(kColorWheelSize, kColorWheelSize)
+                                   completion:^(NSView *parentView, <b>NSError</b> *error) {
+        <b>if</b> (parentView == <b>nil</b>)
+        {
+            NSLog (<q>@"Error creating new remote window: %@"</q>, error);
+        }
+    }];
+}
+
+- (<b>void</b>)clickCloseWindow
+{
+    [<b>self</b>.windowExtension closeWindow];
+}</code></pre></div></div></article>
+<article><h3>Saving the color</h3><p>The parameter decodes its own value.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxSimpleColorCorrectorPlugIn.m</span><em>56 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)pluginState:(NSData * _Nonnull *)pluginState
+             atTime:(CMTime)renderTime
+            quality:(FxQuality)qualityLevel
+              error:(<b>NSError</b> * _Nullable *)error
+{
+    <b>if</b> (pluginState == <b>nil</b>)
+    {
+        <b>if</b> (error != <b>nil</b>)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_InvalidParameter
+                                     userInfo:@{ NSLocalizedFailureReasonErrorKey :
+                                    <q>@"pluginState pointer is nil. Unable to create new state."</q> }];
+        }
+
+        <b>return</b> <b>NO</b>;
+    }
+
+    <b>id</b>&lt;FxParameterRetrievalAPI_v6&gt;  paramAPI    =
+        [_apiManager apiForProtocol:@protocol(FxParameterRetrievalAPI_v6)];
+    <b>if</b> (paramAPI == <b>nil</b>)
+    {
+        <b>if</b> (error != <b>nil</b>)
+        {
+            *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                         code:kFxError_APIUnavailable
+                                     userInfo:@{ NSLocalizedFailureReasonErrorKey :
+                                            <q>@"Unable to retrieve the FxParameterRetrievalAPI_v6"</q> }];
+        }
+
+        <b>return</b> <b>NO</b>;
+    }
+
+    NSMutableData*      newState    = [NSMutableData data];
+    FxHueSaturation*    hueSatData  = <b>nil</b>;
+    [paramAPI getCustomParameterValue:&amp;hueSatData
+                        fromParameter:SCC_HueSaturation
+                               atTime:renderTime];
+    <b>double</b>  hue = hueSatData.hue;
+    [newState appendBytes:&amp;hue
+                   length:sizeof(hue)];
+    <b>double</b>  saturation  = hueSatData.saturation;
+    [newState appendBytes:&amp;saturation
+                   length:sizeof(saturation)];
+
+    <b>double</b>  value   = 1.0;
+    [paramAPI getFloatValue:&amp;value
+              fromParameter:SCC_Value
+                     atTime:renderTime];
+    [newState appendBytes:&amp;value
+                   length:sizeof(value)];
+
+    *pluginState = newState;
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxSimpleColorCorrectorPlugIn.m</span><em>15 lines</em></header><pre tabindex="0"><code>- (FxGripShaderValues *)shaderValuesAtTime:(CMTime)renderTime
+{
+    FxGripShaderValues* values  = [<b>super</b> shaderValuesAtTime:renderTime];
+
+    FxHueSaturation*    hueSat  = (FxHueSaturation *)[(FxHueSaturationParameter *)<b>self</b>[SCC_HueSaturation] valueAtTime:renderTime];
+    <b>double</b>  value   = [[values componentsForKey:<q>@"value"</q>].firstObject doubleValue];
+    <b>double</b>  red = 0.0;
+    <b>double</b>  green = 0.0;
+    <b>double</b>  blue = 0.0;
+    HSVToRGB(hueSat.hue, hueSat.saturation, value, &amp;red, &amp;green, &amp;blue);
+    [values setComponents:@[ @(red), @(green), @(blue), @1.0 ]
+                   forKey:<q>@"color"</q>];
+
+    <b>return</b> values;
+}</code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Four renders, the wheel, and the window are identical pixel for pixel, before and after dragging the knob.</li><li>The buttons and undo groups make the same host calls.</li></ul></div><div><h2>Differences</h2><ul><li>FxGrip adds two pairs of <code>startAction</code> and <code>endAction</code> calls.</li></ul></div></section>
+<section><h2>Found in Apple’s version</h2><ul><li>With no other instance on the timeline, Next and Previous send the playhead to plus or minus infinity. The port leaves the playhead in place.</li><li>The knob’s <code>convertPoint:toView:</code> call converts in the wrong direction. The view fills its window, so the result is right. The port keeps it.</li></ul></section>
+</main><footer><a href="FxShape.html">FxShape</a><a href="FxTimeCodeGenerator.html">FxTimeCodeGenerator</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

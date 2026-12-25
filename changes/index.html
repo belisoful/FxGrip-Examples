@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxPlug examples on FxGrip</title>
+<meta name="description" content="What changed when Apple’s ten FxPlug 4.3.5 examples moved to FxGrip.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="index">
+
+<header class="hero"><div><h1>Ten FxPlug examples, rebuilt on FxGrip</h1><p class="lede">Each folder holds one of Apple’s FxPlug 4.3.5 examples with Apple’s support code replaced by FxGrip. The plug-ins keep their names, UUIDs, and parameters.</p><p class="big"><span>13,997</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>3,004</strong> lines of plug-in code</p><p class="small">The diff adds 1,226 lines and removes 12,235, project settings included.</p></div><figure class="cmp"><img src="images/FxTimeCodeGenerator.webp" alt="Timecode filter" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source frame" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source frame with Timecode filter"><span class="t l">Source frame</span><span class="t r">Timecode filter</span></figure></header><main>
+<section><h2>Lines of plug-in code</h2><p>Source files of the plug-in service, without the wrapper app. Comments and blank lines count.</p><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="FxShape.html">FxShape</a></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:11.30%"></s></div><div class="num" role="cell"><span>2,168</span> <em>245</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="FxTimeCodeGenerator.html">FxTimeCodeGenerator</a></div><div class="track" aria-hidden="true"><s class="a" style="width:99.63%"></s><s class="g" style="--from:99.63%;width:23.71%"></s></div><div class="num" role="cell"><span>2,160</span> <em>514</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="FxSimpleColorCorrector.html">FxSimpleColorCorrector</a></div><div class="track" aria-hidden="true"><s class="a" style="width:82.10%"></s><s class="g" style="--from:82.10%;width:32.93%"></s></div><div class="num" role="cell"><span>1,780</span> <em>714</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="FxDynamicRegistration.html">FxDynamicRegistration</a></div><div class="track" aria-hidden="true"><s class="a" style="width:76.01%"></s><s class="g" style="--from:76.01%;width:16.84%"></s></div><div class="num" role="cell"><span>1,648</span> <em>365</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="FxPictureInPicture.html">FxPictureInPicture</a></div><div class="track" aria-hidden="true"><s class="a" style="width:64.94%"></s><s class="g" style="--from:64.94%;width:9.78%"></s></div><div class="num" role="cell"><span>1,408</span> <em>212</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="FxBrightnessAnalysis.html">FxBrightnessAnalysis</a></div><div class="track" aria-hidden="true"><s class="a" style="width:63.38%"></s><s class="g" style="--from:63.38%;width:10.38%"></s></div><div class="num" role="cell"><span>1,374</span> <em>225</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="FxTemporalBlur.html">FxTemporalBlur</a></div><div class="track" aria-hidden="true"><s class="a" style="width:48.62%"></s><s class="g" style="--from:48.62%;width:8.07%"></s></div><div class="num" role="cell"><span>1,054</span> <em>175</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="Fx3DBox.html">Fx3DBox</a></div><div class="track" aria-hidden="true"><s class="a" style="width:45.76%"></s><s class="g" style="--from:45.76%;width:12.96%"></s></div><div class="num" role="cell"><span>992</span> <em>281</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="FxGradientCheckerboard.html">FxGradientCheckerboard</a></div><div class="track" aria-hidden="true"><s class="a" style="width:42.62%"></s><s class="g" style="--from:42.62%;width:8.99%"></s></div><div class="num" role="cell"><span>924</span> <em>195</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><a href="FxBrightness.html">FxBrightness</a></div><div class="track" aria-hidden="true"><s class="a" style="width:22.56%"></s><s class="g" style="--from:22.56%;width:3.60%"></s></div><div class="num" role="cell"><span>489</span> <em>78</em></div></div></div></section>
+<section class="wide"><h2>Changes by example</h2><div class="cards"><a href="FxBrightness.html"><img src="images/FxBrightness.webp" alt="Output of FxBrightness" width="640" height="360" loading="lazy"><strong>FxBrightness</strong><span>A Swift filter with one slider.</span><em>84% less code</em></a><a href="FxBrightnessAnalysis.html"><img src="images/FxBrightnessAnalysis.webp" alt="Output of FxBrightnessAnalysis" width="640" height="360" loading="lazy"><strong>FxBrightnessAnalysis</strong><span>Analyzes a clip, then evens out its brightness.</span><em>84% less code</em></a><a href="FxDynamicRegistration.html"><img src="images/FxDynamicRegistration.webp" alt="Output of FxDynamicRegistration" width="640" height="360" loading="lazy"><strong>FxDynamicRegistration</strong><span>Two filters registered while the service runs.</span><em>78% less code</em></a><a href="FxTemporalBlur.html"><img src="images/FxTemporalBlur.webp" alt="Output of FxTemporalBlur" width="640" height="360" loading="lazy"><strong>FxTemporalBlur</strong><span>Blends three frames of the clip.</span><em>83% less code</em></a><a href="FxPictureInPicture.html"><img src="images/FxPictureInPicture.webp" alt="Output of FxPictureInPicture" width="640" height="360" loading="lazy"><strong>FxPictureInPicture</strong><span>Places a second image over the clip.</span><em>85% less code</em></a><a href="FxGradientCheckerboard.html"><img src="images/FxGradientCheckerboard.webp" alt="Output of FxGradientCheckerboard" width="640" height="360" loading="lazy"><strong>FxGradientCheckerboard</strong><span>A generator with colors or a gradient.</span><em>79% less code</em></a><a href="FxShape.html"><img src="images/FxShape.webp" alt="Output of FxShape" width="640" height="360" loading="lazy"><strong>FxShape</strong><span>Two shapes with on-screen controls.</span><em>89% less code</em></a><a href="FxSimpleColorCorrector.html"><img src="images/FxSimpleColorCorrector.webp" alt="Output of FxSimpleColorCorrector" width="640" height="360" loading="lazy"><strong>FxSimpleColorCorrector</strong><span>A color wheel, a window, and linked instances.</span><em>60% less code</em></a><a href="FxTimeCodeGenerator.html"><img src="images/FxTimeCodeGenerator.webp" alt="Output of FxTimeCodeGenerator" width="640" height="360" loading="lazy"><strong>FxTimeCodeGenerator</strong><span>Timecode as a generator, a filter, and an image well.</span><em>76% less code</em></a><a href="Fx3DBox.html"><img src="images/Fx3DBox.webp" alt="Output of Fx3DBox" width="640" height="360" loading="lazy"><strong>Fx3DBox</strong><span>A box in the host’s 3D space.</span><em>72% less code</em></a></div></section>
+<section class="two"><div><h2>How the output was compared</h2><p>Both versions of each plug-in ran in the same test host, a command-line program that answers the FxPlug calls. It gave them the same parameters, times, tiles, and scales, then compared every pixel and logged every call to the host.</p><p>The pictures on these pages come from the ports, rendering a drawn test scene in that host.</p><p>The ports also ran in Motion beside Apple’s builds, in the same projects. Nine of the thirteen effects draw identical frames there. The temporal blur differs by at most 1 part in 255, and the three timecode effects place their text a fraction of a pixel away from Apple’s. Motion refuses to start an analysis for this kind of filter, Apple’s build included, so the analysis was checked in the test host alone. The ports have not been tested in Final Cut Pro.</p></div><div><h2>Reading the changes</h2><ul><li>Folders, file names, class names, UUIDs, and parameter IDs match Apple’s, so a folder diff lines up.</li><li>The wrapper apps are Apple’s, unchanged.</li><li>Each project links and embeds FxGrip from the Frameworks folder. The README explains how to build it.</li><li>A behavior that differs from Apple’s is listed on the example’s page, with the reason.</li></ul></div></section>
+</main><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

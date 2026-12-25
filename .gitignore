@@ -1,0 +1,210 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+build/
+DerivedData/
+Frameworks/
+
+# Apple's unchanged example files. Scripts/add-apple-files.sh copies them from the FxPlug SDK.
+/About\ FxPlug\ Examples.rtf
+/Fx3DBox/Fx3DBox.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+/Fx3DBox/Fx3DBox.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/Fx3DBox/Fx3DBox.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/Fx3DBox/Fx3DBox.xcodeproj/xcshareddata/xcschemes/XPC\ Service.xcscheme
+/Fx3DBox/Fx3DBox/Plugin/BoxVertices.h
+/Fx3DBox/Fx3DBox/Plugin/Info.plist
+/Fx3DBox/Fx3DBox/Plugin/TileableRemoteBrightness.metal
+/Fx3DBox/Fx3DBox/Plugin/TileableRemoteBrightnessShaderTypes.h
+/Fx3DBox/Fx3DBox/Plugin/en.lproj/InfoPlist.strings
+/Fx3DBox/Fx3DBox/Plugin/en.lproj/Localizable.strings
+/Fx3DBox/Fx3DBox/Plugin/main.m
+/Fx3DBox/Fx3DBox/Plugin/version.plist
+/Fx3DBox/Fx3DBox/Wrapper\ Application/AppDelegate.h
+/Fx3DBox/Fx3DBox/Wrapper\ Application/AppDelegate.m
+/Fx3DBox/Fx3DBox/Wrapper\ Application/Base.lproj/MainMenu.xib
+/Fx3DBox/Fx3DBox/Wrapper\ Application/Info.plist
+/Fx3DBox/Fx3DBox/Wrapper\ Application/SandboxEntitlements.entitlements
+/Fx3DBox/Fx3DBox/Wrapper\ Application/en.lproj/Credits.rtf
+/Fx3DBox/Fx3DBox/Wrapper\ Application/en.lproj/InfoPlist.strings
+/Fx3DBox/Fx3DBox/Wrapper\ Application/main.m
+/Fx3DBox/Fx3DBox/Wrapper\ Application/version.plist
+/FxBrightness/FxBrightness.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+/FxBrightness/FxBrightness.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/FxBrightness/FxBrightness.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/FxBrightness/FxBrightness.xcodeproj/xcshareddata/xcschemes/XPC\ Service.xcscheme
+/FxBrightness/FxBrightness/Wrapper\ Application-Bridging-Header.h
+/FxBrightness/FxBrightness/Wrapper\ Application/AppDelegate.swift
+/FxBrightness/FxBrightness/Wrapper\ Application/Base.lproj/MainMenu.xib
+/FxBrightness/FxBrightness/Wrapper\ Application/Info.plist
+/FxBrightness/FxBrightness/Wrapper\ Application/SandboxEntitlements.entitlements
+/FxBrightness/FxBrightness/Wrapper\ Application/en.lproj/Credits.rtf
+/FxBrightness/FxBrightness/Wrapper\ Application/en.lproj/InfoPlist.strings
+/FxBrightness/FxBrightness/Wrapper\ Application/en.lproj/MainMenu.xib
+/FxBrightness/FxBrightness/Wrapper\ Application/version.plist
+/FxBrightness/FxBrightness/XPC\ Service/Info.plist
+/FxBrightness/FxBrightness/XPC\ Service/en.lproj/InfoPlist.strings
+/FxBrightness/FxBrightness/XPC\ Service/en.lproj/Localizable.strings
+/FxBrightness/FxBrightness/XPC\ Service/main.swift
+/FxBrightness/FxBrightness/XPC\ Service/version.plist
+/FxBrightnessAnalysis/FxBrightnessAnalysis.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+/FxBrightnessAnalysis/FxBrightnessAnalysis.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/FxBrightnessAnalysis/FxBrightnessAnalysis.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/FxBrightnessAnalysis/FxBrightnessAnalysis.xcodeproj/xcshareddata/xcschemes/XPC\ Service.xcscheme
+/FxBrightnessAnalysis/FxBrightnessAnalysis/PlugIn/Info.plist
+/FxBrightnessAnalysis/FxBrightnessAnalysis/PlugIn/Prefix.pch
+/FxBrightnessAnalysis/FxBrightnessAnalysis/PlugIn/en.lproj/InfoPlist.strings
+/FxBrightnessAnalysis/FxBrightnessAnalysis/PlugIn/en.lproj/Localizable.strings
+/FxBrightnessAnalysis/FxBrightnessAnalysis/PlugIn/main.m
+/FxBrightnessAnalysis/FxBrightnessAnalysis/PlugIn/version.plist
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/AppDelegate.h
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/AppDelegate.m
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/Base.lproj/MainMenu.xib
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/Info.plist
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/Prefix.pch
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/SandboxEntitlements.entitlements
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/en.lproj/Credits.rtf
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/en.lproj/InfoPlist.strings
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/en.lproj/MainMenu.xib
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/main.m
+/FxBrightnessAnalysis/FxBrightnessAnalysis/Wrapper\ Application/version.plist
+/FxDynamicRegistration/FxDynamicRegistration.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+/FxDynamicRegistration/FxDynamicRegistration.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/FxDynamicRegistration/FxDynamicRegistration.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/FxDynamicRegistration/FxDynamicRegistration.xcodeproj/xcshareddata/xcschemes/XPC\ Service.xcscheme
+/FxDynamicRegistration/FxDynamicRegistration/DynamicRegistrar/Info.plist
+/FxDynamicRegistration/FxDynamicRegistration/DynamicRegistrar/Prefix.pch
+/FxDynamicRegistration/FxDynamicRegistration/DynamicRegistrar/PrincipalDelegate.h
+/FxDynamicRegistration/FxDynamicRegistration/DynamicRegistrar/PrincipalDelegate.m
+/FxDynamicRegistration/FxDynamicRegistration/DynamicRegistrar/version.plist
+/FxDynamicRegistration/FxDynamicRegistration/PlugIn/Prefix.pch
+/FxDynamicRegistration/FxDynamicRegistration/PlugIn/en.lproj/InfoPlist.strings
+/FxDynamicRegistration/FxDynamicRegistration/PlugIn/main.m
+/FxDynamicRegistration/FxDynamicRegistration/PlugIn/version.plist
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/AppDelegate.h
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/AppDelegate.m
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/Base.lproj/MainMenu.xib
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/Info.plist
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/Prefix.pch
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/SandboxEntitlements.entitlements
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/en.lproj/Credits.rtf
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/en.lproj/InfoPlist.strings
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/en.lproj/MainMenu.xib
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/main.m
+/FxDynamicRegistration/FxDynamicRegistration/Wrapper\ Application/version.plist
+/FxGradientCheckerboard/FxGradientCheckerboard.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+/FxGradientCheckerboard/FxGradientCheckerboard.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/FxGradientCheckerboard/FxGradientCheckerboard.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/FxGradientCheckerboard/FxGradientCheckerboard.xcodeproj/xcshareddata/xcschemes/XPC\ Service.xcscheme
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/AppDelegate.h
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/AppDelegate.m
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/Base.lproj/MainMenu.xib
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/Info.plist
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/Prefix.pch
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/SandboxEntitlements.entitlements
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/en.lproj/Credits.rtf
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/en.lproj/InfoPlist.strings
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/en.lproj/MainMenu.xib
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/main.m
+/FxGradientCheckerboard/FxGradientCheckerboard/Wrapper\ Application/version.plist
+/FxGradientCheckerboard/FxGradientCheckerboard/XPC\ Service/Info.plist
+/FxGradientCheckerboard/FxGradientCheckerboard/XPC\ Service/Prefix.pch
+/FxGradientCheckerboard/FxGradientCheckerboard/XPC\ Service/en.lproj/InfoPlist.strings
+/FxGradientCheckerboard/FxGradientCheckerboard/XPC\ Service/en.lproj/Localizable.strings
+/FxGradientCheckerboard/FxGradientCheckerboard/XPC\ Service/main.m
+/FxGradientCheckerboard/FxGradientCheckerboard/XPC\ Service/version.plist
+/FxPictureInPicture/FxPictureInPicture.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+/FxPictureInPicture/FxPictureInPicture.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/FxPictureInPicture/FxPictureInPicture.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/FxPictureInPicture/FxPictureInPicture.xcodeproj/xcshareddata/xcschemes/XPC\ Service.xcscheme
+/FxPictureInPicture/FxPictureInPicture/PlugIn/Info.plist
+/FxPictureInPicture/FxPictureInPicture/PlugIn/Prefix.pch
+/FxPictureInPicture/FxPictureInPicture/PlugIn/en.lproj/InfoPlist.strings
+/FxPictureInPicture/FxPictureInPicture/PlugIn/en.lproj/Localizable.strings
+/FxPictureInPicture/FxPictureInPicture/PlugIn/main.m
+/FxPictureInPicture/FxPictureInPicture/PlugIn/version.plist
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/AppDelegate.h
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/AppDelegate.m
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/Base.lproj/Credits.rtf
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/Base.lproj/InfoPlist.strings
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/Base.lproj/MainMenu.xib
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/Info.plist
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/Prefix.pch
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/SandboxEntitlements.entitlements
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/main.m
+/FxPictureInPicture/FxPictureInPicture/Wrapper\ Application/version.plist
+/FxShape/FxShape.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+/FxShape/FxShape.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/FxShape/FxShape.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/FxShape/FxShape.xcodeproj/xcshareddata/xcschemes/XPC\ Service.xcscheme
+/FxShape/FxShape/Wrapper\ Application/AppDelegate.h
+/FxShape/FxShape/Wrapper\ Application/AppDelegate.m
+/FxShape/FxShape/Wrapper\ Application/Base.lproj/Credits.rtf
+/FxShape/FxShape/Wrapper\ Application/Base.lproj/InfoPlist.strings
+/FxShape/FxShape/Wrapper\ Application/Base.lproj/MainMenu.xib
+/FxShape/FxShape/Wrapper\ Application/Info.plist
+/FxShape/FxShape/Wrapper\ Application/Prefix.pch
+/FxShape/FxShape/Wrapper\ Application/SandboxEntitlements.entitlements
+/FxShape/FxShape/Wrapper\ Application/main.m
+/FxShape/FxShape/Wrapper\ Application/version.plist
+/FxShape/FxShape/XPC\ Service/Info.plist
+/FxShape/FxShape/XPC\ Service/Localizable.strings
+/FxShape/FxShape/XPC\ Service/Prefix.pch
+/FxShape/FxShape/XPC\ Service/en.lproj/InfoPlist.strings
+/FxShape/FxShape/XPC\ Service/main.m
+/FxShape/FxShape/XPC\ Service/version.plist
+/FxSimpleColorCorrector/FxSimpleColorCorrector.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+/FxSimpleColorCorrector/FxSimpleColorCorrector.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/FxSimpleColorCorrector/FxSimpleColorCorrector.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/FxSimpleColorCorrector/FxSimpleColorCorrector.xcodeproj/xcshareddata/xcschemes/XPC\ Service.xcscheme
+/FxSimpleColorCorrector/FxSimpleColorCorrector/PlugIn/FxSimpleColorCorrectorHSVTools.h
+/FxSimpleColorCorrector/FxSimpleColorCorrector/PlugIn/FxSimpleColorCorrectorHSVTools.m
+/FxSimpleColorCorrector/FxSimpleColorCorrector/PlugIn/Info.plist
+/FxSimpleColorCorrector/FxSimpleColorCorrector/PlugIn/Localizable.strings
+/FxSimpleColorCorrector/FxSimpleColorCorrector/PlugIn/Prefix.pch
+/FxSimpleColorCorrector/FxSimpleColorCorrector/PlugIn/en.lproj/InfoPlist.strings
+/FxSimpleColorCorrector/FxSimpleColorCorrector/PlugIn/main.m
+/FxSimpleColorCorrector/FxSimpleColorCorrector/PlugIn/version.plist
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/AppDelegate.h
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/AppDelegate.m
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/Base.lproj/Credits.rtf
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/Base.lproj/InfoPlist.strings
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/Base.lproj/MainMenu.xib
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/Info.plist
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/Prefix.pch
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/SandboxEntitlements.entitlements
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/main.m
+/FxSimpleColorCorrector/FxSimpleColorCorrector/Wrapper\ Application/version.plist
+/FxTemporalBlur/FxTemporalBlur.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+/FxTemporalBlur/FxTemporalBlur.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/FxTemporalBlur/FxTemporalBlur.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/FxTemporalBlur/FxTemporalBlur.xcodeproj/xcshareddata/xcschemes/XPC\ Service.xcscheme
+/FxTemporalBlur/FxTemporalBlur/PlugIn/Info.plist
+/FxTemporalBlur/FxTemporalBlur/PlugIn/Prefix.pch
+/FxTemporalBlur/FxTemporalBlur/PlugIn/en.lproj/InfoPlist.strings
+/FxTemporalBlur/FxTemporalBlur/PlugIn/en.lproj/Localizable.strings
+/FxTemporalBlur/FxTemporalBlur/PlugIn/main.m
+/FxTemporalBlur/FxTemporalBlur/PlugIn/version.plist
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/AppDelegate.h
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/AppDelegate.m
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/Base.lproj/Credits.rtf
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/Base.lproj/InfoPlist.strings
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/Base.lproj/MainMenu.xib
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/Info.plist
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/Prefix.pch
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/SandboxEntitlements.entitlements
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/main.m
+/FxTemporalBlur/FxTemporalBlur/Wrapper\ Application/version.plist
+/FxTimeCodeGenerator/FxTimeCodeGenerator.xcodeproj/xcshareddata/xcschemes/Wrapper\ Application.xcscheme
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Plugin/Info.plist
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Plugin/en.lproj/InfoPlist.strings
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Plugin/en.lproj/Localizable.strings
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Plugin/version.plist
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/AppDelegate.h
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/AppDelegate.m
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/Base.lproj/MainMenu.xib
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/Info.plist
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/SandboxEntitlements.entitlements
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/en.lproj/Credits.rtf
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/en.lproj/InfoPlist.strings
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/main.m
+/FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/version.plist

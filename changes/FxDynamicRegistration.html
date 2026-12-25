@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxDynamicRegistration: Apple to FxGrip</title>
+<meta name="description" content="A service that registers its two filters in code: a brightness filter with keyframe presets, and a scale filter. Each class now describes itself, and FxGrip’s registrar collects the descriptions.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html" aria-current=page>DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx<wbr>Dynamic<wbr>Registration</h1><p class="lede">A service that registers its two filters in code: a brightness filter with keyframe presets, and a scale filter. Each class now describes itself, and FxGrip’s registrar collects the descriptions.</p><p class="big"><span>1,648</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>365</strong> lines of plug-in code</p><p class="small">The diff adds 147 lines and removes 1,446, project settings included.</p></div><figure class="cmp"><img src="images/FxDynamicRegistration.webp" alt="Brightness 1.8" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Brightness 1.0" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Brightness 1.0 with Brightness 1.8"><span class="t l">Brightness 1.0</span><span class="t r">Brightness 1.8</span></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Dynamic<wbr>Reg<wbr>Brightness<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:28.77%"></s></div><div class="num" role="cell"><span>431</span> <em>124</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:85.38%"></s><s class="g" style="--from:85.38%;width:0.00%"></s></div><div class="num" role="cell"><span>368</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Simple<wbr>Scale/<wbr>Simple<wbr>Scale<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:82.37%"></s><s class="g" style="--from:82.37%;width:24.36%"></s></div><div class="num" role="cell"><span>355</span> <em>105</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLBrightness<wbr>Renderer<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:25.75%"></s><s class="g" style="--from:25.75%;width:0.00%"></s></div><div class="num" role="cell"><span>111</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Tileable<wbr>Remote<wbr>Brightness<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:21.11%"></s><s class="g" style="--from:21.11%;width:10.67%"></s></div><div class="num" role="cell"><span>91</span> <em>46</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Dynamic<wbr>Registrar/<wbr>Fx<wbr>Dynamic<wbr>Registrar<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:13.23%"></s><s class="g" style="--from:13.23%;width:0.00%"></s></div><div class="num" role="cell"><span>57</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:7.42%"></s><s class="g" style="--from:7.42%;width:0.00%"></s></div><div class="num" role="cell"><span>32</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Tileable<wbr>Remote<wbr>Brightness<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:7.42%"></s><s class="g" style="--from:7.42%;width:0.00%"></s></div><div class="num" role="cell"><span>32</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Remote<wbr>Brightness<wbr>Renderer<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:6.26%"></s><s class="g" style="--from:6.26%;width:0.00%"></s></div><div class="num" role="cell"><span>27</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Remote<wbr>Brightness<wbr>Renderer<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:4.18%"></s><s class="g" style="--from:4.18%;width:0.00%"></s></div><div class="num" role="cell"><span>18</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Dynamic<wbr>Reg<wbr>Brightness<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.94%"></s><s class="g" style="--from:3.94%;width:2.55%"></s></div><div class="num" role="cell"><span>17</span> <em>11</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLBrightness<wbr>Renderer<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.71%"></s><s class="g" style="--from:3.71%;width:0.00%"></s></div><div class="num" role="cell"><span>16</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Simple<wbr>Scale/<wbr>Simple<wbr>Scale<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.48%"></s><s class="g" style="--from:3.48%;width:2.55%"></s></div><div class="num" role="cell"><span>15</span> <em>11</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Dynamic<wbr>Registrar/<wbr>Fx<wbr>Dynamic<wbr>Registrar<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:2.32%"></s><s class="g" style="--from:2.32%;width:0.00%"></s></div><div class="num" role="cell"><span>10</span> <em>removed</em></div></div></div><p class="small">Same length in both: Prefix.pch, PrincipalDelegate.h, PrincipalDelegate.m, Prefix.pch, main.m.</p></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 6 of the 9.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="g"><strong>renderDestinationImage</strong><span>Render a tile</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>parameterChanged</strong><span>React to a parameter edit</span></li><li class="a"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="a"><strong>sourceTileRect</strong><span>Size the input tiles</span></li></ul></div></div></section>
+<section><h2>The presets are now a table</h2><p>Apple writes each preset as its own block of keyframe calls. The port lists the brightness values, spreads them over the effect’s duration, and adds them in one loop. The keyframes are the same.</p><div class="four"><figure><svg class="draw" viewBox="0 0 200 110" role="img" aria-label="Fade to Black: brightness 1, 0"><path class="ax" d="M14 84h172"/><path class="ln" d="M14 22C100.0 22 100.0 84 186 84"/><circle class="dot" cx="14" cy="22" r="5"/><circle class="dot" cx="186" cy="84" r="5"/><text x="14" y="11" text-anchor="start">1</text><text x="186" y="104" text-anchor="end">0</text></svg><figcaption>Fade to Black</figcaption></figure><figure><svg class="draw" viewBox="0 0 200 110" role="img" aria-label="Fade from Black: brightness 0, 1"><path class="ax" d="M14 84h172"/><path class="ln" d="M14 84C100.0 84 100.0 22 186 22"/><circle class="dot" cx="14" cy="84" r="5"/><circle class="dot" cx="186" cy="22" r="5"/><text x="14" y="104" text-anchor="start">0</text><text x="186" y="11" text-anchor="end">1</text></svg><figcaption>Fade from Black</figcaption></figure><figure><svg class="draw" viewBox="0 0 200 110" role="img" aria-label="Dip to Black: brightness 1, 0, 1"><path class="ax" d="M14 84h172"/><path class="ln" d="M14 22C57.0 22 57.0 84 100.0 84C143.0 84 143.0 22 186 22"/><circle class="dot" cx="14" cy="22" r="5"/><circle class="dot" cx="100.0" cy="84" r="5"/><circle class="dot" cx="186" cy="22" r="5"/><text x="14" y="11" text-anchor="start">1</text><text x="100.0" y="104" text-anchor="middle">0</text><text x="186" y="11" text-anchor="end">1</text></svg><figcaption>Dip to Black</figcaption></figure><figure><svg class="draw" viewBox="0 0 200 110" role="img" aria-label="Dip to White: brightness 1, 100, 1"><path class="ax" d="M14 84h172"/><path class="ln" d="M14 82.76C57.0 82.76 57.0 22 100.0 22C143.0 22 143.0 82.76 186 82.76"/><circle class="dot" cx="14" cy="82.76" r="5"/><circle class="dot" cx="100.0" cy="22" r="5"/><circle class="dot" cx="186" cy="82.76" r="5"/><text x="14" y="102.76" text-anchor="start">1</text><text x="100.0" y="11" text-anchor="middle">100</text><text x="186" y="102.76" text-anchor="end">1</text></svg><figcaption>Dip to White</figcaption></figure></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>Registration</h3><p>The registrar class is gone. Each effect returns its own dictionary.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxDynamicRegistrar.m</span><em>57 lines</em></header><pre tabindex="0"><code>#<b>import</b> <q>"FxDynamicRegistrar.h"</q>
+
+
+<b>static</b> FxDynamicRegistrar*    gSharedInstance  = <b>nil</b>;
+
+@implementation FxDynamicRegistrar
+
+- (NSArray *)registeredPlugInGroupsWithError:(<b>NSError</b> **)error {
+    <b>return</b> @[
+                @{
+                 <q>@"groupName"</q> : <q>@"Examples"</q>,
+                 <q>@"uuid"</q> : <q>@"29CB3EBF-60C2-4634-B29C-11C6FE8C9E9E"</q>
+                 }
+             ];
+}
+
+- (NSArray *)registeredPlugInsWithError:(<b>NSError</b> **)error {
+    <b>return</b> @[
+                @{
+                    <q>@"className"</q> : <q>@"DynamicRegBrightness"</q>,
+                    <q>@"displayName"</q> : <q>@"Dynamic Registration Brightness Filter"</q>,
+                    <q>@"group"</q> : <q>@"29CB3EBF-60C2-4634-B29C-11C6FE8C9E9E"</q>,
+                    <q>@"infoString"</q> : <q>@"A brightness filter\nbut in a dynamic-\nregistration XPC!"</q>,
+                    <q>@"protocolNames"</q> : @[ <q>@"FxFilter"</q> ],
+                    <q>@"uuid"</q> : <q>@"BE214572-76C8-43D7-911D-25FD3005BFEC"</q>,
+                    <q>@"version"</q> : <q>@"1"</q>,
+                 },
+                @{
+                    <q>@"className"</q> : <q>@"SimpleScale"</q>,
+                    <q>@"displayName"</q> : <q>@"Simple Scale"</q>,
+                    <q>@"group"</q> : <q>@"29CB3EBF-60C2-4634-B29C-11C6FE8C9E9E"</q>,
+                    <q>@"infoString"</q> : <q>@"Does simple scaling"</q>,
+                    <q>@"protocolNames"</q> : @[ <q>@"FxFilter"</q> ],
+                    <q>@"uuid"</q> : <q>@"D0B6D81D-6767-40F5-8CA5-5105FD1B1BD3"</q>,
+                    <q>@"version"</q> : <q>@"1"</q>,
+                 },
+             ];
+}
+
+- (NSArray *)requestedProtocolsWithError:(<b>NSError</b> **)error {
+    <b>return</b> <b>nil</b>;
+}
+
++ (<b>id</b>)sharedInstance {
+    <b>if</b> (gSharedInstance == <b>nil</b>)
+    {
+        gSharedInstance = [[FxDynamicRegistrar alloc] <b>init</b>];
+    }
+
+    <b>return</b> gSharedInstance;
+}
+
+- (<b>BOOL</b>)shouldLoadFirstInstanceOfPlugInWithError:(<b>NSError</b> **)error {
+    <b>return</b> <b>YES</b>;
+}
+
+@end</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>DynamicRegBrightness.m, SimpleScale.m</span><em>27 lines</em></header><pre tabindex="0"><code>+ (<b>id</b>)registeredPlugInInformation:(<b>id</b>&lt;FxGripRegisteringGroups&gt;)groupRegistrar
+{
+    <b>return</b> @{
+        <q>@"className"</q> : <q>@"DynamicRegBrightness"</q>,
+        <q>@"displayName"</q> : <q>@"Dynamic Registration Brightness Filter"</q>,
+        <q>@"group"</q> : <q>@"29CB3EBF-60C2-4634-B29C-11C6FE8C9E9E"</q>,
+        <q>@"groupName"</q> : <q>@"Examples"</q>,
+        <q>@"infoString"</q> : <q>@"A brightness filter\nbut in a dynamic-\nregistration XPC!"</q>,
+        <q>@"protocolNames"</q> : @[ <q>@"FxFilter"</q> ],
+        <q>@"uuid"</q> : <q>@"BE214572-76C8-43D7-911D-25FD3005BFEC"</q>,
+        <q>@"version"</q> : <q>@"1"</q>,
+    };
+}
+
++ (<b>id</b>)registeredPlugInInformation:(<b>id</b>&lt;FxGripRegisteringGroups&gt;)groupRegistrar
+{
+    <b>return</b> @{
+        <q>@"className"</q> : <q>@"SimpleScale"</q>,
+        <q>@"displayName"</q> : <q>@"Simple Scale"</q>,
+        <q>@"group"</q> : <q>@"29CB3EBF-60C2-4634-B29C-11C6FE8C9E9E"</q>,
+        <q>@"groupName"</q> : <q>@"Examples"</q>,
+        <q>@"infoString"</q> : <q>@"Does simple scaling"</q>,
+        <q>@"protocolNames"</q> : @[ <q>@"FxFilter"</q> ],
+        <q>@"uuid"</q> : <q>@"D0B6D81D-6767-40F5-8CA5-5105FD1B1BD3"</q>,
+        <q>@"version"</q> : <q>@"1"</q>,
+    };
+}</code></pre></div></div></article>
+<article><h3>The Presets menu</h3><p>The menu record names <code>managePreset</code> as its selector.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>DynamicRegBrightness.m</span><em>205 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)parameterChanged:(UInt32)paramID
+                  atTime:(CMTime)time
+                   error:(<b>NSError</b> * _Nullable *)error
+{
+    <b>if</b> (paramID == kPresetID)
+    {
+        <b>id</b>&lt;FxParameterRetrievalAPI_v6&gt;  paramAPI    = [apiManager apiForProtocol:@protocol(FxParameterRetrievalAPI_v6)];
+        <b>if</b> (paramAPI == <b>nil</b>)
+        {
+            <b>if</b> (error != <b>nil</b>)
+            {
+                *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                             code:kFxError_APIUnavailable
+                                         userInfo:@{ NSLocalizedFailureReasonErrorKey : <q>@"Unable to obtain the FxParameterRetrievalAPI_v6"</q> }];
+            }
+            <b>return</b> <b>NO</b>;
+        }
+
+        <b>id</b>&lt;FxParameterSettingAPI_v5&gt; paramSetAPI = [apiManager apiForProtocol:@protocol(FxParameterSettingAPI_v5)];
+        <b>if</b> (paramSetAPI == <b>nil</b>)
+        {
+            <b>if</b> (error != <b>nil</b>)
+            {
+                *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                             code:kFxError_APIUnavailable
+                                         userInfo:@{ NSLocalizedFailureReasonErrorKey : <q>@"Unable to obtain the FxParameterSettingAPI_v5"</q> }];
+
+            }
+            <b>return</b> <b>NO</b>;
+        }
+
+        <b>int</b> preset  = 0;
+        [paramAPI getIntValue:&amp;preset
+                fromParameter:kPresetID
+                       atTime:time];
+
+        <b>id</b>&lt;FxKeyframeAPI_v3&gt;    keyframeAPI = [apiManager apiForProtocol:@protocol(FxKeyframeAPI_v3)];
+        <b>if</b> (keyframeAPI == <b>nil</b>)
+        {
+            <b>if</b> (error != <b>nil</b>)
+            {
+                *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                             code:kFxError_APIUnavailable
+                                         userInfo:@{ NSLocalizedFailureReasonErrorKey : <q>@"Unable to obtain the FxKeyframeAPI_v3"</q> }];
+            }
+            <b>return</b> <b>NO</b>;
+        }
+
+        <b>id</b>&lt;FxTimingAPI_v4&gt;  timingAPI = [apiManager apiForProtocol:@protocol(FxTimingAPI_v4)];
+        <b>if</b> (timingAPI == <b>nil</b>)
+        {
+            <b>if</b> (error != <b>nil</b>)
+            {
+                *error = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                             code:kFxError_APIUnavailable
+                                         userInfo:@{ NSLocalizedFailureReasonErrorKey : <q>@"Unable to obtain the FxTimingAPI_v4"</q> }];
+            }
+            <b>return</b> <b>NO</b>;
+        }
+
+        NSUInteger  channelCount    = 100;
+        <b>NSError</b>*    error           = [keyframeAPI channelCount:&amp;channelCount
+                                                   forParameter:kBrightnessID];
+
+        <b>if</b> (error != <b>nil</b>)
+        {
+            NSLog (<q>@"Error getting channel count for brightness channel: %@"</q>, error);
+        }
+
+        CMTime  cmStartTime = kCMTimeInvalid;
+        CMTime  cmDuration  = kCMTimeInvalid;
+        [timingAPI startTimeForEffect:&amp;cmStartTime];
+        [timingAPI durationTimeForEffect:&amp;cmDuration];
+
+        <b>id</b>&lt;FxUndoAPI&gt;   undoAPI = [apiManager apiForProtocol:@protocol(FxUndoAPI)];
+        [undoAPI startUndoGroup:<q>@"Change Preset"</q>];
+
+        FxKeyframe keyframe;
+        FxInitKeyframe(keyframe, kFxKeyframe_V3);
+        keyframe.segmentStyle = kFxKeyframeSegmentStyle_EaseOutCurrentEaseInNext;
+
+        <b>switch</b> (preset)
+        {
+            <b>case</b> kPreset_Custom:
+                [keyframeAPI removeAllKeyframesForParameter:kBrightnessID
+                                                 andChannel:0];
+                [paramSetAPI setFloatValue:1.0
+                               toParameter:kBrightnessID
+                                    atTime:time];
+                <b>break</b>;
+
+            <b>case</b> kPreset_FadeToBlack:
+                [keyframeAPI removeAllKeyframesForParameter:kBrightnessID
+                                                 andChannel:0];
+                keyframe.time = cmStartTime;
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+
+                keyframe.time = CMTimeAdd(cmStartTime, cmDuration);
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+
+                [paramSetAPI setFloatValue:1
+                               toParameter:kBrightnessID
+                                    atTime:cmStartTime];
+                [paramSetAPI setFloatValue:0
+                               toParameter:kBrightnessID
+                                    atTime:keyframe.time];
+                <b>break</b>;
+
+            <b>case</b> kPreset_FadeFromBlack:
+                [keyframeAPI removeAllKeyframesForParameter:kBrightnessID
+                                                 andChannel:0];
+                keyframe.time = cmStartTime;
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+
+                keyframe.time = CMTimeAdd(cmStartTime, cmDuration);
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+
+                [paramSetAPI setFloatValue:0
+                               toParameter:kBrightnessID
+                                    atTime:cmStartTime];
+                [paramSetAPI setFloatValue:1
+                               toParameter:kBrightnessID
+                                    atTime:keyframe.time];
+                <b>break</b>;
+
+            <b>case</b> kPreset_DipToBlack:
+                [keyframeAPI removeAllKeyframesForParameter:kBrightnessID
+                                                 andChannel:0];
+                <i>// Start keyframe</i>
+                keyframe.time = cmStartTime;
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+
+                [paramSetAPI setFloatValue:1
+                               toParameter:kBrightnessID
+                                    atTime:cmStartTime];
+
+                <i>// Middle keyframe</i>
+                keyframe.time = CMTimeAdd(cmStartTime, CMTimeMultiplyByRatio(cmDuration, 1, 2));
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+                [paramSetAPI setFloatValue:0
+                               toParameter:kBrightnessID
+                                    atTime:keyframe.time];
+
+                <i>// End keyframe</i>
+                keyframe.time = CMTimeAdd(cmStartTime, cmDuration);
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+
+                [paramSetAPI setFloatValue:1
+                               toParameter:kBrightnessID
+                                    atTime:keyframe.time];
+                <b>break</b>;
+
+            <b>case</b> kPreset_DipToWhite:
+                [keyframeAPI removeAllKeyframesForParameter:kBrightnessID
+                                                 andChannel:0];
+                <i>// Start keyframe</i>
+                keyframe.time = cmStartTime;
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+
+                [paramSetAPI setFloatValue:1
+                               toParameter:kBrightnessID
+                                    atTime:cmStartTime];
+
+                <i>// Middle keyframe</i>
+                keyframe.time = CMTimeAdd(cmStartTime, CMTimeMultiplyByRatio(cmDuration, 1, 2));
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+                [paramSetAPI setFloatValue:100
+                               toParameter:kBrightnessID
+                                    atTime:keyframe.time];
+
+                <i>// End keyframe</i>
+                keyframe.time = CMTimeAdd(cmStartTime, cmDuration);
+                [keyframeAPI addKeyframe:&amp;keyframe
+                             toParameter:kBrightnessID
+                              andChannel:0];
+
+                [paramSetAPI setFloatValue:1
+                               toParameter:kBrightnessID
+                                    atTime:keyframe.time];
+                <b>break</b>;
+        }
+
+        [undoAPI endUndoGroup];
+                }
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>DynamicRegBrightness.m</span><em>59 lines</em></header><pre tabindex="0"><code><b>static</b> <b>const</b> <b>struct</b> {
+    <b>int</b>     count;
+    <b>double</b>  values[3];
+} kPresetKeyframes[] = {
+    [kPreset_FadeToBlack]   = { 2, { 1.0, 0.0 } },
+    [kPreset_FadeFromBlack] = { 2, { 0.0, 1.0 } },
+    [kPreset_DipToBlack]    = { 3, { 1.0, 0.0, 1.0 } },
+    [kPreset_DipToWhite]    = { 3, { 1.0, 100.0, 1.0 } },
+};
+
+- (<b>BOOL</b>)managePreset:(FxParameterId)paramID
+              atTime:(CMTime)time
+               error:(<b>NSError</b> * _Nullable *)error
+{
+    FxGripFloatParameter*   brightness  = (FxGripFloatParameter *)<b>self</b> [ kBrightnessID ];
+    <b>int</b>                     preset      = [(FxGripMenuParameter *)<b>self</b> [ kPresetID ] valueAtTime:time];
+    <b>id</b>&lt;FxKeyframeAPI_v3&gt;    keyframeAPI = <b>self</b>.apiManager.keyframeAPIv3;
+
+    CMTime  startTime   = kCMTimeInvalid;
+    CMTime  duration    = kCMTimeInvalid;
+    [<b>self</b>.apiManager.timingAPIv4 startTimeForEffect:&amp;startTime];
+    [<b>self</b>.apiManager.timingAPIv4 durationTimeForEffect:&amp;duration];
+
+    <b>if</b> (preset == kPreset_Divider)
+    {
+        <b>return</b> <b>YES</b>;
+    }
+
+    [<b>self</b>.apiManager.undoAPIv1 startUndoGroup:<q>@"Change Preset"</q>];
+    [keyframeAPI removeAllKeyframesForParameter:kBrightnessID
+                                     andChannel:0];
+
+    <b>if</b> (preset == kPreset_Custom)
+    {
+        [brightness setValue:1.0 atTime:time];
+    }
+    <b>else</b>
+    {
+        FxKeyframe keyframe;
+        FxInitKeyframe(keyframe, kFxKeyframe_V3);
+        keyframe.segmentStyle = kFxKeyframeSegmentStyle_EaseOutCurrentEaseInNext;
+
+        <b>int</b> count = kPresetKeyframes [ preset ].count;
+        <b>for</b> (<b>int</b> i = 0; i &lt; count; i++)
+        {
+            keyframe.time = CMTimeAdd(startTime, CMTimeMultiplyByRatio(duration, i, count - 1));
+            [keyframeAPI addKeyframe:&amp;keyframe
+                         toParameter:kBrightnessID
+                          andChannel:0];
+            [brightness setValue:kPresetKeyframes [ preset ].values [ i ] atTime:keyframe.time];
+        }
+    }
+
+    [<b>self</b>.apiManager.undoAPIv1 endUndoGroup];
+
+    <b>return</b> <b>YES</b>;
+}
+
+@end</code></pre></div></div></article>
+<article><h3>Scale geometry</h3><p>FxGrip converts between pixels and image space, so one small function covers both rectangles.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>SimpleScale.m</span><em>140 lines</em></header><pre tabindex="0"><code><b>static</b> FxPoint2D AddPoints(<b>const</b> FxPoint2D a, <b>const</b> FxPoint2D b)
+{
+    FxPoint2D   result = { a.x + b.x, a.y + b.y };
+    <b>return</b> result;
+}
+
+<b>static</b> FxPoint2D SubtractPoints(<b>const</b> FxPoint2D a, <b>const</b> FxPoint2D b)
+{
+    FxPoint2D   result = { a.x - b.x, a.y - b.y };
+    <b>return</b> result;
+}
+
+<b>static</b> FxPoint2D MultiplyPointsByScalar(<b>const</b> FxPoint2D a, <b>const</b> <b>double</b> scalar)
+{
+    FxPoint2D   result = { a.x * scalar, a.y * scalar };
+    <b>return</b> result;
+}
+
+- (<b>BOOL</b>)sourceTileRect:(FxRect *)sourceTileRect
+      sourceImageIndex:(NSUInteger)sourceImageIndex
+          sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+   destinationTileRect:(FxRect)destinationTileRect
+      destinationImage:(FxImageTile *)destinationImage
+           pluginState:(NSData *)pluginState
+                atTime:(CMTime)renderTime
+                 error:(<b>NSError</b> * _Nullable *)outError
+{
+    <b>if</b> (sourceImages.count &lt; 1)
+    {
+        <b>if</b> (outError != NULL)
+        {
+            *outError = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                            code:kFxError_ThirdPartyDeveloperStart + 5
+                                        userInfo:@{
+                                                   NSLocalizedDescriptionKey : <q>@"Invalid input image list - it's empty!"</q>
+                                                   }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <b>double</b> scale    = 1.5;
+    [pluginState getBytes:&amp;scale
+                   length:sizeof(scale)];
+
+    <i>// Get output pixel space coordinates</i>
+    FxPoint2D   ll = { destinationTileRect.left, destinationTileRect.bottom };
+    FxPoint2D   ur = { destinationTileRect.right, destinationTileRect.top };
+
+    <i>// Convert to image space</i>
+    ll = [destinationImage.inversePixelTransform transform2DPoint:ll];
+    ur = [destinationImage.inversePixelTransform transform2DPoint:ur];
+
+    <i>// Convert the whole output rectangle to image space</i>
+    FxPoint2D   oll = { destinationImage.imagePixelBounds.left, destinationImage.imagePixelBounds.bottom };
+    FxPoint2D   our = { destinationImage.imagePixelBounds.right, destinationImage.imagePixelBounds.top };
+    oll = [destinationImage.inversePixelTransform transform2DPoint:oll];
+    our = [destinationImage.inversePixelTransform transform2DPoint:our];
+
+    <i>// Subtract off the image space center</i>
+    FxPoint2D   imageSpaceCenter    = { (oll.x + our.x) / 2.0, (oll.y + our.y) / 2.0 };
+    ll = SubtractPoints(ll, imageSpaceCenter);
+    ur = SubtractPoints(ur, imageSpaceCenter);
+
+    <i>// Scale appropriately</i>
+    ll = MultiplyPointsByScalar(ll, 1.0 / scale);
+    ur = MultiplyPointsByScalar(ur, 1.0 / scale);
+
+    <i>// Add in the image space center</i>
+    ll = AddPoints(ll, imageSpaceCenter);
+    ur = AddPoints(ur, imageSpaceCenter);
+
+    <i>// Convert to input pixel space</i>
+    ll = [sourceImages [ 0 ].pixelTransform transform2DPoint:ll];
+    ur = [sourceImages [ 0 ].pixelTransform transform2DPoint:ur];
+
+    <i>// Save it in the input tile rect</i>
+    sourceTileRect-&gt;left = floor(ll.x);
+    sourceTileRect-&gt;right = ceil(ur.x);
+    sourceTileRect-&gt;bottom = floor(ll.y);
+    sourceTileRect-&gt;top = ceil(ur.y);
+
+    <b>return</b> <b>YES</b>;
+}
+
+- (<b>BOOL</b>)destinationImageRect:(FxRect *)destinationImageRect
+                sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+            destinationImage:(nonnull FxImageTile *)destinationImage
+                 pluginState:(NSData *)pluginState
+                      atTime:(CMTime)renderTime
+                       error:(<b>NSError</b> * _Nullable *)outError
+{
+    <b>if</b> (sourceImages.count &lt; 1)
+    {
+        <b>if</b> (outError != NULL)
+        {
+            *outError = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                            code:kFxError_ThirdPartyDeveloperStart + 5
+                                        userInfo:@{
+                                                   NSLocalizedDescriptionKey : <q>@"Invalid input image list - it's empty!"</q>
+                                                   }];
+        }
+        <b>return</b> <b>NO</b>;
+    }
+
+    <b>double</b> scale = 1.5;
+    [pluginState getBytes:&amp;scale
+                   length:sizeof(scale)];
+
+    FxPoint2D   ll  = { sourceImages [ 0 ].imagePixelBounds.left, sourceImages [ 0 ].imagePixelBounds.bottom };
+    FxPoint2D   ur  = { sourceImages [ 0 ].imagePixelBounds.right, sourceImages [ 0 ].imagePixelBounds.top };
+
+    <i>// Convert from input pixel space to image space</i>
+    ll = [sourceImages [ 0 ].inversePixelTransform transform2DPoint:ll];
+    ur = [sourceImages [ 0 ].inversePixelTransform transform2DPoint:ur];
+
+    <i>// Subtract off the center</i>
+    FxPoint2D   imageCenter = { (ll.x + ur.x) / 2.0, (ll.y + ur.y) / 2.0 };
+    ll = SubtractPoints(ll, imageCenter);
+    ur = SubtractPoints(ur, imageCenter);
+
+    <i>// Perform the scaling</i>
+    ll = MultiplyPointsByScalar(ll, scale);
+    ur = MultiplyPointsByScalar(ur, scale);
+
+    <i>// Add back in the center</i>
+    ll = AddPoints(ll, imageCenter);
+    ur = AddPoints(ur, imageCenter);
+
+    <i>// Convert back to output pixel space</i>
+    ll = [destinationImage.pixelTransform transform2DPoint:ll];
+    ur = [destinationImage.pixelTransform transform2DPoint:ur];
+
+    <i>// Save to the output rectangle</i>
+    destinationImageRect-&gt;left = (SInt32)(floor(ll.x));
+    destinationImageRect-&gt;right = (SInt32)(ceil(ur.x));
+    destinationImageRect-&gt;bottom = (SInt32)(floor(ll.y));
+    destinationImageRect-&gt;top = (SInt32)(ceil(ur.y));
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>SimpleScale.m</span><em>41 lines</em></header><pre tabindex="0"><code><b>static</b> CGRect ScaleRect(CGRect rect, CGRect image, <b>double</b> scale)
+{
+    <b>CGFloat</b> x   = (rect.origin.x - CGRectGetMidX(image)) * scale;
+    <b>CGFloat</b> y   = (rect.origin.y - CGRectGetMidY(image)) * scale;
+    <b>return</b> CGRectMake(CGRectGetMidX(image) + x, CGRectGetMidY(image) + y, rect.size.width * scale, rect.size.height * scale);
+}
+
+- (<b>BOOL</b>)sourceTileRect:(FxRect *)sourceTileRect
+      sourceImageIndex:(NSUInteger)sourceImageIndex
+          sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+   destinationTileRect:(FxRect)destinationTileRect
+      destinationImage:(FxImageTile *)destinationImage
+           pluginCoder:(NSCoder *)pluginCoder
+                atTime:(CMTime)renderTime
+                 error:(<b>NSError</b> * _Nullable *)outError
+{
+    <b>double</b>  scale   = [pluginCoder decodeDoubleAtIndex:SS_Scale];
+    CGRect  tile    = [destinationImage imageRectForPixelBounds:destinationTileRect];
+    *sourceTileRect = [sourceImages [ 0 ] pixelBoundsForImageRect:ScaleRect(tile, destinationImage.imageSpaceBounds, 1.0 / scale)];
+
+    <b>return</b> <b>YES</b>;
+}
+
+- (<b>BOOL</b>)destinationImageRect:(FxRect *)destinationImageRect
+                sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+            destinationImage:(FxImageTile *)destinationImage
+                 pluginCoder:(NSCoder *)pluginCoder
+                      atTime:(CMTime)renderTime
+                       error:(<b>NSError</b> * _Nullable *)outError
+{
+    <b>if</b> (sourceImages.count &lt; 1)
+    {
+        <b>return</b> <b>NO</b>;
+    }
+
+    <b>double</b>  scale   = [pluginCoder decodeDoubleAtIndex:SS_Scale];
+    CGRect  image   = sourceImages [ 0 ].imageSpaceBounds;
+    *destinationImageRect = [destinationImage pixelBoundsForImageRect:ScaleRect(image, image, scale)];
+
+    <b>return</b> <b>YES</b>;
+}</code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Brightness renders are identical pixel for pixel.</li><li>Scale renders match within 0.0005 at four scales and tile sizes.</li><li>All six menu choices make the same keyframe calls.</li></ul></div><div><h2>Differences</h2><ul><li>Simple Scale carries its shader as a string in the class. The other examples load a .metal file.</li></ul></div></section>
+</main><footer><a href="FxBrightnessAnalysis.html">FxBrightnessAnalysis</a><a href="FxTemporalBlur.html">FxTemporalBlur</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>

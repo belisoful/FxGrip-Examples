@@ -1,0 +1,642 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 48;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F0C61F9A0000000000000002 /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0C61F9A0000000000000001 /* FxGrip.framework */; };
+		F0C61F9A0000000000000003 /* FxGrip.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = F0C61F9A0000000000000001 /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A20737E72399BA930055512D /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A20737E52399BA920055512D /* InfoPlist.strings */; };
+		A209D49B203B44D10066DE23 /* SimpleScale.m in Sources */ = {isa = PBXBuildFile; fileRef = A209D49A203B44D10066DE23 /* SimpleScale.m */; };
+		A2BF554823F4C63700A0ED25 /* PrincipalDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = A2BF554723F4C63700A0ED25 /* PrincipalDelegate.m */; };
+		A2D85A0C20AF4B3600947A93 /* FxPlug.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2D85A0B20AF4B3500947A93 /* FxPlug.framework */; };
+		A2DB24B120379166003186D2 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB24B020379166003186D2 /* Cocoa.framework */; };
+		A2DB24B820379166003186D2 /* FxDynamicRegistrationXPC.pluginkit in Embed PlugIns */ = {isa = PBXBuildFile; fileRef = A2DB24B720379166003186D2 /* FxDynamicRegistrationXPC.pluginkit */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A2DB24BC20379166003186D2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB24BB20379166003186D2 /* Foundation.framework */; };
+		A2DB24BE20379166003186D2 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB24BD20379166003186D2 /* AppKit.framework */; };
+		A2DB24C020379166003186D2 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2DB24BF20379166003186D2 /* Accelerate.framework */; };
+		A2DB24D920379166003186D2 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = A2DB24D820379166003186D2 /* AppDelegate.m */; };
+		A2DB24DB20379166003186D2 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = A2DB24DA20379166003186D2 /* main.m */; };
+		A2DB24DF20379166003186D2 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A2DB24DD20379166003186D2 /* InfoPlist.strings */; };
+		A2DB24E220379166003186D2 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = A2DB24E020379166003186D2 /* MainMenu.xib */; };
+		A2DB24E520379166003186D2 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = A2DB24E320379166003186D2 /* Credits.rtf */; };
+		A2DB24EE20379166003186D2 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = A2DB24ED20379166003186D2 /* main.m */; };
+		A2DB251E20379592003186D2 /* FxTileableRemoteBrightness.metal in Resources */ = {isa = PBXBuildFile; fileRef = A2DB251220379590003186D2 /* FxTileableRemoteBrightness.metal */; };
+		A2DB252120379592003186D2 /* DynamicRegBrightness.m in Sources */ = {isa = PBXBuildFile; fileRef = A2DB251820379591003186D2 /* DynamicRegBrightness.m */; };
+		D6C8248B246322F700D9C626 /* FxPlug.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = A2D85A0B20AF4B3500947A93 /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F0164A4C2F7C6FE200000B0A /* PluginManager.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0164A4B2F7C6FE200000B0A /* PluginManager.framework */; };
+		F0164A4E2F7C6FF900000B0A /* PluginManager.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = F0164A4B2F7C6FE200000B0A /* PluginManager.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A2DB24B920379166003186D2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2DB24A520379166003186D2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A2DB24B620379166003186D2;
+			remoteInfo = "XPC Service";
+		};
+		A2DB24D020379166003186D2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2DB24A520379166003186D2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A2DB24B620379166003186D2;
+			remoteInfo = "XPC Service";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A2DB250A20379166003186D2 /* Embed PlugIns */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A2DB24B820379166003186D2 /* FxDynamicRegistrationXPC.pluginkit in Embed PlugIns */,
+			);
+			name = "Embed PlugIns";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6C824882463229B00D9C626 /* Copy Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				F0C61F9A0000000000000003 /* FxGrip.framework in Copy Frameworks */,
+				F0164A4E2F7C6FF900000B0A /* PluginManager.framework in Copy Frameworks */,
+				D6C8248B246322F700D9C626 /* FxPlug.framework in Copy Frameworks */,
+			);
+			name = "Copy Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		F0C61F9A0000000000000001 /* FxGrip.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FxGrip.framework; path = ../Frameworks/FxGrip.framework; sourceTree = SOURCE_ROOT; };
+		35D09DB12466BBBF00D1B705 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = "Wrapper Application/Base.lproj/MainMenu.xib"; sourceTree = "<group>"; };
+		A20737E62399BA920055512D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = PlugIn/en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A209D499203B44D10066DE23 /* SimpleScale.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SimpleScale.h; path = SimpleScale/SimpleScale.h; sourceTree = "<group>"; };
+		A209D49A203B44D10066DE23 /* SimpleScale.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SimpleScale.m; path = SimpleScale/SimpleScale.m; sourceTree = "<group>"; };
+		A2BF554623F4C63700A0ED25 /* PrincipalDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = PrincipalDelegate.h; path = DynamicRegistrar/PrincipalDelegate.h; sourceTree = "<group>"; };
+		A2BF554723F4C63700A0ED25 /* PrincipalDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = PrincipalDelegate.m; path = DynamicRegistrar/PrincipalDelegate.m; sourceTree = "<group>"; };
+		A2D85A0B20AF4B3500947A93 /* FxPlug.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FxPlug.framework; path = /Library/Developer/Frameworks/FxPlug.framework; sourceTree = "<absolute>"; };
+		A2DB24AD20379166003186D2 /* FxDynamicRegistration.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FxDynamicRegistration.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2DB24B020379166003186D2 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		A2DB24B720379166003186D2 /* FxDynamicRegistrationXPC.pluginkit */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FxDynamicRegistrationXPC.pluginkit; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2DB24BB20379166003186D2 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		A2DB24BD20379166003186D2 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		A2DB24BF20379166003186D2 /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
+		A2DB24D620379166003186D2 /* Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Prefix.pch; path = "Wrapper Application/Prefix.pch"; sourceTree = "<group>"; };
+		A2DB24D720379166003186D2 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = "Wrapper Application/AppDelegate.h"; sourceTree = "<group>"; };
+		A2DB24D820379166003186D2 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = "Wrapper Application/AppDelegate.m"; sourceTree = "<group>"; };
+		A2DB24DA20379166003186D2 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = "Wrapper Application/main.m"; sourceTree = "<group>"; };
+		A2DB24DC20379166003186D2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = "Wrapper Application/Info.plist"; sourceTree = "<group>"; };
+		A2DB24DE20379166003186D2 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "Wrapper Application/en.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A2DB24E420379166003186D2 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = en; path = "Wrapper Application/en.lproj/Credits.rtf"; sourceTree = "<group>"; };
+		A2DB24E620379166003186D2 /* SandboxEntitlements.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = SandboxEntitlements.entitlements; path = "Wrapper Application/SandboxEntitlements.entitlements"; sourceTree = "<group>"; };
+		A2DB24E920379166003186D2 /* Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Prefix.pch; path = PlugIn/Prefix.pch; sourceTree = "<group>"; };
+		A2DB24ED20379166003186D2 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = PlugIn/main.m; sourceTree = "<group>"; };
+		A2DB24EF20379166003186D2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = PlugIn/Info.plist; sourceTree = "<group>"; };
+		A2DB24F920379166003186D2 /* Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Prefix.pch; path = DynamicRegistrar/Prefix.pch; sourceTree = "<group>"; };
+		A2DB24FD20379166003186D2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = DynamicRegistrar/Info.plist; sourceTree = "<group>"; };
+		A2DB251220379590003186D2 /* FxTileableRemoteBrightness.metal */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = FxTileableRemoteBrightness.metal; path = PlugIn/FxTileableRemoteBrightness.metal; sourceTree = "<group>"; };
+		A2DB251720379591003186D2 /* DynamicRegBrightness.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DynamicRegBrightness.h; path = PlugIn/DynamicRegBrightness.h; sourceTree = "<group>"; };
+		A2DB251820379591003186D2 /* DynamicRegBrightness.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DynamicRegBrightness.m; path = PlugIn/DynamicRegBrightness.m; sourceTree = "<group>"; };
+		F0164A4B2F7C6FE200000B0A /* PluginManager.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PluginManager.framework; path = /Library/Developer/Frameworks/PluginManager.framework; sourceTree = "<absolute>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A2DB24AA20379166003186D2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2DB24B120379166003186D2 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2DB24B320379166003186D2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0C61F9A0000000000000002 /* FxGrip.framework in Frameworks */,
+				A2D85A0C20AF4B3600947A93 /* FxPlug.framework in Frameworks */,
+				A2DB24C020379166003186D2 /* Accelerate.framework in Frameworks */,
+				F0164A4C2F7C6FE200000B0A /* PluginManager.framework in Frameworks */,
+				A2DB24BC20379166003186D2 /* Foundation.framework in Frameworks */,
+				A2DB24BE20379166003186D2 /* AppKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A209D496203B42AE0066DE23 /* RenderingTools */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = RenderingTools;
+			path = PlugIn;
+			sourceTree = "<group>";
+		};
+		A209D497203B42D30066DE23 /* Brightness */ = {
+			isa = PBXGroup;
+			children = (
+				A2DB251720379591003186D2 /* DynamicRegBrightness.h */,
+				A2DB251820379591003186D2 /* DynamicRegBrightness.m */,
+				A2DB251220379590003186D2 /* FxTileableRemoteBrightness.metal */,
+			);
+			name = Brightness;
+			sourceTree = "<group>";
+		};
+		A209D498203B44850066DE23 /* Scale */ = {
+			isa = PBXGroup;
+			children = (
+				A209D499203B44D10066DE23 /* SimpleScale.h */,
+				A209D49A203B44D10066DE23 /* SimpleScale.m */,
+			);
+			name = Scale;
+			sourceTree = "<group>";
+		};
+		A2DB24A420379166003186D2 = {
+			isa = PBXGroup;
+			children = (
+				A2DB24D420379166003186D2 /* FxDynamicRegistration */,
+				A2DB24AF20379166003186D2 /* Frameworks */,
+				A2DB24AE20379166003186D2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A2DB24AE20379166003186D2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A2DB24AD20379166003186D2 /* FxDynamicRegistration.app */,
+				A2DB24B720379166003186D2 /* FxDynamicRegistrationXPC.pluginkit */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A2DB24AF20379166003186D2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F0C61F9A0000000000000001 /* FxGrip.framework */,
+				A2D85A0B20AF4B3500947A93 /* FxPlug.framework */,
+				F0164A4B2F7C6FE200000B0A /* PluginManager.framework */,
+				A2DB24B020379166003186D2 /* Cocoa.framework */,
+				A2DB24BB20379166003186D2 /* Foundation.framework */,
+				A2DB24BD20379166003186D2 /* AppKit.framework */,
+				A2DB24BF20379166003186D2 /* Accelerate.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A2DB24D420379166003186D2 /* FxDynamicRegistration */ = {
+			isa = PBXGroup;
+			children = (
+				A2DB24D520379166003186D2 /* Wrapper Application */,
+				A2DB24E820379166003186D2 /* PlugIn */,
+				A2DB24F820379166003186D2 /* Dynamic Registrar */,
+			);
+			path = FxDynamicRegistration;
+			sourceTree = "<group>";
+		};
+		A2DB24D520379166003186D2 /* Wrapper Application */ = {
+			isa = PBXGroup;
+			children = (
+				A2DB24D620379166003186D2 /* Prefix.pch */,
+				A2DB24D720379166003186D2 /* AppDelegate.h */,
+				A2DB24D820379166003186D2 /* AppDelegate.m */,
+				A2DB24DA20379166003186D2 /* main.m */,
+				A2DB24DC20379166003186D2 /* Info.plist */,
+				A2DB24DD20379166003186D2 /* InfoPlist.strings */,
+				A2DB24E020379166003186D2 /* MainMenu.xib */,
+				A2DB24E320379166003186D2 /* Credits.rtf */,
+				A2DB24E620379166003186D2 /* SandboxEntitlements.entitlements */,
+			);
+			name = "Wrapper Application";
+			sourceTree = "<group>";
+		};
+		A2DB24E820379166003186D2 /* PlugIn */ = {
+			isa = PBXGroup;
+			children = (
+				A2DB24E920379166003186D2 /* Prefix.pch */,
+				A2DB24ED20379166003186D2 /* main.m */,
+				A2BF554623F4C63700A0ED25 /* PrincipalDelegate.h */,
+				A2BF554723F4C63700A0ED25 /* PrincipalDelegate.m */,
+				A209D496203B42AE0066DE23 /* RenderingTools */,
+				A209D497203B42D30066DE23 /* Brightness */,
+				A209D498203B44850066DE23 /* Scale */,
+				A2DB24EF20379166003186D2 /* Info.plist */,
+				A20737E52399BA920055512D /* InfoPlist.strings */,
+			);
+			name = PlugIn;
+			sourceTree = "<group>";
+		};
+		A2DB24F820379166003186D2 /* Dynamic Registrar */ = {
+			isa = PBXGroup;
+			children = (
+				A2DB24F920379166003186D2 /* Prefix.pch */,
+				A2DB24FD20379166003186D2 /* Info.plist */,
+			);
+			name = "Dynamic Registrar";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A2DB24AC20379166003186D2 /* Wrapper Application */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A2DB250B20379166003186D2 /* Build configuration list for PBXNativeTarget "Wrapper Application" */;
+			buildPhases = (
+				A2DB24A920379166003186D2 /* Sources */,
+				A2DB24AA20379166003186D2 /* Frameworks */,
+				A2DB24AB20379166003186D2 /* Resources */,
+				A2DB250A20379166003186D2 /* Embed PlugIns */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A2DB24BA20379166003186D2 /* PBXTargetDependency */,
+				A2DB24D120379166003186D2 /* PBXTargetDependency */,
+			);
+			name = "Wrapper Application";
+			productName = "Wrapper Application";
+			productReference = A2DB24AD20379166003186D2 /* FxDynamicRegistration.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A2DB24B620379166003186D2 /* XPC Service */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A2DB250720379166003186D2 /* Build configuration list for PBXNativeTarget "XPC Service" */;
+			buildPhases = (
+				A2DB24B220379166003186D2 /* Sources */,
+				A2DB24B320379166003186D2 /* Frameworks */,
+				A2DB24B420379166003186D2 /* Resources */,
+				D6C824882463229B00D9C626 /* Copy Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "XPC Service";
+			productName = "XPC Service";
+			productReference = A2DB24B720379166003186D2 /* FxDynamicRegistrationXPC.pluginkit */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A2DB24A520379166003186D2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0930;
+				ORGANIZATIONNAME = "Darrin Cardani";
+				TargetAttributes = {
+					A2DB24AC20379166003186D2 = {
+						CreatedOnToolsVersion = 9.2;
+						ProvisioningStyle = Automatic;
+					};
+					A2DB24B620379166003186D2 = {
+						CreatedOnToolsVersion = 9.2;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A2DB24A820379166003186D2 /* Build configuration list for PBXProject "FxDynamicRegistration" */;
+			compatibilityVersion = "Xcode 8.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A2DB24A420379166003186D2;
+			productRefGroup = A2DB24AE20379166003186D2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A2DB24AC20379166003186D2 /* Wrapper Application */,
+				A2DB24B620379166003186D2 /* XPC Service */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A2DB24AB20379166003186D2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2DB24DF20379166003186D2 /* InfoPlist.strings in Resources */,
+				A2DB24E520379166003186D2 /* Credits.rtf in Resources */,
+				A2DB24E220379166003186D2 /* MainMenu.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2DB24B420379166003186D2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2DB251E20379592003186D2 /* FxTileableRemoteBrightness.metal in Resources */,
+				A20737E72399BA930055512D /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A2DB24A920379166003186D2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2DB24DB20379166003186D2 /* main.m in Sources */,
+				A2DB24D920379166003186D2 /* AppDelegate.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2DB24B220379166003186D2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2DB24EE20379166003186D2 /* main.m in Sources */,
+				A2DB252120379592003186D2 /* DynamicRegBrightness.m in Sources */,
+				A209D49B203B44D10066DE23 /* SimpleScale.m in Sources */,
+				A2BF554823F4C63700A0ED25 /* PrincipalDelegate.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A2DB24BA20379166003186D2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A2DB24B620379166003186D2 /* XPC Service */;
+			targetProxy = A2DB24B920379166003186D2 /* PBXContainerItemProxy */;
+		};
+		A2DB24D120379166003186D2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A2DB24B620379166003186D2 /* XPC Service */;
+			targetProxy = A2DB24D020379166003186D2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A20737E52399BA920055512D /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A20737E62399BA920055512D /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A2DB24DD20379166003186D2 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A2DB24DE20379166003186D2 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		A2DB24E020379166003186D2 /* MainMenu.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				35D09DB12466BBBF00D1B705 /* Base */,
+			);
+			name = MainMenu.xib;
+			sourceTree = "<group>";
+		};
+		A2DB24E320379166003186D2 /* Credits.rtf */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A2DB24E420379166003186D2 /* en */,
+			);
+			name = Credits.rtf;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		A2DB250120379166003186D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADDITIONAL_SDKS = /Library/Developer/SDKs/FxPlug.sdk;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../Frameworks",
+					/Library/Frameworks/,
+					"$(inherited)",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		A2DB250220379166003186D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADDITIONAL_SDKS = /Library/Developer/SDKs/FxPlug.sdk;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../Frameworks",
+					/Library/Frameworks/,
+					"$(inherited)",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A2DB250820379166003186D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = FxDynamicRegistration/PlugIn/Prefix.pch;
+				INFOPLIST_FILE = FxDynamicRegistration/PlugIn/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				PRODUCT_BUNDLE_IDENTIFIER = FxDynamicRegistrationXPC;
+				PRODUCT_NAME = FxDynamicRegistrationXPC;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Debug;
+		};
+		A2DB250920379166003186D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = FxDynamicRegistration/PlugIn/Prefix.pch;
+				INFOPLIST_FILE = FxDynamicRegistration/PlugIn/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				PRODUCT_BUNDLE_IDENTIFIER = FxDynamicRegistrationXPC;
+				PRODUCT_NAME = FxDynamicRegistrationXPC;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Release;
+		};
+		A2DB250C20379166003186D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = "FxDynamicRegistration/Wrapper Application/SandboxEntitlements.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "FxDynamicRegistration/Wrapper Application/Prefix.pch";
+				INFOPLIST_FILE = "FxDynamicRegistration/Wrapper Application/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = FxDynamicRegistration;
+				PRODUCT_NAME = FxDynamicRegistration;
+			};
+			name = Debug;
+		};
+		A2DB250D20379166003186D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = "FxDynamicRegistration/Wrapper Application/SandboxEntitlements.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "FxDynamicRegistration/Wrapper Application/Prefix.pch";
+				INFOPLIST_FILE = "FxDynamicRegistration/Wrapper Application/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = FxDynamicRegistration;
+				PRODUCT_NAME = FxDynamicRegistration;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A2DB24A820379166003186D2 /* Build configuration list for PBXProject "FxDynamicRegistration" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2DB250120379166003186D2 /* Debug */,
+				A2DB250220379166003186D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A2DB250720379166003186D2 /* Build configuration list for PBXNativeTarget "XPC Service" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2DB250820379166003186D2 /* Debug */,
+				A2DB250920379166003186D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A2DB250B20379166003186D2 /* Build configuration list for PBXNativeTarget "Wrapper Application" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2DB250C20379166003186D2 /* Debug */,
+				A2DB250D20379166003186D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A2DB24A520379166003186D2 /* Project object */;
+}

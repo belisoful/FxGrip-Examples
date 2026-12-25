@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxTimeCodeGenerator: Apple to FxGrip</title>
+<meta name="description" content="Draws running timecode three ways: on its own, over a clip, and over an image well. FxGrip formats the timecode and rasterizes the text, and one shader serves all three plug-ins.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html" aria-current=page>TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
+<header class="hero"><div><h1>Fx<wbr>Time<wbr>Code<wbr>Generator</h1><p class="lede">Draws running timecode three ways: on its own, over a clip, and over an image well. FxGrip formats the timecode and rasterizes the text, and one shader serves all three plug-ins.</p><p class="big"><span>2,160</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>514</strong> lines of plug-in code</p><p class="small">The diff adds 260 lines and removes 1,910, project settings included.</p></div><figure class="cmp"><img src="images/FxTimeCodeGenerator.webp" alt="With timecode" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with With timecode"><span class="t l">Source</span><span class="t r">With timecode</span></figure></header><main>
+<section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Plug<wbr>In<wbr>Base<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:33.96%"></s></div><div class="num" role="cell"><span>480</span> <em>163</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Filter<wbr>Plug<wbr>In<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:73.96%"></s><s class="g" style="--from:73.96%;width:11.25%"></s></div><div class="num" role="cell"><span>355</span> <em>54</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Image<wbr>Well<wbr>Plug<wbr>In<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:73.54%"></s><s class="g" style="--from:73.54%;width:16.04%"></s></div><div class="num" role="cell"><span>353</span> <em>77</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Metal<wbr>Device<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:70.83%"></s><s class="g" style="--from:70.83%;width:0.00%"></s></div><div class="num" role="cell"><span>340</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Generator<wbr>Plug<wbr>In<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:63.75%"></s><s class="g" style="--from:63.75%;width:11.88%"></s></div><div class="num" role="cell"><span>306</span> <em>57</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Plug<wbr>In<wbr>Base<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:16.88%"></s><s class="g" style="--from:16.88%;width:10.42%"></s></div><div class="num" role="cell"><span>81</span> <em>50</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:10.83%"></s><s class="g" style="--from:10.83%;width:12.50%"></s></div><div class="num" role="cell"><span>52</span> <em>60</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Delegate<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:9.58%"></s><s class="g" style="--from:9.58%;width:0.00%"></s></div><div class="num" role="cell"><span>46</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:6.88%"></s><s class="g" style="--from:6.88%;width:0.00%"></s></div><div class="num" role="cell"><span>33</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Metal<wbr>Device<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:6.04%"></s><s class="g" style="--from:6.04%;width:0.00%"></s></div><div class="num" role="cell"><span>29</span> <em>removed</em></div></div>
+<div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Delegate<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:4.38%"></s><s class="g" style="--from:4.38%;width:0.00%"></s></div><div class="num" role="cell"><span>21</span> <em>removed</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Filter<wbr>Plug<wbr>In<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:4.38%"></s><s class="g" style="--from:4.38%;width:3.54%"></s></div><div class="num" role="cell"><span>21</span> <em>17</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Image<wbr>Well<wbr>Plug<wbr>In<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.96%"></s><s class="g" style="--from:3.96%;width:3.54%"></s></div><div class="num" role="cell"><span>19</span> <em>17</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Generator<wbr>Plug<wbr>In<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.12%"></s><s class="g" style="--from:3.12%;width:2.71%"></s></div><div class="num" role="cell"><span>15</span> <em>13</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>main<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:1.88%"></s><s class="g" style="--from:1.88%;width:1.25%"></s></div><div class="num" role="cell"><span>9</span> <em>6</em></div></div></div></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 5 of the 9.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>scheduleInputs</strong><span>Request the input frames</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="a"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="a"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="a"><strong>renderDestinationImage</strong><span>Render a tile</span></li></ul></div></div></section>
+<section class="wide"><h2>Code</h2>
+<article><h3>Formatting the timecode</h3><p>FxGripTimecode handles frame rates and dropped frames.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTimeCodePlugInBase.m</span><em>114 lines</em></header><pre tabindex="0"><code>+ (CMTime)frameDurationForRate:(FrameRate)rate
+{
+    CMTime result = kCMTimeInvalid;
+    <b>switch</b> (rate)
+    {
+        <b>case</b> kTC_2398:
+            result = CMTimeMake(1001, 24000);
+            <b>break</b>;
+
+        <b>case</b> kTC_24:
+            result = CMTimeMake(1000, 24000);
+            <b>break</b>;
+
+        <b>case</b> kTC_25:
+            result = CMTimeMake(1000, 25000);
+            <b>break</b>;
+
+        <b>case</b> kTC_2997:
+            result = CMTimeMake(1001, 30000);
+            <b>break</b>;
+
+        <b>case</b> kTC_30:
+            result = CMTimeMake(1000, 30000);
+            <b>break</b>;
+
+        <b>case</b> kTC_50:
+            result = CMTimeMake(1000, 50000);
+            <b>break</b>;
+
+        <b>case</b> kTC_5994:
+            result = CMTimeMake(1001, 60000);
+            <b>break</b>;
+
+        <b>case</b> kTC_60:
+            result = CMTimeMake(1000, 60000);
+            <b>break</b>;
+
+        <b>case</b> kTC_90:
+            result = CMTimeMake(1000, 90000);
+            <b>break</b>;
+
+        <b>case</b> kTC_100:
+            result = CMTimeMake(1000, 100000);
+            <b>break</b>;
+
+        <b>case</b> kTC_11988:
+            result = CMTimeMake(1001, 120000);
+            <b>break</b>;
+
+        <b>case</b> kTC_120:
+            result = CMTimeMake(1000, 120000);
+            <b>break</b>;
+
+            <i>// Unknown, assume 30fps</i>
+        <b>default</b>:
+            NSLog(<q>@"Unknown frame rate (%d) in %s"</q>, rate, __func__);
+            result = CMTimeMake(1000, 30000);
+            <b>break</b>;
+    }
+
+    <b>return</b> result;
+}
+
+- (<b>void</b>)timeCodeStr:(char*)result
+            forTime:(CMTime)time
+      frameDuration:(CMTime)frameDur
+          dropFrame:(<b>BOOL</b>)dropFrame
+{
+    char lastSeparator = dropFrame ? ';' : ':';
+
+    CMTimeValue numFrames = (time.value * frameDur.timescale / frameDur.value) / time.timescale;
+
+    CMTimeValue roundedFps = round(1.0 / CMTimeGetSeconds(frameDur));
+    CMTimeValue fpm = 60 * frameDur.timescale / frameDur.value;
+    CMTimeValue fp10m = 600 * frameDur.timescale / frameDur.value;
+    CMTimeValue discrepency = (60 * roundedFps) - fpm;
+
+    <i>// For (29.97) drop frame, 2 frame times are skipped every minute, except for minutes evenly</i>
+    <i>// divisible by 10</i>
+    <b>if</b> (dropFrame)
+    {
+        CMTimeValue tenMinFrames = numFrames / fp10m;
+        CMTimeValue remainder = numFrames % fp10m;
+        CMTimeValue remainingMinutes = (remainder - discrepency) / fpm;
+        CMTimeValue framesToDropPerMinute = 2;
+
+        <i>// The only 3 frame rates that can support drop frame are 29.97, 59.94, and 119.88. There</i>
+        <i>// is no drop frame support for 23.976/23.98 or any other format</i>
+        <b>if</b> (roundedFps == 60)
+        {
+            framesToDropPerMinute *= 2;
+        }
+        <b>else</b> <b>if</b> (roundedFps == 120)
+        {
+            framesToDropPerMinute *= 4;
+        }
+        CMTimeValue numToDrop = framesToDropPerMinute * ((10 - 1) * tenMinFrames + remainingMinutes);
+        numFrames += numToDrop;
+    }
+
+    CMTimeValue frames = numFrames % roundedFps;
+    CMTimeValue seconds = (numFrames / roundedFps) % 60;
+    CMTimeValue minutes = (numFrames / roundedFps) / 60 % 60;
+    CMTimeValue hours = (numFrames / roundedFps) / 3600 % 24;
+
+    <b>if</b> (roundedFps &lt; 100)
+    {
+        snprintf(result, kMaxTCStringLen, <q>"%02d:%02d:%02d%c%02d"</q>, (<b>int</b>)hours, (<b>int</b>)minutes, (<b>int</b>)seconds, lastSeparator, (<b>int</b>)frames);
+    }
+    <b>else</b>
+    {
+        snprintf(result, kMaxTCStringLen, <q>"%02d:%02d:%02d%c%03d"</q>, (<b>int</b>)hours, (<b>int</b>)minutes, (<b>int</b>)seconds, lastSeparator, (<b>int</b>)frames);
+    }
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTimeCodePlugInBase.m</span><em>16 lines</em></header><pre tabindex="0"><code>- (NSString *)timeCodeAtMenuRateForTime:(CMTime)renderTime
+                              dropFrame:(<b>BOOL</b>)dropFrame
+{
+    FxGripFrameRate rate    = [(FxGripMenuParameter *)<b>self</b>[kTC_FrameRate] valueAtTime:renderTime];
+
+    <i>// Note that technically footage can be 29.97, 59.94 or 119.88 and *not* be set to display</i>
+    <i>// its timecode in drop frame. But for our purposes we&#x27;re going to assume that in Motion</i>
+    <i>// if the footage is one of those 3 speeds we should consider it to be drop frame.</i>
+    <b>if</b> (<b>self</b>.hostIsMotion)
+    {
+        dropFrame = [FxGripTimecode rateSupportsDropFrame:rate];
+    }
+    <b>return</b> [FxGripTimecode stringForTime:renderTime
+                           frameDuration:[FxGripTimecode frameDurationForRate:rate]
+                               dropFrame:dropFrame];
+}</code></pre></div></div></article>
+<article><h3>Drawing the text</h3><p>Apple manages Core Text and bitmap objects by hand. The port saves an attributed string and turns it into a texture at render time.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTimeCodePlugInBase.m</span><em>101 lines</em></header><pre tabindex="0"><code>- (CFAttributedStringRef)attributedString:(char*)utf8Text
+                                 fontName:(NSString*)fontName
+                             timeCodeData:(TCData)timeCodeData
+{
+    CTFontRef font = CTFontCreateWithName((CFStringRef)fontName, timeCodeData.size, NULL);
+    <b>CGFloat</b> components[4] =
+    {
+        timeCodeData.color.x,
+        timeCodeData.color.y,
+        timeCodeData.color.z,
+        timeCodeData.color.w
+    };
+    CGColorSpaceRef sRGB = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    CGColorRef textColor = CGColorCreate(sRGB, components);
+    CGColorSpaceRelease(sRGB);
+
+    <b>const</b> CFStringRef keys[] =
+    {
+        kCTFontAttributeName,
+        kCTForegroundColorAttributeName
+    };
+    <b>const</b> <b>void</b> *values[] =
+    {
+        font,
+        textColor
+    };
+    CFDictionaryRef attributes = CFDictionaryCreate(NULL, (<b>const</b> <b>void</b>**)keys, values, 2, &amp;kCFTypeDictionaryKeyCallBacks, &amp;kCFTypeDictionaryValueCallBacks);
+    CFStringRef str = (CFStringRef)[[NSString stringWithUTF8String:utf8Text] retain];
+    CFAttributedStringRef result = CFAttributedStringCreate(NULL, str, attributes);
+    CFRelease(attributes);
+    CFRelease(str);
+    CFRelease(font);
+
+    <b>return</b> result;
+}
+
+<i>// Create a CoreText line of text from the string and return its size in pixels</i>
+- (<b>BOOL</b>)convertString:(CFAttributedStringRef)str
+               toLine:(CTLineRef*)line
+                width:(<b>double</b>*)lineWidth
+               ascent:(<b>double</b>*)ascent
+              descent:(<b>double</b>*)descent
+{
+    *line = CTLineCreateWithAttributedString(str);
+    <b>if</b> (*line == NULL)
+    {
+        <b>return</b> <b>NO</b>;
+    }
+
+    *lineWidth = CTLineGetTypographicBounds(*line, ascent, descent, NULL);
+    <b>return</b> <b>YES</b>;
+}
+
+- (<b>id</b>&lt;MTLTexture&gt;)createTextureWithTimecodeData:(TCData)timeCodeData
+                                           line:(CTLineRef)lineOfText
+                                         <b>device</b>:(<b>id</b>&lt;MTLDevice&gt;)<b>device</b>
+{
+    <b>CGFloat</b> ascent = 0.0;
+    <b>CGFloat</b> descent = 0.0;
+    <b>CGFloat</b> leading = 0.0;
+    <b>CGFloat</b> lineWidth = CTLineGetTypographicBounds(lineOfText, &amp;ascent, &amp;descent, &amp;leading);
+    <b>int</b> iWidth = (<b>int</b>)(ceil(lineWidth));
+    <b>int</b> iHeight = (<b>int</b>)(ceil(ascent + descent));
+    <b>int</b> bytesPerRow = iWidth * 4;
+
+    <b>id</b>&lt;MTLTexture&gt; result = <b>nil</b>;
+    CGColorSpaceRef sRGB = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    CGContextRef context = CGBitmapContextCreate(NULL, iWidth, iHeight, 8, bytesPerRow, sRGB, 1);
+    <b>if</b> (context != NULL)
+    {
+        CGContextSetFillColorSpace(context, sRGB);
+        <b>CGFloat</b> bgColor[4] =
+        {
+            timeCodeData.bgColor.x,
+            timeCodeData.bgColor.y,
+            timeCodeData.bgColor.z,
+            timeCodeData.bgColor.w
+        };
+        CGContextSetFillColor(context, bgColor);
+        CGRect wholeContext = CGRectMake(0.0, 0.0, iWidth, iHeight);
+        CGContextFillRect(context, wholeContext);
+        CGContextSetTextPosition(context, 0.0, descent);
+        CTLineDraw(lineOfText, context);
+
+        MTLTextureDescriptor *descriptor = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
+                                                                                              width:iWidth
+                                                                                             height:iHeight
+                                                                                          mipmapped:<b>NO</b>];
+        result = [<b>device</b> newTextureWithDescriptor:descriptor];
+        MTLRegion wholeTexture = MTLRegionMake2D(0, 0, iWidth, iHeight);
+        <b>void</b> *data = CGBitmapContextGetData(context);
+        [result replaceRegion:wholeTexture
+                  mipmapLevel:0
+                    withBytes:data
+                  bytesPerRow:bytesPerRow];
+        CGContextRelease(context);
+    }
+    CGColorSpaceRelease(sRGB);
+
+    <b>return</b> result;
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTimeCodePlugInBase.m</span><em>28 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
+                         input:(<b>nullable</b> FxImageTile *)input
+                     inputRect:(CGRect)inputRect
+                      textRect:(CGRect)textRect
+                   pluginCoder:(NSCoder *)pluginCoder
+                         error:(<b>NSError</b> * _Nullable *)outError
+{
+    NSAttributedString* text    = [pluginCoder decodeObjectOfClass:[NSAttributedString <b>class</b>] forKey:kTC_TextKey];
+    <b>id</b>&lt;MTLTexture&gt;  textTexture = [FxGripTextImage textureForAttributedString:text
+                                                                      padding:0
+                                                                       <b>device</b>:destinationImage.<b>device</b>];
+
+    FxGripShaderValues* values  = [pluginCoder decodeObjectOfClass:[FxGripShaderValues <b>class</b>]
+                                                            forKey:kFxGripShaderValuesCoderKey];
+    [values setComponents:@[ @(inputRect.origin.x), @(inputRect.origin.y), @(inputRect.size.width), @(inputRect.size.height) ]
+                   forKey:<q>@"inputRect"</q>];
+    [values setComponents:@[ @(textRect.origin.x), @(textRect.origin.y), @(textRect.size.width), @(textRect.size.height) ]
+                   forKey:<q>@"textRect"</q>];
+
+    <i>// The text is drawn in sRGB and the output is video gamma, so read its values as they are</i>
+    <b>return</b> [<b>self</b>.shaderPipeline renderDestinationImage:destinationImage
+                                          sourceImages:(input != <b>nil</b>) ? @[ input ] : @[]
+                                         keyedTextures:@{ <q>@"text"</q> : [textTexture newTextureViewWithPixelFormat:MTLPixelFormatRGBA8Unorm] }
+                                                values:values
+                                         hostPrimaries:kFxColorPrimaries_Rec709
+                                             colorInfo:<b>self</b>.desiredProcessingColorInfo
+                                                 error:outError];
+}</code></pre></div></div></article>
+<article><h3>The filter’s render</h3><p>The three plug-ins differ in where the picture comes from.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTimeCodeFilterPlugIn.m</span><em>161 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
+                  sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+                   pluginState:(NSData *)pluginState
+                        atTime:(CMTime)renderTime
+                         error:(<b>NSError</b> * _Nullable *)outError
+{
+    <b>if</b> ((pluginState == <b>nil</b>) || (sourceImages.count &lt; 1) || (destinationImage.ioSurface == <b>nil</b>))
+    {
+        NSDictionary*   userInfo    = @{
+                                        NSLocalizedDescriptionKey : <q>@"Invalid plugin state received from host"</q>
+                                        };
+        <b>if</b> (outError != NULL)
+            *outError = [<b>NSError</b> errorWithDomain:FxPlugErrorDomain
+                                            code:kFxError_InvalidParameter
+                                        userInfo:userInfo];
+        <b>return</b> <b>NO</b>;
+    }
+
+    <i>// Turn our plug-in state into a styled string printed into a Metal texture</i>
+    TCData timeCodeData;
+    [pluginState getBytes:&amp;timeCodeData
+                   length:sizeof(timeCodeData)];
+    char *fontNameData = (char*)[pluginState bytes] + sizeof(timeCodeData);
+    NSString *fontName = [NSString stringWithCString:fontNameData encoding:NSUTF8StringEncoding];
+    char timeCodeCStr[kMaxTCStringLen];
+    [<b>super</b> timeCodeStr:timeCodeCStr
+               forTime:renderTime
+         frameDuration:timeCodeData.frameDuration
+             dropFrame:timeCodeData.isDropFrame];
+    CFAttributedStringRef attribStr = [<b>super</b> attributedString:timeCodeCStr
+                                                     fontName:fontName
+                                                 timeCodeData:timeCodeData];
+    CTLineRef textLine = NULL;
+    <b>double</b> textWidth = 0.0;
+    <b>double</b> ascent = 0.0;
+    <b>double</b> descent = 0.0;
+    [<b>super</b> convertString:attribStr
+                  toLine:&amp;textLine
+                   width:&amp;textWidth
+                  ascent:&amp;ascent
+                 descent:&amp;descent];
+    CFRelease(attribStr);
+
+    <b>id</b>&lt;MTLDevice&gt; <b>device</b> = [[MetalDeviceCache deviceCache] deviceWithRegistryID:destinationImage.deviceRegistryID];
+    <b>id</b>&lt;MTLTexture&gt; textTexture = [<b>super</b> createTextureWithTimecodeData:timeCodeData
+                                                                 line:textLine
+                                                               <b>device</b>:<b>device</b>];
+    CFRelease(textLine);
+
+    <i>// Set up the renderer</i>
+    MetalDeviceCache*  deviceCache     = [MetalDeviceCache deviceCache];
+    MTLPixelFormat     pixelFormat     = [MetalDeviceCache MTLPixelFormatForImageTile:destinationImage];
+    <b>id</b>&lt;MTLCommandQueue&gt; commandQueue   = [deviceCache commandQueueWithRegistryID:destinationImage.deviceRegistryID
+                                                                     pixelFormat:pixelFormat];
+    <b>if</b> (commandQueue == <b>nil</b>)
+    {
+        <b>return</b> <b>NO</b>;
+    }
+
+    <b>id</b>&lt;MTLCommandBuffer&gt;    commandBuffer   = [commandQueue commandBuffer];
+    commandBuffer.label = <q>@"FxTimeCodeFilter Command Buffer"</q>;
+    [commandBuffer enqueue];
+
+    <i>// Draw the filter&#x27;s input source</i>
+    <b>id</b>&lt;MTLTexture&gt;  outputTexture   = [destinationImage metalTextureForDevice:<b>device</b>];
+    <b>id</b>&lt;MTLTexture&gt; inputTexture = [sourceImages[ 0 ] metalTextureForDevice:<b>device</b>];
+    MTLRenderPassColorAttachmentDescriptor* colorAttachmentDescriptor   = [[MTLRenderPassColorAttachmentDescriptor alloc] <b>init</b>];
+    colorAttachmentDescriptor.texture = outputTexture;
+    colorAttachmentDescriptor.clearColor = MTLClearColorMake(0.0, 0.0, 0.0, 0.0);
+    colorAttachmentDescriptor.loadAction = MTLLoadActionClear;
+    MTLRenderPassDescriptor*    renderPassDescriptor    = [MTLRenderPassDescriptor renderPassDescriptor];
+    renderPassDescriptor.colorAttachments [ 0 ] = colorAttachmentDescriptor;
+    <b>id</b>&lt;MTLRenderCommandEncoder&gt;   commandEncoder  = [commandBuffer renderCommandEncoderWithDescriptor:renderPassDescriptor];
+
+    <i>// Rendering</i>
+    Vertex2D    vertices[]  = {
+        { {  1.0, 1.0 }, { 1.0, 0.0 } },
+        { { -1.0, 1.0 }, { 0.0, 0.0 } },
+        { {  1.0, -1.0 }, { 1.0, 1.0 } },
+        { { -1.0, -1.0 }, { 0.0, 1.0 } }
+    };
+
+    <b>float</b>   outputWidth     = (<b>float</b>)(destinationImage.tilePixelBounds.right - destinationImage.tilePixelBounds.left);
+    <b>float</b>   outputHeight    = (<b>float</b>)(destinationImage.tilePixelBounds.top - destinationImage.tilePixelBounds.bottom);
+    MTLViewport viewport    = {
+        0, 0, outputWidth, outputHeight, -1.0, 1.0
+    };
+    [commandEncoder setViewport:viewport];
+
+    <b>id</b>&lt;MTLRenderPipelineState&gt;  pipelineState  = [deviceCache pipelineStateWithRegistryID:destinationImage.deviceRegistryID
+                                                                              pixelFormat:pixelFormat];
+    [commandEncoder setRenderPipelineState:pipelineState];
+
+    [commandEncoder setVertexBytes:vertices
+                            length:sizeof(vertices)
+                           atIndex:BVI_Vertices];
+
+    [commandEncoder setFragmentTexture:inputTexture
+                               atIndex:BTI_InputImage];
+
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangleStrip
+                       vertexStart:0
+                       vertexCount:4];
+
+    <i>// Draw the text</i>
+    <b>double</b> inputWidth = sourceImages[0].imagePixelBounds.right - sourceImages[0].imagePixelBounds.left;
+    <b>double</b> inputHeight = sourceImages[0].imagePixelBounds.top - sourceImages[0].imagePixelBounds.bottom;
+    FxPoint2D textCenter =
+    {
+        timeCodeData.location.x * inputWidth,
+        (1.0 - timeCodeData.location.y) * inputHeight
+    };
+
+    <i>// Account for resolution, pixel aspect, fields, etc.</i>
+    FxMatrix44 *pixelTransform = [destinationImage pixelTransform];
+    Matrix44Data *ptData = [pixelTransform matrix];
+    <b>float</b> xScale = (*ptData)[0][0];
+    <b>float</b> yScale = (*ptData)[1][1];
+
+    textWidth *= xScale;
+    <b>float</b> textHeight = (ascent + descent) * yScale;
+    <b>float</b> textLeft = textCenter.x - textWidth / 2.0;
+    <b>float</b> textRight = textLeft + textWidth;
+    <b>float</b> textBottom = textCenter.y - textHeight / 2.0;
+    <b>float</b> textTop = textBottom + textHeight;
+    textLeft = 2.0 * textLeft / inputWidth - 1.0;
+    textRight = 2.0 * textRight / inputWidth - 1.0;
+    textTop = 2.0 * textTop / inputHeight - 1.0;
+    textBottom = 2.0 * textBottom / inputHeight - 1.0;
+    Vertex2D textVertices[] = {
+        { { textRight, textBottom }, { 1.0, 0.0 } },
+        { { textLeft, textBottom }, { 0.0, 0.0 } },
+        { { textRight, textTop }, { 1.0, 1.0 } },
+        { { textLeft, textTop }, { 0.0, 1.0 } }
+    };
+
+    [commandEncoder setVertexBytes:textVertices
+                            length:sizeof(textVertices)
+                           atIndex:BVI_Vertices];
+
+    [commandEncoder setFragmentTexture:textTexture
+                               atIndex:BTI_InputImage];
+
+    [commandEncoder drawPrimitives:MTLPrimitiveTypeTriangleStrip
+                       vertexStart:0
+                       vertexCount:4];
+
+    [commandEncoder endEncoding];
+    [commandBuffer commit];
+
+    [commandBuffer waitUntilCompleted];
+
+    [colorAttachmentDescriptor release];
+    [textTexture release];
+
+    [deviceCache returnCommandQueueToCache:commandQueue];
+
+    <b>return</b> <b>YES</b>;
+}
+
+@end</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTimeCodeFilterPlugIn.m</span><em>13 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
+                  sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
+                   pluginCoder:(NSCoder *)pluginCoder
+                        atTime:(CMTime)renderTime
+                         error:(<b>NSError</b> * _Nullable *)outError
+{
+    <b>return</b> [<b>self</b> renderDestinationImage:destinationImage
+                                  input:sourceImages[0]
+                              inputRect:FxGripRectToCGRect(sourceImages[0].tilePixelBounds)
+                               textRect:[<b>self</b> textRectForImage:destinationImage pluginCoder:pluginCoder]
+                            pluginCoder:pluginCoder
+                                  error:outError];
+}</code></pre></div></div></article>
+</section>
+<section class="two"><div><h2>Output</h2><ul><li>Every timecode string matches, in drop frame and at 24, 25, 29.97, and 120 frames per second.</li><li>Text whose height is a whole number of pixels is identical pixel for pixel.</li></ul></div><div><h2>Differences</h2><ul><li>At other text heights the glyphs are the same and sit one pixel higher, because FxGrip starts the text on a whole pixel.</li><li>The generator’s output follows the render scale.</li><li>The filter and the image well map text and picture by position, so tiles join.</li></ul></div></section>
+<section><h2>Found in Apple’s version</h2><ul><li>The generator ignores the render scale when it sizes its output, which clips the text above 100%.</li><li>In a tiled render, the filter and image well stretch the text and the well’s image into every tile.</li><li>Text and background colors are multiplied by alpha twice, so translucent colors come out dark. The port keeps this.</li><li>A color object leaks each time the text is drawn.</li><li>A semicolon marks drop frame even at rates that have none.</li></ul></section>
+</main><footer><a href="FxSimpleColorCorrector.html">FxSimpleColorCorrector</a><a href="Fx3DBox.html">Fx3DBox</a></footer><script>
+// Before and after images
+for (const figure of document.querySelectorAll('.cmp:has(input)')) {
+	const range = figure.querySelector('input');
+	const move = () => figure.style.setProperty('--at', range.value + '%');
+	range.addEventListener('input', move);
+	move();
+}
+
+// Replay the line-count animation
+for (const button of document.querySelectorAll('.replay')) {
+	button.addEventListener('click', () => {
+		for (const bar of button.closest('.bars').querySelectorAll('.track .g')) {
+			bar.style.animation = 'none';
+			void bar.offsetWidth;
+			bar.style.animation = '';
+		}
+	});
+}
+</script>
+</body>
+</html>
