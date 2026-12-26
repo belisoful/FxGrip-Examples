@@ -454,8 +454,8 @@ frames: [
 
 @end</code></pre></div></div></article>
 </section>
-<section class="two"><div><h2>Output</h2><ul><li>Default, wide, half-scale, and tiled renders match within 0.0003 on a 0 to 1 scale.</li><li>The host receives requests for the same three frames.</li></ul></div><div><h2>Differences</h2><ul><li>Near the end of a clip the next frame does not exist. The port blends the other two frames there. Apple’s build draws black in Motion.</li></ul></div></section>
-<section><h2>Found in Apple’s version</h2><ul><li>Opaque footage darkens to two thirds, as shown above. A sum with equal weights would keep its brightness.</li><li>In Motion the picture is black when the next frame lies past the end of the clip.</li></ul></section>
+<section class="two"><div><h2>Output</h2><ul><li>Default, wide, half-scale, and tiled renders match within 0.0003 on a 0 to 1 scale.</li><li>The host receives requests for the same three frames.</li></ul></div><div><h2>Differences</h2><ul><li>Near the end of a clip the next frame does not exist. The port blends the other two frames there. Apple’s build draws black in Motion and Final Cut Pro.</li></ul></div></section>
+<section><h2>Found in Apple’s version</h2><ul><li>Opaque footage darkens to two thirds, as shown above. A sum with equal weights would keep its brightness.</li><li>In Motion and Final Cut Pro the picture is black when the next frame lies past the end of the clip.</li></ul></section>
 </main><footer><a href="FxDynamicRegistration.html">FxDynamicRegistration</a><a href="FxPictureInPicture.html">FxPictureInPicture</a></footer><script>
 // Before and after images
 for (const figure of document.querySelectorAll('.cmp:has(input)')) {
