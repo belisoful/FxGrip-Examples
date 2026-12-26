@@ -29,11 +29,9 @@
 }
 
 // FxShapeShader.metal declares the parameters and draws the shapes
-- (NSString *)shaderSource
+- (NSString *)shaderResourceName
 {
-    NSURL*  url = [[NSBundle bundleForClass:[FxShapePlugIn class]] URLForResource:@"FxShapeShader"
-                                                                    withExtension:@"metal"];
-    return [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
+    return @"FxShapeShader";
 }
 
 // A point parameter's position within an image, in that image's space

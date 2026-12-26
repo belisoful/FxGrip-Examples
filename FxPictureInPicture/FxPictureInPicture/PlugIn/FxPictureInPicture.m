@@ -37,11 +37,9 @@ enum {
 }
 
 // FxPictureInPicture.metal declares the parameters and composites the overlay
-- (NSString *)shaderSource
+- (NSString *)shaderResourceName
 {
-    NSURL*  url = [[NSBundle bundleForClass:[FxPictureInPicture class]] URLForResource:@"FxPictureInPicture"
-                                                                         withExtension:@"metal"];
-    return [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
+    return @"FxPictureInPicture";
 }
 
 // Where the scaled overlay goes, in image space

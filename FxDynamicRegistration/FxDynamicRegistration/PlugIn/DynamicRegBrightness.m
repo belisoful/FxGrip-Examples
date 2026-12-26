@@ -65,11 +65,9 @@ static const struct {
 }
 
 // FxTileableRemoteBrightness.metal declares both parameters and draws the frame
-- (NSString *)shaderSource
+- (NSString *)shaderResourceName
 {
-    NSURL*  url = [[NSBundle bundleForClass:[DynamicRegBrightness class]] URLForResource:@"FxTileableRemoteBrightness"
-                                                                           withExtension:@"metal"];
-    return [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
+    return @"FxTileableRemoteBrightness";
 }
 
 // Called when the Presets menu changes; the menu's "selector" names this method

@@ -31,11 +31,9 @@ static NSString* const  kTC_TextKey = @"TimeCode";
 }
 
 // FxTimeCode.metal declares the parameters and draws the text over the input
-- (NSString *)shaderSource
+- (NSString *)shaderResourceName
 {
-    NSURL*  url = [[NSBundle bundleForClass:[FxTimeCodePlugInBase class]] URLForResource:@"FxTimeCode"
-                                                                           withExtension:@"metal"];
-    return [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
+    return @"FxTimeCode";
 }
 
 // The text and the rectangles are render values, so they get no controls in the inspector

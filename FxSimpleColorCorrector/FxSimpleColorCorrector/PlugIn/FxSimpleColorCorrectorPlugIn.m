@@ -57,11 +57,9 @@
 }
 
 // FxSimpleColorCorrector.metal declares the parameters and multiplies by the color
-- (NSString *)shaderSource
+- (NSString *)shaderResourceName
 {
-    NSURL*  url = [[NSBundle bundleForClass:[self class]] URLForResource:@"FxSimpleColorCorrector"
-                                                           withExtension:@"metal"];
-    return [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
+    return @"FxSimpleColorCorrector";
 }
 
 // The color is a render value, so it gets no control in the inspector

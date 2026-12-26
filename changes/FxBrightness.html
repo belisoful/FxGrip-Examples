@@ -10,10 +10,10 @@
 <body>
 
 <nav><a href="index.html">All examples</a><span><a href="FxBrightness.html" aria-current=page>Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
-<header class="hero"><div><h1>Fx<wbr>Brightness</h1><p class="lede">A Swift brightness filter. The slider and the drawing now live in one Metal file, and the Swift class says which file to use.</p><p class="big"><span>489</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>78</strong> lines of plug-in code</p><p class="small">The diff adds 41 lines and removes 450, project settings included.</p></div><figure class="cmp"><img src="images/FxBrightness.webp" alt="Brightness 1.8" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Brightness 1.0" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Brightness 1.0 with Brightness 1.8"><span class="t l">Brightness 1.0</span><span class="t r">Brightness 1.8</span></figure></header><main>
+<header class="hero"><div><h1>Fx<wbr>Brightness</h1><p class="lede">A Swift brightness filter. The slider and the drawing now live in one Metal file, and the Swift class says which file to use.</p><p class="big"><span>489</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>77</strong> lines of plug-in code</p><p class="small">The diff adds 40 lines and removes 450, project settings included.</p></div><figure class="cmp"><img src="images/FxBrightness.webp" alt="Brightness 1.8" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Brightness 1.0" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Brightness 1.0 with Brightness 1.8"><span class="t l">Brightness 1.0</span><span class="t r">Brightness 1.8</span></figure></header><main>
 <section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.swift</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:0.00%"></s></div><div class="num" role="cell"><span>243</span> <em>removed</em></div></div>
-<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Brightness<wbr>Plug<wbr>In<wbr>.swift</span></div><div class="track" aria-hidden="true"><s class="a" style="width:46.50%"></s><s class="g" style="--from:46.50%;width:10.29%"></s></div><div class="num" role="cell"><span>113</span> <em>25</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>Fx<wbr>Brightness<wbr>Plug<wbr>In<wbr>.swift</span></div><div class="track" aria-hidden="true"><s class="a" style="width:46.50%"></s><s class="g" style="--from:46.50%;width:9.88%"></s></div><div class="num" role="cell"><span>113</span> <em>24</em></div></div>
 <div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>PAETileable<wbr>Remote<wbr>Brightness<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:34.57%"></s><s class="g" style="--from:34.57%;width:15.23%"></s></div><div class="num" role="cell"><span>84</span> <em>37</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>XPC Service/<wbr>PAETileable<wbr>Remote<wbr>Brightness<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:13.17%"></s><s class="g" style="--from:13.17%;width:0.00%"></s></div><div class="num" role="cell"><span>32</span> <em>removed</em></div></div>
 <div class="bar" role="row"><div class="lab" role="cell"><span>XPC Service-Bridging-Header<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:2.47%"></s><s class="g" style="--from:2.47%;width:2.06%"></s></div><div class="num" role="cell"><span>6</span> <em>5</em></div></div></div><p class="small">Same length in both: main.swift.</p></section>
@@ -118,7 +118,7 @@
         deviceCache.returnCommandQueueToCache(commandQueue: commandQueue)
     }
 
-}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxBrightnessPlugIn.swift</span><em>15 lines</em></header><pre tabindex="0"><code>@objc(FxBrightnessPlugIn) <b>class</b> FxBrightnessPlugIn : FxGripShaderEffect {
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxBrightnessPlugIn.swift</span><em>14 lines</em></header><pre tabindex="0"><code>@objc(FxBrightnessPlugIn) <b>class</b> FxBrightnessPlugIn : FxGripShaderEffect {
 
     required <b>init</b>?(apiManager: PROAPIAccessing?) {
         <b>super</b>.<b>init</b>(apiManager: apiManager)
@@ -128,9 +128,8 @@
     }
 
     <i>// PAETileableRemoteBrightness.metal declares the Brightness parameter and draws the frame</i>
-    <b>override</b> <b>func</b> shaderSource() -&gt; String? {
-        <b>guard</b> <b>let</b> url = Bundle(<b>for</b>: FxBrightnessPlugIn.<b>self</b>).url(forResource: <q>"PAETileableRemoteBrightness"</q>, withExtension: <q>"metal"</q>) <b>else</b> { <b>return</b> <b>nil</b> }
-        <b>return</b> try? String(contentsOf: url, encoding: .utf8)
+    <b>override</b> <b>func</b> shaderResourceName() -&gt; String? {
+        <b>return</b> <q>"PAETileableRemoteBrightness"</q>
     }
 }</code></pre></div></div></article>
 <article><h3>The shader</h3><p>The comment block declares the parameter: its ID, name, range, and the uniform it fills. FxGrip supplies the vertex stage.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>PAETileableRemoteBrightness.metal</span><em>76 lines</em></header><pre tabindex="0"><code>#include &lt;metal_stdlib&gt;

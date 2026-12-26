@@ -33,11 +33,9 @@ enum {
 }
 
 // FxGradientCheckerboard.metal declares the parameters and draws the checkers
-- (NSString *)shaderSource
+- (NSString *)shaderResourceName
 {
-    NSURL*  url = [[NSBundle bundleForClass:[FxGradientCheckerboard class]] URLForResource:@"FxGradientCheckerboard"
-                                                                             withExtension:@"metal"];
-    return [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
+    return @"FxGradientCheckerboard";
 }
 
 // The image origin and size are render values, so they get no control in the inspector

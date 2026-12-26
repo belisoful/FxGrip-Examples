@@ -38,11 +38,9 @@ enum ParamLocation {
 }
 
 // FxBrightnessAnalysis.metal declares the parameters and scales the luminance
-- (NSString *)shaderSource
+- (NSString *)shaderResourceName
 {
-    NSURL*  url = [[NSBundle bundleForClass:[FxBrightnessAnalysis class]] URLForResource:@"FxBrightnessAnalysis"
-                                                                           withExtension:@"metal"];
-    return [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
+    return @"FxBrightnessAnalysis";
 }
 
 // The luminance conversions are render values, so they get no controls in the inspector

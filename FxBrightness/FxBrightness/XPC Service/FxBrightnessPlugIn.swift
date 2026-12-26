@@ -18,8 +18,7 @@ import Foundation
     }
     
     // PAETileableRemoteBrightness.metal declares the Brightness parameter and draws the frame
-    override func shaderSource() -> String? {
-        guard let url = Bundle(for: FxBrightnessPlugIn.self).url(forResource: "PAETileableRemoteBrightness", withExtension: "metal") else { return nil }
-        return try? String(contentsOf: url, encoding: .utf8)
+    override func shaderResourceName() -> String? {
+        return "PAETileableRemoteBrightness"
     }
 }

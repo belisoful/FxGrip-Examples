@@ -6,56 +6,14 @@
 //  Copyright © 2019-2023 Apple Inc. All rights reserved.
 //
 
-#import <AVFoundation/AVFoundation.h>
-
 #import "FxTemporalBlur.h"
-
-enum {
-    TB_TimeWidth    = 1
-};
-
-static NSString* const kFrameDuration = @"frameDuration";
 
 @implementation FxTemporalBlur
 
-// FxTemporalBlur.metal declares the Temporal Width parameter and blends the three frames
-- (NSString *)shaderSource
+// FxTemporalBlur.metal declares the Temporal Width parameter and the three frames, and blends them
+- (NSString *)shaderResourceName
 {
-    NSURL*  url = [[NSBundle bundleForClass:[FxTemporalBlur class]] URLForResource:@"FxTemporalBlur"
-                                                                     withExtension:@"metal"];
-    return [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
-}
-
-- (BOOL)pluginCoder:(NSCoder *)coder
-             atTime:(CMTime)renderTime
-            quality:(FxQuality)qualityLevel
-              error:(NSError * _Nullable *)error
-{
-    [coder encodeCMTime:self.frameDuration forKey:kFrameDuration];
-    
-    return [super pluginCoder:coder atTime:renderTime quality:qualityLevel error:error];
-}
-
-- (BOOL)scheduleInputs:(NSArray<FxImageTileRequest *> * _Nullable *)inputImageRequests
-           pluginCoder:(NSCoder *)pluginCoder
-                atTime:(CMTime)renderTime
-                 error:(NSError * _Nullable *)error
-{
-    CMTime  offset  = CMTimeMultiply([pluginCoder decodeCMTimeForKey:kFrameDuration],
-                                     [pluginCoder decodeIntAtIndex:TB_TimeWidth]);
-    CMTime  frameTimes[3]   = { CMTimeAdd(renderTime, offset), renderTime, CMTimeSubtract(renderTime, offset) };
-    
-    NSMutableArray* results = [NSMutableArray arrayWithCapacity:3];
-    for (int i = 0; i < 3; i++)
-    {
-        [results addObject:[[FxImageTileRequest alloc] initWithSource:kFxImageTileRequestSourceEffectClip
-                                                                 time:frameTimes [ i ]
-                                                       includeFilters:YES
-                                                          parameterID:0]];
-    }
-    *inputImageRequests = results;
-    
-    return YES;
+    return @"FxTemporalBlur";
 }
 
 - (BOOL)destinationImageRect:(FxRect *)destinationImageRect

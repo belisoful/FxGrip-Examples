@@ -12,6 +12,10 @@
         { id: 1, type: "integer", name: "Temporal Width (frames)", key: "timeWidth",
           default: 1, minimum: 1, maximum: 1000, slidermin: 1, slidermax: 100, delta: 1 },
     ],
+    frames: [
+        { key: "nextFrame", offset: 1, offsetParameter: "timeWidth" },
+        { key: "prevFrame", offset: -1, offsetParameter: "timeWidth" },
+    ],
 }
 */
 
@@ -27,14 +31,14 @@ static float4 frameSample(texture2d<half> frame, constant FxGripShaderTile &tile
 
 // Fragment function
 fragment float4 fxGripShaderFragment(FxGripShaderVertexOut in [[stage_in]],
-                                     texture2d<half> nextFrame [[ texture(0) ]],
-                                     texture2d<half> currentFrame [[ texture(1) ]],
+                                     texture2d<half> currentFrame [[ texture(0) ]],
+                                     texture2d<half> nextFrame [[ texture(1) ]],
                                      texture2d<half> prevFrame [[ texture(2) ]],
                                      constant FxGripShaderTile &tile [[ buffer(1) ]])
 {
     const float4 samples[3] = {
-        frameSample(currentFrame, tile, 1, in.imagePixel) / 3.0,
-        frameSample(nextFrame, tile, 0, in.imagePixel) / 3.0,
+        frameSample(currentFrame, tile, 0, in.imagePixel) / 3.0,
+        frameSample(nextFrame, tile, 1, in.imagePixel) / 3.0,
         frameSample(prevFrame, tile, 2, in.imagePixel) / 3.0
     };
     
