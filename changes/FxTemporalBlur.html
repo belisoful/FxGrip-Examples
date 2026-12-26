@@ -10,15 +10,15 @@
 <body>
 
 <nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html" aria-current=page>TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
-<header class="hero"><div><h1>Fx<wbr>Temporal<wbr>Blur</h1><p class="lede">Blends the current frame with one before it and one after it. The shader file declares the two neighboring frames, FxGrip requests them, and a single shader pass blends all three.</p><p class="big"><span>1,054</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>137</strong> lines of plug-in code</p><p class="small">The diff adds 78 lines and removes 993, project settings included.</p></div><figure class="cmp"><img src="images/FxTemporalBlur.webp" alt="Width of 8 frames" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with Width of 8 frames"><span class="t l">Source</span><span class="t r">Width of 8 frames</span></figure></header><main>
+<header class="hero"><div><h1>Fx<wbr>Temporal<wbr>Blur</h1><p class="lede">Blends the current frame with one before it and one after it. The shader file declares the two neighboring frames, FxGrip requests them, and a single shader pass blends all three.</p><p class="big"><span>1,054</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>98</strong> lines of plug-in code</p><p class="small">The diff adds 56 lines and removes 1,010, project settings included.</p></div><figure class="cmp"><img src="images/FxTemporalBlur.webp" alt="Width of 8 frames" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with Width of 8 frames"><span class="t l">Source</span><span class="t r">Width of 8 frames</span></figure></header><main>
 <section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
-<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Temporal<wbr>Blur<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:11.13%"></s></div><div class="num" role="cell"><span>521</span> <em>58</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Temporal<wbr>Blur<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:3.65%"></s></div><div class="num" role="cell"><span>521</span> <em>19</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:69.29%"></s><s class="g" style="--from:69.29%;width:0.00%"></s></div><div class="num" role="cell"><span>361</span> <em>removed</em></div></div>
 <div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Temporal<wbr>Blur<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:15.55%"></s><s class="g" style="--from:15.55%;width:9.98%"></s></div><div class="num" role="cell"><span>81</span> <em>52</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Temporal<wbr>Blur<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:5.76%"></s><s class="g" style="--from:5.76%;width:0.00%"></s></div><div class="num" role="cell"><span>30</span> <em>removed</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:5.57%"></s><s class="g" style="--from:5.57%;width:0.00%"></s></div><div class="num" role="cell"><span>29</span> <em>removed</em></div></div>
 <div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Temporal<wbr>Blur<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.65%"></s><s class="g" style="--from:3.65%;width:2.69%"></s></div><div class="num" role="cell"><span>19</span> <em>14</em></div></div></div><p class="small">Same length in both: Prefix.pch, main.m.</p></section>
-<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 7 of the 9.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="g"><strong>scheduleInputs</strong><span>Request the input frames</span></li><li class="g"><strong>renderDestinationImage</strong><span>Render a tile</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="a"><strong>sourceTileRect</strong><span>Size the input tiles</span></li></ul></div></div></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers all 9.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="g"><strong>scheduleInputs</strong><span>Request the input frames</span></li><li class="g"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="g"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="g"><strong>renderDestinationImage</strong><span>Render a tile</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class=none>Nothing left to answer.</li></ul></div></div></section>
 <section><h2>How much of each frame arrives</h2><p>Each frame is scaled to a third. Each one after the first is then dimmed by the coverage already laid down. Opaque footage therefore comes out at two thirds of its brightness. The port keeps this result so that the pictures match.</p><div class="scroll"><svg class="draw" viewBox="0 0 760 100" role="img" aria-label="Weights of the three frames: 33, 22, and 11 percent, 67 percent in total"><rect x="500.0" y="34" width="240.0" height="34" rx="3" fill="none" stroke="var(--apple)" stroke-dasharray="4 4"/><text x="508.0" y="24">33%</text><text class="d" x="508.0" y="88">Lost to black</text><rect x="20.0" y="34" width="238.0" height="34" rx="3" fill="var(--accent)" opacity="1"/><text x="20.0" y="24">33%</text><text class="d" x="20.0" y="88">Current frame</text><rect x="260.0" y="34" width="158.0" height="34" rx="3" fill="var(--accent)" opacity="0.72"/><text x="260.0" y="24">22%</text><text class="d" x="260.0" y="88">Next frame</text><rect x="420.0" y="34" width="78.0" height="34" rx="3" fill="var(--accent)" opacity="0.46"/><text x="420.0" y="24">11%</text><text class="d" x="420.0" y="88">Previous</text></svg></div></section>
 <section class="wide"><h2>Code</h2>
 <article><h3>Blending the frames</h3><p>Apple draws three quads with blending turned on. The port samples three textures and adds them up in the same order.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTemporalBlur.m</span><em>190 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(nonnull FxImageTile *)destinationImage
@@ -302,7 +302,7 @@ frames: [
     { key: <q>"nextFrame"</q>, offset: 1, offsetParameter: <q>"timeWidth"</q> },
     { key: <q>"prevFrame"</q>, offset: -1, offsetParameter: <q>"timeWidth"</q> },
 ],</code></pre></div></div></article>
-<article><h3>Tile geometry</h3><p>FxGrip’s image tiles convert rectangles, so Apple’s conversion helpers are gone.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTemporalBlur.m</span><em>143 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)rectIsEmpty:(FxRect)r
+<article><h3>Tile geometry</h3><p>Apple computes the output’s bounds and each frame’s tile. FxGrip’s default covers the frames that have a picture and requests only the part of each frame that a tile needs, so this is the whole plug-in.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTemporalBlur.m</span><em>143 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)rectIsEmpty:(FxRect)r
 {
     <b>if</b> ((r.left == r.right) || (r.bottom == r.top))
     {
@@ -444,44 +444,15 @@ frames: [
     }
 
     <b>return</b> <b>YES</b>;
-}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTemporalBlur.m</span><em>38 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)destinationImageRect:(FxRect *)destinationImageRect
-                sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
-            destinationImage:(FxImageTile *)destinationImage
-                 pluginCoder:(NSCoder *)pluginCoder
-                      atTime:(CMTime)renderTime
-                       error:(<b>NSError</b> * _Nullable *)outError
-{
-    <i>// The output covers all three frames</i>
-    CGRect  bounds  = CGRectNull;
-    <b>for</b> (FxImageTile *image <b>in</b> sourceImages)
-    {
-        <b>if</b> (!CGRectIsEmpty(image.imageSpaceBounds))
-        {
-            bounds = CGRectUnion(bounds, image.imageSpaceBounds);
-        }
-    }
-    *destinationImageRect = CGRectIsNull(bounds) ? kFxRect_Empty : [destinationImage pixelBoundsForImageRect:bounds];
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTemporalBlur.m</span><em>9 lines</em></header><pre tabindex="0"><code>@implementation FxTemporalBlur
 
-    <b>return</b> <b>YES</b>;
+<i>// FxTemporalBlur.metal declares the Temporal Width parameter and the three frames, and blends them</i>
+- (NSString *)shaderResourceName
+{
+    <b>return</b> <q>@"FxTemporalBlur"</q>;
 }
 
-- (<b>BOOL</b>)sourceTileRect:(FxRect *)sourceTileRect
-      sourceImageIndex:(NSUInteger)sourceImageIndex
-          sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
-   destinationTileRect:(FxRect)destinationTileRect
-      destinationImage:(FxImageTile *)destinationImage
-           pluginCoder:(NSCoder *)pluginCoder
-                atTime:(CMTime)renderTime
-                 error:(<b>NSError</b> * _Nullable *)outError
-{
-    <i>// The part of the output tile this frame covers</i>
-    FxImageTile*    image   = sourceImages [ sourceImageIndex ];
-    CGRect          tile    = CGRectIntersection([destinationImage imageRectForPixelBounds:destinationTileRect],
-                                                 image.imageSpaceBounds);
-    *sourceTileRect = CGRectIsEmpty(tile) ? kFxRect_Empty : [image pixelBoundsForImageRect:tile];
-
-    <b>return</b> <b>YES</b>;
-}</code></pre></div></div></article>
+@end</code></pre></div></div></article>
 </section>
 <section class="two"><div><h2>Output</h2><ul><li>Default, wide, half-scale, and tiled renders match within 0.0003 on a 0 to 1 scale.</li><li>The host receives requests for the same three frames.</li></ul></div><div><h2>Differences</h2><ul><li>Near the end of a clip the next frame does not exist. The port blends the other two frames there. Apple’s build draws black in Motion.</li></ul></div></section>
 <section><h2>Found in Apple’s version</h2><ul><li>Opaque footage darkens to two thirds, as shown above. A sum with equal weights would keep its brightness.</li><li>In Motion the picture is black when the next frame lies past the end of the clip.</li></ul></section>

@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FxPictureInPicture: Apple to FxGrip</title>
-<meta name="description" content="Places an image over the clip, with a location and a scale. The shader finds the overlay’s pixel for each output pixel, which replaces Apple’s vertex and tile arithmetic.">
+<meta name="description" content="Places an image over the clip, with a location and a scale. The shader file says which parameters place the overlay, and FxGrip does the vertex and tile arithmetic.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html" aria-current=page>PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html">TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
-<header class="hero"><div><h1>Fx<wbr>Picture<wbr>In<wbr>Picture</h1><p class="lede">Places an image over the clip, with a location and a scale. The shader finds the overlay’s pixel for each output pixel, which replaces Apple’s vertex and tile arithmetic.</p><p class="big"><span>1,408</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>210</strong> lines of plug-in code</p><p class="small">The diff adds 113 lines and removes 1,309, project settings included.</p></div><figure class="cmp"><img src="images/FxPictureInPicture.webp" alt="With overlay" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with With overlay"><span class="t l">Source</span><span class="t r">With overlay</span></figure></header><main>
+<header class="hero"><div><h1>Fx<wbr>Picture<wbr>In<wbr>Picture</h1><p class="lede">Places an image over the clip, with a location and a scale. The shader file says which parameters place the overlay, and FxGrip does the vertex and tile arithmetic.</p><p class="big"><span>1,408</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>111</strong> lines of plug-in code</p><p class="small">The diff adds 58 lines and removes 1,353, project settings included.</p></div><figure class="cmp"><img src="images/FxPictureInPicture.webp" alt="With overlay" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with With overlay"><span class="t l">Source</span><span class="t r">With overlay</span></figure></header><main>
 <section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
-<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:15.28%"></s></div><div class="num" role="cell"><span>877</span> <em>134</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:3.65%"></s></div><div class="num" role="cell"><span>877</span> <em>32</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:40.94%"></s><s class="g" style="--from:40.94%;width:0.00%"></s></div><div class="num" role="cell"><span>359</span> <em>removed</em></div></div>
-<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:9.35%"></s><s class="g" style="--from:9.35%;width:5.59%"></s></div><div class="num" role="cell"><span>82</span> <em>49</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:9.35%"></s><s class="g" style="--from:9.35%;width:5.93%"></s></div><div class="num" role="cell"><span>82</span> <em>52</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>MTLDevice<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.31%"></s><s class="g" style="--from:3.31%;width:0.00%"></s></div><div class="num" role="cell"><span>29</span> <em>removed</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:3.31%"></s><s class="g" style="--from:3.31%;width:0.00%"></s></div><div class="num" role="cell"><span>29</span> <em>removed</em></div></div>
 <div class="bar" role="row"><div class="lab" role="cell"><span>Plug<wbr>In/<wbr>Fx<wbr>Picture<wbr>In<wbr>Picture<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:2.17%"></s><s class="g" style="--from:2.17%;width:1.60%"></s></div><div class="num" role="cell"><span>19</span> <em>14</em></div></div></div><p class="small">Same length in both: Prefix.pch, main.m.</p></section>
-<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers 6 of the 9.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="g"><strong>scheduleInputs</strong><span>Request the input frames</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class="a"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="a"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="a"><strong>renderDestinationImage</strong><span>Render a tile</span></li></ul></div></div></section>
+<section><h2>Who answers the host</h2><p>Apple’s plug-in implements each of these. In the port, FxGrip answers all 9.</p><div class="who"><div><h3>FxGrip</h3><ul class="chips"><li class="g"><strong>properties</strong><span>Plug-in properties</span></li><li class="g"><strong>addParametersWithError</strong><span>Create the parameters</span></li><li class="g"><strong>pluginState</strong><span>Save the state for a render</span></li><li class="g"><strong>scheduleInputs</strong><span>Request the input frames</span></li><li class="g"><strong>destinationImageRect</strong><span>Size the output</span></li><li class="g"><strong>sourceTileRect</strong><span>Size the input tiles</span></li><li class="g"><strong>renderDestinationImage</strong><span>Render a tile</span></li><li class="g"><strong>Metal device cache</strong><span>Share devices, queues, and pipelines</span></li><li class="g"><strong>Vertex shader</strong><span>Place the quad</span></li></ul></div><div><h3>The plug-in</h3><ul class="chips"><li class=none>Nothing left to answer.</li></ul></div></div></section>
 <section class="wide"><h2>Code</h2>
-<article><h3>Placing the overlay</h3><p>Apple intersects rectangles and derives texture coordinates for four corners. The port maps each output pixel back into the overlay.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxPictureInPicture.m</span><em>162 lines</em></header><pre tabindex="0"><code>- (<b>void</b>)calculateOverlayVertices:(Vertex2D*)overlayVertices
+<article><h3>Placing the overlay</h3><p>Apple intersects rectangles and derives texture coordinates for four corners. In the port, FxGrip hands the shader the overlay already placed.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxPictureInPicture.m</span><em>162 lines</em></header><pre tabindex="0"><code>- (<b>void</b>)calculateOverlayVertices:(Vertex2D*)overlayVertices
              forDestinationImage:(FxImageTile*)destImg
                      sourceImage:(FxImageTile*)srcImg
                     overlayImage:(FxImageTile*)overlayImg
@@ -181,26 +181,26 @@
         overlayVertices [ 2 ].textureCoordinate.y = 1.0;
         overlayVertices [ 3 ].textureCoordinate.y = 1.0;
     }
-}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxPictureInPicture.metal</span><em>28 lines</em></header><pre tabindex="0"><code><b>struct</b> PIPUniforms {
-    <b>float2</b>  location;
-    <b>float</b>   scale;
-};
-
-<b>fragment</b> <b>float4</b> fxGripShaderFragment(FxGripShaderVertexOut <b>in</b> [[stage_in]],
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxPictureInPicture.metal</span><em>28 lines</em></header><pre tabindex="0"><code><b>fragment</b> <b>float4</b> fxGripShaderFragment(FxGripShaderVertexOut <b>in</b> [[stage_in]],
                                <b>texture2d</b>&lt;<b>half</b>&gt; inputFrame [[ texture(0) ]],
                                <b>texture2d</b>&lt;<b>half</b>&gt; overlayFrame [[ texture(1) ]],
-                               <b>constant</b> PIPUniforms &amp;pip [[ buffer(0) ]],
                                <b>constant</b> FxGripShaderTile &amp;tile [[ buffer(1) ]])
 {
     <b>constexpr</b> <b>sampler</b> textureSampler (mag_filter::linear,
                                       min_filter::linear);
 
-    <i>// Sample the texture to obtain a color</i>
-    <b>float4</b>  result  = <b>float4</b>(inputFrame.sample(textureSampler, <b>in</b>.texCoord));
+    <b>constexpr</b> <b>sampler</b> frameSampler (mag_filter::linear,
+                                    min_filter::linear,
+                                    address::clamp_to_zero);
 
-    <i>// Composite the overlay where it covers this pixel</i>
-    <b>const</b> <b>float2</b>    overlayCoord    = fxGripShaderTexCoord(tile, 1, (<b>in</b>.imagePixel - pip.location) / pip.scale);
-    <b>if</b> (all(overlayCoord &gt;= 0.0) &amp;&amp; all(overlayCoord &lt; 1.0))
+    <i>// Sample the texture to obtain a color, transparent where the overlay extends past the frame</i>
+    <b>float4</b>  result  = <b>float4</b>(inputFrame.sample(frameSampler, <b>in</b>.texCoord));
+
+    <i>// Composite the overlay where it covers this pixel. The small offset keeps rounding from</i>
+    <i>// deciding which side a pixel is on when its center lies on the edge.</i>
+    <b>const</b> <b>float2</b>    overlayCoord    = fxGripShaderTexCoord(tile, 1, <b>in</b>.imagePixel);
+    <b>const</b> <b>float2</b>    edgeCoord       = overlayCoord + 1.0e-6;
+    <b>if</b> (all(edgeCoord &gt;= 0.0) &amp;&amp; all(edgeCoord &lt; 1.0))
     {
         <b>const</b> <b>float4</b>    overlay = <b>float4</b>(overlayFrame.sample(textureSampler, overlayCoord));
         result = overlay + result * (1.0 - overlay.a);
@@ -209,7 +209,7 @@
     <i>// We return the color of the texture</i>
     <b>return</b> result;
 }</code></pre></div></div></article>
-<article><h3>Which part of the overlay a tile needs</h3><p>Both versions intersect the output tile with the overlay. The conversions are now methods of the image tile.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxPictureInPicture.m</span><em>127 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)sourceTileRect:(nonnull FxRect *)sourceTileRect
+<article><h3>Which part of the overlay a tile needs</h3><p>One line names the image, its position, and its scale. FxGrip grows the output to hold the overlay and requests only the part a tile shows.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxPictureInPicture.m</span><em>127 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)sourceTileRect:(nonnull FxRect *)sourceTileRect
       sourceImageIndex:(NSUInteger)sourceImageIndex
           sourceImages:(nonnull NSArray&lt;FxImageTile *&gt; *)sourceImages
    destinationTileRect:(FxRect)destinationTileRect
@@ -335,42 +335,9 @@
     <b>return</b> <b>YES</b>;
 }
 
-#pragma mark Scehduling Frames</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxPictureInPicture.m</span><em>36 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)sourceTileRect:(FxRect *)sourceTileRect
-      sourceImageIndex:(NSUInteger)sourceImageIndex
-          sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
-   destinationTileRect:(FxRect)destinationTileRect
-      destinationImage:(FxImageTile *)destinationImage
-           pluginCoder:(NSCoder *)pluginCoder
-                atTime:(CMTime)renderTime
-                 error:(<b>NSError</b> * _Nullable *)outError
-{
-    <b>if</b> (sourceImageIndex == kImg_Source)
-    {
-        *sourceTileRect = destinationTileRect;
-        <b>return</b> <b>YES</b>;
-    }
-
-    <i>// Intersect the output tile with the scaled overlay</i>
-    CGRect  overlay = [<b>self</b> overlayRectForSourceImages:sourceImages pluginCoder:pluginCoder];
-    CGRect  tile    = CGRectIntersection(overlay, [destinationImage imageRectForPixelBounds:destinationTileRect]);
-    <b>if</b> (CGRectIsEmpty(tile))
-    {
-        *sourceTileRect = kFxRect_Empty;
-        <b>return</b> <b>YES</b>;
-    }
-
-    <i>// Remove the offset and the scale</i>
-    <b>double</b>  scale   = [pluginCoder decodeDoubleAtIndex:kPIP_Scale];
-    CGRect  image   = sourceImages [ kImg_Overlay ].imageSpaceBounds;
-    tile = CGRectMake(CGRectGetMidX(image) + (tile.origin.x - CGRectGetMidX(overlay)) / scale,
-                      CGRectGetMidY(image) + (tile.origin.y - CGRectGetMidY(overlay)) / scale,
-                      tile.size.width / scale, tile.size.height / scale);
-    *sourceTileRect = [sourceImages [ kImg_Overlay ] pixelBoundsForImageRect:tile];
-
-    <b>return</b> <b>YES</b>;
-}
-
-- (<b>BOOL</b>)render</code></pre></div></div></article>
+#pragma mark Scehduling Frames</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxPictureInPicture.metal</span><em>3 lines</em></header><pre tabindex="0"><code>placements: [
+    { image: <q>"overlayFrame"</q>, position: <q>"location"</q>, scale: <q>"scale"</q> },
+],</code></pre></div></div></article>
 <article><h3>Creating the controls</h3><p>Three records replace three creation calls and their error handling.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxPictureInPicture.m</span><em>36 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)addParametersWithError:(<b>NSError</b> * _Nullable * _Nullable)error
 {
     <b>id</b>&lt;FxParameterCreationAPI_v5&gt;   paramAPI    = [_apiManager apiForProtocol:@protocol(FxParameterCreationAPI_v5)];
@@ -406,7 +373,7 @@
                         parameterFlags:kFxParameterFlag_DEFAULT];
 
     <b>return</b> <b>YES</b>;
-}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxPictureInPicture.metal</span><em>12 lines</em></header><pre tabindex="0"><code><i>/* FxGripShader</i>
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxPictureInPicture.metal</span><em>15 lines</em></header><pre tabindex="0"><code><i>/* FxGripShader</i>
 <i>{</i>
 <i>    parameters: [</i>
 <i>        { id: 1, type: &quot;imageref&quot;, name: &quot;Image&quot;, key: &quot;overlayFrame&quot; },</i>
@@ -416,10 +383,13 @@
 <i>          default: 0.25, minimum: 0.0, maximum: 0.6666666666666666,</i>
 <i>          slidermin: 0.0, slidermax: 0.6666666666666666, delta: 0.1 },</i>
 <i>    ],</i>
+<i>    placements: [</i>
+<i>        { image: &quot;overlayFrame&quot;, position: &quot;location&quot;, scale: &quot;scale&quot; },</i>
+<i>    ],</i>
 <i>}</i>
 <i>*/</i></code></pre></div></div></article>
 </section>
-<section class="two"><div><h2>Output</h2><ul><li>Full-frame renders match within 0.0009: no overlay, centered, over a corner, and at half scale.</li></ul></div><div><h2>Differences</h2><ul><li>A tile that cuts through the overlay differs by design. The port’s tile equals the same area of the full frame.</li></ul></div></section>
+<section class="two"><div><h2>Output</h2><ul><li>Full-frame renders match within 0.0009: no overlay, centered, over a corner, and at half scale.</li><li>In Motion, frames with the overlay inside the picture and across its edge are identical pixel for pixel.</li></ul></div><div><h2>Differences</h2><ul><li>A tile that cuts through the overlay differs by design. The port’s tile equals the same area of the full frame.</li><li>When the overlay’s edges fall between pixels, about 1% of the pixels in the test frame differ.</li></ul></div></section>
 <section><h2>Found in Apple’s version</h2><ul><li>A tile that cuts through the overlay does not match the same area of Apple’s own full frame. The overlay stretches at the cut.</li></ul></section>
 </main><footer><a href="FxTemporalBlur.html">FxTemporalBlur</a><a href="FxGradientCheckerboard.html">FxGradientCheckerboard</a></footer><script>
 // Before and after images

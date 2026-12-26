@@ -9,11 +9,15 @@
 /* FxGripShader
 {
     parameters: [
-        { id: 1, type: "point", name: "FxShape::Lower Left", key: "lowerLeft", x: 0.25, y: 0.25 },
-        { id: 2, type: "point", name: "FxShape::Upper Right", key: "upperRight", x: 0.5, y: 0.5 },
-        { id: 3, type: "point", name: "FxShape::Circle Center", key: "circleCenter", x: 0.75, y: 0.75 },
+        { id: 1, type: "point", name: "FxShape::Lower Left", key: "lowerLeft", pixelUnits: true, x: 0.25, y: 0.25 },
+        { id: 2, type: "point", name: "FxShape::Upper Right", key: "upperRight", pixelUnits: true, x: 0.5, y: 0.5 },
+        { id: 3, type: "point", name: "FxShape::Circle Center", key: "circleCenter", pixelUnits: true, x: 0.75, y: 0.75 },
         { id: 4, type: "float", name: "FxShape::Circle Radius", key: "circleRadius",
           default: 50.0, minimum: 0.0, maximum: 4000.0, slidermin: 0.0, slidermax: 1000.0, delta: 1.0 },
+    ],
+    drawAreas: [
+        { corners: ["lowerLeft", "upperRight"] },
+        { center: "circleCenter", radius: "circleRadius" },
     ],
 }
 */
@@ -32,7 +36,7 @@ fragment float4 fxGripShaderFragment(FxGripShaderVertexOut in [[ stage_in ]],
                                      constant Shapes &shapes [[ buffer(0) ]],
                                      constant FxGripShaderTile &tile [[ buffer(1) ]])
 {
-    constexpr sampler textureSampler (mag_filter::linear, min_filter::linear);
+    constexpr sampler textureSampler (mag_filter::linear, min_filter::linear, address::clamp_to_zero);
     
     const float2    ll  = min(shapes.lowerLeft, shapes.upperRight);
     const float2    ur  = max(shapes.lowerLeft, shapes.upperRight);

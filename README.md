@@ -21,7 +21,7 @@ Open [changes/index.html](changes/index.html) in a browser to see what changed. 
 
 - macOS 13.5 or later. FxTimeCodeGenerator needs macOS 14.5.
 - Xcode and the FxPlug 4.3.5 SDK, with its `Examples` folder
-- A checkout of FxGrip at commit `23f448d` or later
+- A checkout of FxGrip at commit `719302c` or later
 
 ## Build
 
