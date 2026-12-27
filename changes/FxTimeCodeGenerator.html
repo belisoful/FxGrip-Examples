@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FxTimeCodeGenerator: Apple to FxGrip</title>
-<meta name="description" content="Draws running timecode three ways: on its own, over a clip, and over an image well. FxGrip formats the timecode and rasterizes the text, and one shader serves all three plug-ins.">
+<meta name="description" content="Draws running timecode three ways: on its own, over a clip, and over an image well. FxGrip formats the timecode and draws the text, and one shader serves all three plug-ins.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav><a href="index.html">All examples</a><span><a href="FxBrightness.html">Brightness</a><a href="FxBrightnessAnalysis.html">BrightnessAnalysis</a><a href="FxDynamicRegistration.html">DynamicRegistration</a><a href="FxTemporalBlur.html">TemporalBlur</a><a href="FxPictureInPicture.html">PictureInPicture</a><a href="FxGradientCheckerboard.html">GradientCheckerboard</a><a href="FxShape.html">Shape</a><a href="FxSimpleColorCorrector.html">SimpleColorCorrector</a><a href="FxTimeCodeGenerator.html" aria-current=page>TimeCodeGenerator</a><a href="Fx3DBox.html">3DBox</a></span></nav>
-<header class="hero"><div><h1>Fx<wbr>Time<wbr>Code<wbr>Generator</h1><p class="lede">Draws running timecode three ways: on its own, over a clip, and over an image well. FxGrip formats the timecode and rasterizes the text, and one shader serves all three plug-ins.</p><p class="big"><span>2,160</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>512</strong> lines of plug-in code</p><p class="small">The diff adds 258 lines and removes 1,910, project settings included.</p></div><figure class="cmp"><img src="images/FxTimeCodeGenerator.webp" alt="With timecode" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with With timecode"><span class="t l">Source</span><span class="t r">With timecode</span></figure></header><main>
+<header class="hero"><div><h1>Fx<wbr>Time<wbr>Code<wbr>Generator</h1><p class="lede">Draws running timecode three ways: on its own, over a clip, and over an image well. FxGrip formats the timecode and draws the text, and one shader serves all three plug-ins.</p><p class="big"><span>2,160</span><svg viewBox="0 0 40 16" aria-label="to"><path d="M1 8h36M31 2l6 6-6 6"/></svg><strong>491</strong> lines of plug-in code</p><p class="small">The diff adds 238 lines and removes 1,911, project settings included.</p></div><figure class="cmp"><img src="images/FxTimeCodeGenerator.webp" alt="With timecode" width="640" height="360"><div class="top"><img src="images/source.webp" alt="Source" width="640" height="360"></div><input type="range" min="0" max="100" value="50" aria-label="Compare Source with With timecode"><span class="t l">Source</span><span class="t r">With timecode</span></figure></header><main>
 <section><h2>Files</h2><div class="bars" role="table" aria-label="Lines of code, Apple and FxGrip"><div class="key" role="row"><span role="columnheader"><s class="sw a"></s>Apple</span><span role="columnheader"><s class="sw g"></s>FxGrip</span><button type="button" class="replay">Replay</button></div>
-<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Plug<wbr>In<wbr>Base<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:33.54%"></s></div><div class="num" role="cell"><span>480</span> <em>161</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Plug<wbr>In<wbr>Base<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:100.00%"></s><s class="g" style="--from:100.00%;width:29.79%"></s></div><div class="num" role="cell"><span>480</span> <em>143</em></div></div>
 <div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Filter<wbr>Plug<wbr>In<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:73.96%"></s><s class="g" style="--from:73.96%;width:11.25%"></s></div><div class="num" role="cell"><span>355</span> <em>54</em></div></div>
 <div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Image<wbr>Well<wbr>Plug<wbr>In<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:73.54%"></s><s class="g" style="--from:73.54%;width:16.04%"></s></div><div class="num" role="cell"><span>353</span> <em>77</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Metal<wbr>Device<wbr>Cache<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:70.83%"></s><s class="g" style="--from:70.83%;width:0.00%"></s></div><div class="num" role="cell"><span>340</span> <em>removed</em></div></div>
 <div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Generator<wbr>Plug<wbr>In<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:63.75%"></s><s class="g" style="--from:63.75%;width:11.88%"></s></div><div class="num" role="cell"><span>306</span> <em>57</em></div></div>
 <div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Plug<wbr>In<wbr>Base<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:16.88%"></s><s class="g" style="--from:16.88%;width:10.42%"></s></div><div class="num" role="cell"><span>81</span> <em>50</em></div></div>
-<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:10.83%"></s><s class="g" style="--from:10.83%;width:12.50%"></s></div><div class="num" role="cell"><span>52</span> <em>60</em></div></div>
+<div class="bar" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>.metal</span></div><div class="track" aria-hidden="true"><s class="a" style="width:10.83%"></s><s class="g" style="--from:10.83%;width:11.88%"></s></div><div class="num" role="cell"><span>52</span> <em>57</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Delegate<wbr>.m</span></div><div class="track" aria-hidden="true"><s class="a" style="width:9.58%"></s><s class="g" style="--from:9.58%;width:0.00%"></s></div><div class="num" role="cell"><span>46</span> <em>removed</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Fx<wbr>Time<wbr>Code<wbr>Shader<wbr>Types<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:6.88%"></s><s class="g" style="--from:6.88%;width:0.00%"></s></div><div class="num" role="cell"><span>33</span> <em>removed</em></div></div>
 <div class="bar gone" role="row"><div class="lab" role="cell"><span>Plugin/<wbr>Metal<wbr>Device<wbr>Cache<wbr>.h</span></div><div class="track" aria-hidden="true"><s class="a" style="width:6.04%"></s><s class="g" style="--from:6.04%;width:0.00%"></s></div><div class="num" role="cell"><span>29</span> <em>removed</em></div></div>
@@ -158,7 +158,7 @@
                            frameDuration:[FxGripTimecode frameDurationForRate:rate]
                                dropFrame:dropFrame];
 }</code></pre></div></div></article>
-<article><h3>Drawing the text</h3><p>Apple manages Core Text and bitmap objects by hand. The port saves an attributed string and turns it into a texture at render time.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTimeCodePlugInBase.m</span><em>101 lines</em></header><pre tabindex="0"><code>- (CFAttributedStringRef)attributedString:(char*)utf8Text
+<article><h3>Drawing the text</h3><p>Apple manages Core Text and bitmap objects by hand. FxGrip’s text helper styles the text, finds its rectangle in the picture, and draws it over the shader’s output.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTimeCodePlugInBase.m</span><em>101 lines</em></header><pre tabindex="0"><code>- (CFAttributedStringRef)attributedString:(char*)utf8Text
                                  fontName:(NSString*)fontName
                              timeCodeData:(TCData)timeCodeData
 {
@@ -258,18 +258,47 @@
     CGColorSpaceRelease(sRGB);
 
     <b>return</b> result;
-}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTimeCodePlugInBase.m</span><em>28 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
+}</code></pre></div><div class="pane g"><header><strong>FxGrip</strong><span>FxTimeCodePlugInBase.m</span><em>61 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)pluginCoder:(NSCoder *)coder
+             atTime:(CMTime)renderTime
+            quality:(FxQuality)qualityLevel
+              error:(<b>NSError</b> * _Nullable *)error
+{
+    FxGripColor color   = [(FxGripColorParameter *)<b>self</b>[kTC_Color] valueAtTime:renderTime];
+    color.r *= color.a;
+    color.g *= color.a;
+    color.b *= color.a;
+
+    <i>// Tight lines fit the ascent and descent of the font, with no extra leading</i>
+    NSAttributedString* text    = [FxGripTextImage attributedStringWithText:[<b>self</b> timeCodeAtTime:renderTime]
+                                                                   fontName:[(FxGripFontMenuParameter *)<b>self</b>[kTC_Font] valueAtTime:renderTime]
+                                                                   fontSize:[(FxGripFloatParameter *)<b>self</b>[kTC_Size] valueAtTime:renderTime]
+                                                                      color:color
+                                                                 tightLines:<b>YES</b>];
+    [coder encodeObject:text forKey:kTC_TextKey];
+
+    <b>return</b> [<b>super</b> pluginCoder:coder atTime:renderTime quality:qualityLevel error:error];
+}
+
+- (CGRect)textRectForImage:(FxImageTile *)image
+               pluginCoder:(NSCoder *)pluginCoder
+{
+    NSAttributedString* text    = [pluginCoder decodeObjectOfClass:[NSAttributedString <b>class</b>] forKey:kTC_TextKey];
+    FxGripShaderValues* values  = [pluginCoder decodeObjectOfClass:[FxGripShaderValues <b>class</b>]
+                                                            forKey:kFxGripShaderValuesCoderKey];
+    NSArray&lt;NSNumber *&gt;*    location    = [values componentsForKey:<q>@"location"</q>];
+
+    <i>// Accounts for resolution, pixel aspect, fields, etc.</i>
+    <b>return</b> [image fxg_pixelRectForAttributedString:text
+                                   centeredAtPoint:CGPointMake(location[0].doubleValue, location[1].doubleValue)];
+}
+
+- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
                          input:(<b>nullable</b> FxImageTile *)input
                      inputRect:(CGRect)inputRect
                       textRect:(CGRect)textRect
                    pluginCoder:(NSCoder *)pluginCoder
                          error:(<b>NSError</b> * _Nullable *)outError
 {
-    NSAttributedString* text    = [pluginCoder decodeObjectOfClass:[NSAttributedString <b>class</b>] forKey:kTC_TextKey];
-    <b>id</b>&lt;MTLTexture&gt;  textTexture = [FxGripTextImage textureForAttributedString:text
-                                                                      padding:0
-                                                                       <b>device</b>:destinationImage.<b>device</b>];
-
     FxGripShaderValues* values  = [pluginCoder decodeObjectOfClass:[FxGripShaderValues <b>class</b>]
                                                             forKey:kFxGripShaderValuesCoderKey];
     [values setComponents:@[ @(inputRect.origin.x), @(inputRect.origin.y), @(inputRect.size.width), @(inputRect.size.height) ]
@@ -277,14 +306,18 @@
     [values setComponents:@[ @(textRect.origin.x), @(textRect.origin.y), @(textRect.size.width), @(textRect.size.height) ]
                    forKey:<q>@"textRect"</q>];
 
-    <i>// The text is drawn in sRGB and the output is video gamma, so read its values as they are</i>
+    <i>// The shader draws the input and the background, and the text goes on top</i>
     <b>return</b> [<b>self</b>.shaderPipeline renderDestinationImage:destinationImage
                                           sourceImages:(input != <b>nil</b>) ? @[ input ] : @[]
-                                         keyedTextures:@{ <q>@"text"</q> : [textTexture newTextureViewWithPixelFormat:MTLPixelFormatRGBA8Unorm] }
+                                         keyedTextures:<b>nil</b>
                                                 values:values
                                          hostPrimaries:kFxColorPrimaries_Rec709
                                              colorInfo:<b>self</b>.desiredProcessingColorInfo
-                                                 error:outError];
+                                                 error:outError]
+        &amp;&amp; [destinationImage fxg_drawAttributedString:[pluginCoder decodeObjectOfClass:[NSAttributedString <b>class</b>] forKey:kTC_TextKey]
+                                          inPixelRect:textRect
+                                            colorInfo:<b>self</b>.desiredProcessingColorInfo
+                                                error:outError];
 }</code></pre></div></div></article>
 <article><h3>The filter’s render</h3><p>The three plug-ins differ in where the picture comes from.</p><div class="panes"><div class="pane a"><header><strong>Apple</strong><span>FxTimeCodeFilterPlugIn.m</span><em>161 lines</em></header><pre tabindex="0"><code>- (<b>BOOL</b>)renderDestinationImage:(FxImageTile *)destinationImage
                   sourceImages:(NSArray&lt;FxImageTile *&gt; *)sourceImages
@@ -460,7 +493,7 @@
                                   error:outError];
 }</code></pre></div></div></article>
 </section>
-<section class="two"><div><h2>Output</h2><ul><li>Every timecode string matches, in drop frame and at 24, 25, 29.97, and 120 frames per second.</li><li>Text whose height is a whole number of pixels is identical pixel for pixel.</li></ul></div><div><h2>Differences</h2><ul><li>At other text heights the glyphs are the same and sit one pixel higher, because FxGrip starts the text on a whole pixel.</li><li>The generator’s output follows the render scale.</li><li>The filter and the image well map text and picture by position, so tiles join.</li></ul></div></section>
+<section class="two"><div><h2>Output</h2><ul><li>Every timecode string matches, in drop frame and at 24, 25, 29.97, and 120 frames per second.</li><li>In Motion, the picture outside the timecode is identical.</li></ul></div><div><h2>Differences</h2><ul><li>The glyphs sit up to one pixel higher than Apple’s, because FxGrip draws text at its true size on whole pixels. Apple squeezes its drawing into a rectangle with a fractional size.</li><li>The generator’s output follows the render scale.</li><li>The filter and the image well map text and picture by position, so tiles join.</li></ul></div></section>
 <section><h2>Found in Apple’s version</h2><ul><li>The generator ignores the render scale when it sizes its output, which clips the text above 100%.</li><li>In a tiled render, the filter and image well stretch the text and the well’s image into every tile.</li><li>Text and background colors are multiplied by alpha twice, so translucent colors come out dark. The port keeps this.</li><li>A color object leaks each time the text is drawn.</li><li>A semicolon marks drop frame even at rates that have none.</li></ul></section>
 </main><footer><a href="FxSimpleColorCorrector.html">FxSimpleColorCorrector</a><a href="Fx3DBox.html">Fx3DBox</a></footer><script>
 // Before and after images

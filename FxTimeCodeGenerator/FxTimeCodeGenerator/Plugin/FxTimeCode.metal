@@ -21,7 +21,6 @@
           default: { x: 0.5, y: 0.33333333333333333 } },
         { id: 8, type: "rgba", name: "Input Rectangle", key: "inputRect" },
         { id: 9, type: "rgba", name: "Text Rectangle", key: "textRect" },
-        { id: 10, type: "gradient", name: "Text", key: "text" },
     ],
 }
 */
@@ -35,7 +34,6 @@ struct TimeCode {
 // Fragment function
 fragment float4 fxGripShaderFragment(FxGripShaderVertexOut in [[stage_in]],
                                texture2d<half> input [[ texture(0) ]],
-                               texture2d<half> text [[ texture(1) ]],
                                constant TimeCode &timeCode [[ buffer(0) ]])
 {
     constexpr sampler textureSampler (mag_filter::linear,
@@ -44,11 +42,10 @@ fragment float4 fxGripShaderFragment(FxGripShaderVertexOut in [[stage_in]],
     float2 textCoord = (in.imagePixel - timeCode.textRect.xy) / timeCode.textRect.zw;
     if (all(textCoord >= 0.0) && all(textCoord < 1.0))
     {
-        // Put the text over the background color
+        // The plug-in puts the text over the background color
         float4 background = timeCode.backgroundColor;
         background.rgb *= background.a * background.a;
-        float4 textSample = float4(text.sample(textureSampler, textCoord));
-        return textSample + background * (1.0 - textSample.a);
+        return background;
     }
     
     if (timeCode.inputRect.z == 0.0)

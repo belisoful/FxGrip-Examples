@@ -30,13 +30,13 @@ static NSString* const  kTC_TextKey = @"TimeCode";
     return [[FxGripPrincipalDelegate sharedInstance] hostIsMotion];
 }
 
-// FxTimeCode.metal declares the parameters and draws the text over the input
+// FxTimeCode.metal declares the parameters and draws the background of the text over the input
 - (NSString *)shaderResourceName
 {
     return @"FxTimeCode";
 }
 
-// The text and the rectangles are render values, so they get no controls in the inspector
+// The rectangles are render values, so they get no controls in the inspector
 - (NSMutableArray<NSDictionary *> *)parametersConfiguration
 {
     NSMutableArray* parameters  = [super parametersConfiguration];
@@ -72,26 +72,18 @@ static NSString* const  kTC_TextKey = @"TimeCode";
             quality:(FxQuality)qualityLevel
               error:(NSError * _Nullable *)error
 {
-    NSString*   fontName    = [(FxGripFontMenuParameter *)self[kTC_Font] valueAtTime:renderTime];
-    double      fontSize    = [(FxGripFloatParameter *)self[kTC_Size] valueAtTime:renderTime];
-    FxGripColor color       = [(FxGripColorParameter *)self[kTC_Color] valueAtTime:renderTime];
-    NSFont*     font        = [NSFont fontWithName:fontName size:fontSize] ?: [NSFont systemFontOfSize:fontSize];
+    FxGripColor color   = [(FxGripColorParameter *)self[kTC_Color] valueAtTime:renderTime];
+    color.r *= color.a;
+    color.g *= color.a;
+    color.b *= color.a;
     
-    // Fit the line to the ascent and descent of the font, with no extra leading
-    NSMutableParagraphStyle*    style   = [[NSMutableParagraphStyle alloc] init];
-    style.minimumLineHeight = style.maximumLineHeight = font.ascender - font.descender;
-    
-    NSDictionary*   attributes  = @{
-        NSFontAttributeName : font,
-        NSParagraphStyleAttributeName : style,
-        NSForegroundColorAttributeName : [NSColor colorWithSRGBRed:color.r * color.a
-                                                             green:color.g * color.a
-                                                              blue:color.b * color.a
-                                                             alpha:color.a]
-    };
-    [coder encodeObject:[[NSAttributedString alloc] initWithString:[self timeCodeAtTime:renderTime]
-                                                        attributes:attributes]
-                 forKey:kTC_TextKey];
+    // Tight lines fit the ascent and descent of the font, with no extra leading
+    NSAttributedString* text    = [FxGripTextImage attributedStringWithText:[self timeCodeAtTime:renderTime]
+                                                                   fontName:[(FxGripFontMenuParameter *)self[kTC_Font] valueAtTime:renderTime]
+                                                                   fontSize:[(FxGripFloatParameter *)self[kTC_Size] valueAtTime:renderTime]
+                                                                      color:color
+                                                                 tightLines:YES];
+    [coder encodeObject:text forKey:kTC_TextKey];
     
     return [super pluginCoder:coder atTime:renderTime quality:qualityLevel error:error];
 }
@@ -104,18 +96,9 @@ static NSString* const  kTC_TextKey = @"TimeCode";
                                                             forKey:kFxGripShaderValuesCoderKey];
     NSArray<NSNumber *>*    location    = [values componentsForKey:@"location"];
     
-    // Account for resolution, pixel aspect, fields, etc.
-    Matrix44Data*   pixelTransform  = [[image pixelTransform] matrix];
-    CGSize  size    = [text boundingRectWithSize:CGSizeMake(CGFLOAT_MAX, CGFLOAT_MAX)
-                                         options:NSStringDrawingUsesLineFragmentOrigin
-                                         context:nil].size;
-    size.width *= (*pixelTransform)[0][0];
-    size.height *= (*pixelTransform)[1][1];
-    
-    FxRect  bounds  = image.imagePixelBounds;
-    return CGRectMake(bounds.left + location[0].doubleValue * (bounds.right - bounds.left) - size.width / 2.0,
-                      bounds.bottom + location[1].doubleValue * (bounds.top - bounds.bottom) - size.height / 2.0,
-                      size.width, size.height);
+    // Accounts for resolution, pixel aspect, fields, etc.
+    return [image fxg_pixelRectForAttributedString:text
+                                   centeredAtPoint:CGPointMake(location[0].doubleValue, location[1].doubleValue)];
 }
 
 - (BOOL)destinationImageRect:(FxRect *)destinationImageRect
@@ -136,11 +119,6 @@ static NSString* const  kTC_TextKey = @"TimeCode";
                    pluginCoder:(NSCoder *)pluginCoder
                          error:(NSError * _Nullable *)outError
 {
-    NSAttributedString* text    = [pluginCoder decodeObjectOfClass:[NSAttributedString class] forKey:kTC_TextKey];
-    id<MTLTexture>  textTexture = [FxGripTextImage textureForAttributedString:text
-                                                                      padding:0
-                                                                       device:destinationImage.device];
-    
     FxGripShaderValues* values  = [pluginCoder decodeObjectOfClass:[FxGripShaderValues class]
                                                             forKey:kFxGripShaderValuesCoderKey];
     [values setComponents:@[ @(inputRect.origin.x), @(inputRect.origin.y), @(inputRect.size.width), @(inputRect.size.height) ]
@@ -148,14 +126,18 @@ static NSString* const  kTC_TextKey = @"TimeCode";
     [values setComponents:@[ @(textRect.origin.x), @(textRect.origin.y), @(textRect.size.width), @(textRect.size.height) ]
                    forKey:@"textRect"];
     
-    // The text is drawn in sRGB and the output is video gamma, so read its values as they are
+    // The shader draws the input and the background, and the text goes on top
     return [self.shaderPipeline renderDestinationImage:destinationImage
                                           sourceImages:(input != nil) ? @[ input ] : @[]
-                                         keyedTextures:@{ @"text" : [textTexture newTextureViewWithPixelFormat:MTLPixelFormatRGBA8Unorm] }
+                                         keyedTextures:nil
                                                 values:values
                                          hostPrimaries:kFxColorPrimaries_Rec709
                                              colorInfo:self.desiredProcessingColorInfo
-                                                 error:outError];
+                                                 error:outError]
+        && [destinationImage fxg_drawAttributedString:[pluginCoder decodeObjectOfClass:[NSAttributedString class] forKey:kTC_TextKey]
+                                          inPixelRect:textRect
+                                            colorInfo:self.desiredProcessingColorInfo
+                                                error:outError];
 }
 
 @end
