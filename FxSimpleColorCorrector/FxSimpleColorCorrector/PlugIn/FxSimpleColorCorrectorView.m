@@ -225,7 +225,7 @@ const NSPoint   kWheelCenter    = { kWheelRadius, kWheelRadius };
 - (void)mouseDragged:(NSEvent *)event
 {
     NSPoint clickPoint  = [self convertPoint:event.locationInWindow
-                                      toView:nil];
+                                    fromView:nil];
 
     NSPoint delta   = { clickPoint.x - kWheelCenter.x, clickPoint.y - kWheelCenter.y };
     double  distance    = sqrt(delta.x * delta.x + delta.y * delta.y);
