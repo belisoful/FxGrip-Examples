@@ -208,3 +208,6 @@ Frameworks/
 /FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/en.lproj/InfoPlist.strings
 /FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/main.m
 /FxTimeCodeGenerator/FxTimeCodeGenerator/Wrapper\ Application/version.plist
+
+# Coverage data that a test run leaves
+*.profraw

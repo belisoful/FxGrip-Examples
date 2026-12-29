@@ -50,6 +50,23 @@ This repository holds only the files that FxGrip changes or adds. The other file
 
 `Frameworks`, `build`, and the files listed in [Scripts/apple-files.txt](Scripts/apple-files.txt) are not in the repository. Git ignores them.
 
+## Ports of the OfxGrip and AEGrip examples
+
+[Ports](Ports) holds every example of [AEGrip-Examples](https://github.com/belisoful/AEGrip-Examples) and of OfxGrip's examples twice:
+
+- `Adapter` runs the original plug-in's code in Final Cut Pro and Motion, through FxGrip's adapter for OpenFX or After Effects plug-ins.
+- `Native` is the same effect written for FxGrip.
+
+[Ports/Gaps.md](Ports/Gaps.md) lists what the ports found in FxGrip and how the two versions compare. They were tried in Motion 7.0 and not yet in Final Cut Pro.
+
+They need FxGrip at commit `f1d4a47` or later, and none of Apple's files:
+
+```bash
+Scripts/build-fxgrip.sh --ports
+```
+
+Then open `Ports/Ports.xcodeproj` and build `FxGrip Ports`. The app holds four plug-ins, one for each set. For a checkout of FxGrip in another place, set `FXGRIP_DIR` for the script and as a build setting of the project. `Scripts/make-ports-project.rb` writes the project.
+
 ## Compare with Apple's examples
 
 Folders and file names match Apple's, so a folder comparison lines up:

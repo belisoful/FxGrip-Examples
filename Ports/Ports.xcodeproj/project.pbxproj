@@ -1,0 +1,1612 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		004AD09827F2C4083E715EC5 /* AEGrip Adapter.bundle in Embed Plug-ins */ = {isa = PBXBuildFile; fileRef = 165DB12848A12832A1FB9A4B /* AEGrip Adapter.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		00706FF0C8222C798C8D6BA5 /* FxPlug.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 319B5123277EDD94783E7A07 /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		01B46AB353085BB102EC3024 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 01374BB4E04BD442855A7352 /* main.m */; };
+		02E4C786C970E723233FC3D5 /* FxGrip.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		0794BFE767A63E509C033180 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F977014211C39D058984E89 /* Cocoa.framework */; };
+		089119C6866AE4A00E17A84F /* PluginManager.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E000974023FC78AE399EB9F5 /* PluginManager.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		0C382C1B299F1755E63FAEDD /* AEGrip Native.bundle in Embed Plug-ins */ = {isa = PBXBuildFile; fileRef = 515AB653FFA1672938A5096A /* AEGrip Native.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		0D8C92DB1BD257D65DB7811E /* FxGrip.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		148C572A50F39BE942E53939 /* FxPlug.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 319B5123277EDD94783E7A07 /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		17D6BB5EA801BC4C4CD79F09 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 01374BB4E04BD442855A7352 /* main.m */; };
+		19FAA170A99B2753D6D47A7A /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; };
+		1EC7FEFE288F566FAFB4E9C8 /* FxGrip.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		2DE17CC3D57C794071BC0350 /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; };
+		32E0509664DFC6FD8D2E57AF /* FxGrip.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		3D535BA5BA4912EB41325B99 /* PluginManager.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E000974023FC78AE399EB9F5 /* PluginManager.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		44DF22213ECFA971CB274659 /* FxPlug.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5A8A0F0A532BF08F738308D7 /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		464AE02D5FC575DABC750E25 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F977014211C39D058984E89 /* Cocoa.framework */; };
+		4EA3FC1016BAB10ECB800EF7 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F977014211C39D058984E89 /* Cocoa.framework */; };
+		5330041BFD5AE34E28EA070B /* PluginManager.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E000974023FC78AE399EB9F5 /* PluginManager.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		5A08DAF9708ED48DD01F3E73 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F977014211C39D058984E89 /* Cocoa.framework */; };
+		5AA4447556A46E7A3054F6DD /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; };
+		627A61C2B2641699D8B19315 /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; };
+		658DEEEF8857316805A2AF7D /* FxPlug.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 319B5123277EDD94783E7A07 /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		6B346036A8749C6071CD9F2A /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F977014211C39D058984E89 /* Cocoa.framework */; };
+		6D438C061AA5852973A609BE /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 01374BB4E04BD442855A7352 /* main.m */; };
+		739D3F40A2A1159CD8831D93 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F977014211C39D058984E89 /* Cocoa.framework */; };
+		75CF6C705D601B23853E58DF /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F977014211C39D058984E89 /* Cocoa.framework */; };
+		7971644646F16B413FC3A6EB /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 01374BB4E04BD442855A7352 /* main.m */; };
+		799B6CC4C3F2364B0729544D /* OfxGrip Adapter.bundle in Embed Plug-ins */ = {isa = PBXBuildFile; fileRef = D6AF71F19BED3F3E83CAA5F9 /* OfxGrip Adapter.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		81C47455DEB8DF47CF519F7E /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; };
+		8317B2A2826B38BB39CBA2FE /* FxGrip.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		9A58511A74D6365C0F41188F /* FxGrip.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AD072DE134935A1D62220D2B /* FxPlug.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5A8A0F0A532BF08F738308D7 /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		B566EC0FA723A295A900673F /* BEFoundation.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 021370698A6A2E5C1EA24607 /* BEFoundation.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		BE1625339284D99042D6E69B /* PluginManager.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E000974023FC78AE399EB9F5 /* PluginManager.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		C02EECB89817A518566192C3 /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; };
+		C15959D76497638146F5A407 /* FxGrip.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; };
+		CC53A8A28E2F1B64C16A723E /* FxPlug.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 5A8A0F0A532BF08F738308D7 /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		CD9FDD29206FABE5240934C4 /* BEFoundation.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 021370698A6A2E5C1EA24607 /* BEFoundation.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		D520091EC8E85CB3BADBE46D /* FxPlug.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 319B5123277EDD94783E7A07 /* FxPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		D8AFF7F7D84AB34A66C62D69 /* OfxGrip Native.bundle in Embed Plug-ins */ = {isa = PBXBuildFile; fileRef = 93E0EA346655F3E8D7F40147 /* OfxGrip Native.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		DDC271149250823FD4611156 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F977014211C39D058984E89 /* Cocoa.framework */; };
+		E9EA0264FD0E3CFDD5F085D8 /* FxGrip.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FE1233169B52B63FA1CD44FF /* FxGrip.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		EE30C6661E86D58354C5873C /* BEFoundation.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 021370698A6A2E5C1EA24607 /* BEFoundation.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		80E65A76D6830D60548870F3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B696E5B8B03B906A21D82926 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6217FB543D9EC866FF4312F8;
+			remoteInfo = "OfxGrip Native";
+		};
+		844518CAE57F08CE01684304 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B696E5B8B03B906A21D82926 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 019B6AAD90AB17B74DF3E9F5;
+			remoteInfo = "AEGrip Native";
+		};
+		92B41121EFCC0372437615D6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B696E5B8B03B906A21D82926 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DB9FB24D389126EFA091330D;
+			remoteInfo = "AEGrip Adapter";
+		};
+		E22C7E7F3C68DCDB4BBE36EF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B696E5B8B03B906A21D82926 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 75F4AB8BE780435BD736F76E;
+			remoteInfo = "OfxGrip Adapter";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		41C695A5F68692AF3514B37E /* Embed Plug-ins */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				799B6CC4C3F2364B0729544D /* OfxGrip Adapter.bundle in Embed Plug-ins */,
+				D8AFF7F7D84AB34A66C62D69 /* OfxGrip Native.bundle in Embed Plug-ins */,
+				004AD09827F2C4083E715EC5 /* AEGrip Adapter.bundle in Embed Plug-ins */,
+				0C382C1B299F1755E63FAEDD /* AEGrip Native.bundle in Embed Plug-ins */,
+			);
+			name = "Embed Plug-ins";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B714EE3B457682577D8B78B /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				9A58511A74D6365C0F41188F /* FxGrip.framework in Embed Frameworks */,
+				148C572A50F39BE942E53939 /* FxPlug.framework in Embed Frameworks */,
+				3D535BA5BA4912EB41325B99 /* PluginManager.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA2C9CF511F7E8C5A4EC2546 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				8317B2A2826B38BB39CBA2FE /* FxGrip.framework in Embed Frameworks */,
+				658DEEEF8857316805A2AF7D /* FxPlug.framework in Embed Frameworks */,
+				5330041BFD5AE34E28EA070B /* PluginManager.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB22CAD773473720E50BB1A9 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				1EC7FEFE288F566FAFB4E9C8 /* FxGrip.framework in Embed Frameworks */,
+				EE30C6661E86D58354C5873C /* BEFoundation.framework in Embed Frameworks */,
+				44DF22213ECFA971CB274659 /* FxPlug.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4F9004776E50FDD8F870DF3 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				32E0509664DFC6FD8D2E57AF /* FxGrip.framework in Embed Frameworks */,
+				B566EC0FA723A295A900673F /* BEFoundation.framework in Embed Frameworks */,
+				AD072DE134935A1D62220D2B /* FxPlug.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E88BBDC90739CF911DB3A552 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				0D8C92DB1BD257D65DB7811E /* FxGrip.framework in Embed Frameworks */,
+				00706FF0C8222C798C8D6BA5 /* FxPlug.framework in Embed Frameworks */,
+				089119C6866AE4A00E17A84F /* PluginManager.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E8BC35043662137841B18F2E /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				E9EA0264FD0E3CFDD5F085D8 /* FxGrip.framework in Embed Frameworks */,
+				D520091EC8E85CB3BADBE46D /* FxPlug.framework in Embed Frameworks */,
+				BE1625339284D99042D6E69B /* PluginManager.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5CF911E2E6E3D6568366173 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				02E4C786C970E723233FC3D5 /* FxGrip.framework in Embed Frameworks */,
+				CD9FDD29206FABE5240934C4 /* BEFoundation.framework in Embed Frameworks */,
+				CC53A8A28E2F1B64C16A723E /* FxPlug.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01374BB4E04BD442855A7352 /* main.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		021370698A6A2E5C1EA24607 /* BEFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = BEFoundation.framework; sourceTree = "<group>"; };
+		165DB12848A12832A1FB9A4B /* AEGrip Adapter.bundle */ = {isa = PBXFileReference; explicitFileType = "wrapper.plug-in"; includeInIndex = 0; path = "AEGrip Adapter.bundle"; sourceTree = BUILT_PRODUCTS_DIR; };
+		319B5123277EDD94783E7A07 /* FxPlug.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FxPlug.framework; path = /Library/Developer/Frameworks/FxPlug.framework; sourceTree = "<absolute>"; };
+		435C2AFA0A41A55283F0723C /* OfxGrip Native Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "OfxGrip Native Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		515AB653FFA1672938A5096A /* AEGrip Native.bundle */ = {isa = PBXFileReference; explicitFileType = "wrapper.plug-in"; includeInIndex = 0; path = "AEGrip Native.bundle"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A8A0F0A532BF08F738308D7 /* FxPlug.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = FxPlug.framework; sourceTree = "<group>"; };
+		7229BFD36381B7BB6FADAB57 /* OfxGrip Adapter Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "OfxGrip Adapter Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8460EF2C23840D70C55CD87A /* PlugIn-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "PlugIn-Info.plist"; sourceTree = "<group>"; };
+		847BA46D460889ED19AC31AD /* AEGrip Native Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "AEGrip Native Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		93E0EA346655F3E8D7F40147 /* OfxGrip Native.bundle */ = {isa = PBXFileReference; explicitFileType = "wrapper.plug-in"; includeInIndex = 0; path = "OfxGrip Native.bundle"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9F977014211C39D058984E89 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		AA926F0266D81D2371C7B0C7 /* FxGrip Ports.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "FxGrip Ports.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D6AF71F19BED3F3E83CAA5F9 /* OfxGrip Adapter.bundle */ = {isa = PBXFileReference; explicitFileType = "wrapper.plug-in"; includeInIndex = 0; path = "OfxGrip Adapter.bundle"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E000974023FC78AE399EB9F5 /* PluginManager.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PluginManager.framework; path = /Library/Developer/Frameworks/PluginManager.framework; sourceTree = "<absolute>"; };
+		FE1233169B52B63FA1CD44FF /* FxGrip.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = FxGrip.framework; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0DCDDF4F7DE470A67E489698 /* Tests/AEGripNative */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = Tests/AEGripNative;
+			sourceTree = "<group>";
+		};
+		425C9A0393B53E401287F871 /* Tests/Support */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = Tests/Support;
+			sourceTree = "<group>";
+		};
+		44B1922623BA3CA2AB2C792D /* Tests/OfxGripAdapter */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = Tests/OfxGripAdapter;
+			sourceTree = "<group>";
+		};
+		5F2D4E803F16DC9B42F975AA /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		63AB11A25B475C216A2C0C84 /* Tests/OfxGripNative */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = Tests/OfxGripNative;
+			sourceTree = "<group>";
+		};
+		AE43B90412A7A3056254BF8B /* OfxGrip/Adapter */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			explicitFolders = (
+				Grade/Presets,
+			);
+			path = OfxGrip/Adapter;
+			sourceTree = "<group>";
+		};
+		B512B6031E2F68CCEEFCC9C0 /* OfxGrip/Native */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			explicitFolders = (
+				Grade/Presets,
+			);
+			path = OfxGrip/Native;
+			sourceTree = "<group>";
+		};
+		E41E556E1C97DC515AD69D48 /* AEGrip/Native */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = AEGrip/Native;
+			sourceTree = "<group>";
+		};
+		F1A9FA2C06030E11FBA9F2FD /* AEGrip/Adapter */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = AEGrip/Adapter;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0A1377013FB81186D93C7438 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A08DAF9708ED48DD01F3E73 /* Cocoa.framework in Frameworks */,
+				C02EECB89817A518566192C3 /* FxGrip.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0B4A3874AA4120F07C80CFA8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DDC271149250823FD4611156 /* Cocoa.framework in Frameworks */,
+				19FAA170A99B2753D6D47A7A /* FxGrip.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94C1C103BFD4A4004CC7E08B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				464AE02D5FC575DABC750E25 /* Cocoa.framework in Frameworks */,
+				5AA4447556A46E7A3054F6DD /* FxGrip.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9512FB7EA855E9776042B8F4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0794BFE767A63E509C033180 /* Cocoa.framework in Frameworks */,
+				2DE17CC3D57C794071BC0350 /* FxGrip.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D18947D272028D651F5A5C83 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4EA3FC1016BAB10ECB800EF7 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD7557A1DE410CBBD2FDF678 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				739D3F40A2A1159CD8831D93 /* Cocoa.framework in Frameworks */,
+				C15959D76497638146F5A407 /* FxGrip.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DFE2B298B58608A7E6D79EE9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				75CF6C705D601B23853E58DF /* Cocoa.framework in Frameworks */,
+				81C47455DEB8DF47CF519F7E /* FxGrip.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF2768815D9030C31B6D2E5E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B346036A8749C6071CD9F2A /* Cocoa.framework in Frameworks */,
+				627A61C2B2641699D8B19315 /* FxGrip.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		70F9453A84F8CFF2595CE264 = {
+			isa = PBXGroup;
+			children = (
+				EA0193447E7E1454DCD2137E /* Products */,
+				AC28E136134D013C80486DF6 /* Frameworks */,
+				5F2D4E803F16DC9B42F975AA /* App */,
+				FEC30D498E3CB1955DF21CE7 /* Shared */,
+				89DFD48C82F711DE82D92EF3 /* Linked */,
+				319B5123277EDD94783E7A07 /* FxPlug.framework */,
+				E000974023FC78AE399EB9F5 /* PluginManager.framework */,
+				AE43B90412A7A3056254BF8B /* OfxGrip/Adapter */,
+				B512B6031E2F68CCEEFCC9C0 /* OfxGrip/Native */,
+				F1A9FA2C06030E11FBA9F2FD /* AEGrip/Adapter */,
+				E41E556E1C97DC515AD69D48 /* AEGrip/Native */,
+				425C9A0393B53E401287F871 /* Tests/Support */,
+				AE046D34679D8AD6944BF322 /* Stub */,
+				63AB11A25B475C216A2C0C84 /* Tests/OfxGripNative */,
+				0DCDDF4F7DE470A67E489698 /* Tests/AEGripNative */,
+				44B1922623BA3CA2AB2C792D /* Tests/OfxGripAdapter */,
+			);
+			sourceTree = "<group>";
+		};
+		89DFD48C82F711DE82D92EF3 /* Linked */ = {
+			isa = PBXGroup;
+			children = (
+				FE1233169B52B63FA1CD44FF /* FxGrip.framework */,
+				021370698A6A2E5C1EA24607 /* BEFoundation.framework */,
+			);
+			name = Linked;
+			path = ../Frameworks;
+			sourceTree = "<group>";
+		};
+		AC28E136134D013C80486DF6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B36D3E065E544355DCCCAFB0 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AE046D34679D8AD6944BF322 /* Stub */ = {
+			isa = PBXGroup;
+			children = (
+				5A8A0F0A532BF08F738308D7 /* FxPlug.framework */,
+			);
+			name = Stub;
+			path = ../Frameworks/Stub;
+			sourceTree = "<group>";
+		};
+		B36D3E065E544355DCCCAFB0 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				9F977014211C39D058984E89 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		EA0193447E7E1454DCD2137E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA926F0266D81D2371C7B0C7 /* FxGrip Ports.app */,
+				D6AF71F19BED3F3E83CAA5F9 /* OfxGrip Adapter.bundle */,
+				93E0EA346655F3E8D7F40147 /* OfxGrip Native.bundle */,
+				165DB12848A12832A1FB9A4B /* AEGrip Adapter.bundle */,
+				515AB653FFA1672938A5096A /* AEGrip Native.bundle */,
+				435C2AFA0A41A55283F0723C /* OfxGrip Native Tests.xctest */,
+				847BA46D460889ED19AC31AD /* AEGrip Native Tests.xctest */,
+				7229BFD36381B7BB6FADAB57 /* OfxGrip Adapter Tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FEC30D498E3CB1955DF21CE7 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				01374BB4E04BD442855A7352 /* main.m */,
+				8460EF2C23840D70C55CD87A /* PlugIn-Info.plist */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		019B6AAD90AB17B74DF3E9F5 /* AEGrip Native */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A23A46704221483A4EA523F /* Build configuration list for PBXNativeTarget "AEGrip Native" */;
+			buildPhases = (
+				9673F080715F64E2C09051CA /* Sources */,
+				0A1377013FB81186D93C7438 /* Frameworks */,
+				E0573EC51A231D309EE92FAB /* Resources */,
+				8B714EE3B457682577D8B78B /* Embed Frameworks */,
+				DAE330814A9A52A484BA75EB /* Copy Kernel Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E41E556E1C97DC515AD69D48 /* AEGrip/Native */,
+			);
+			name = "AEGrip Native";
+			productName = "AEGrip Native";
+			productReference = 515AB653FFA1672938A5096A /* AEGrip Native.bundle */;
+			productType = "com.apple.product-type.bundle";
+		};
+		09E9BBEB94462964560B0B6B /* OfxGrip Native Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A752E4FE38EA60AE0BDB5F7 /* Build configuration list for PBXNativeTarget "OfxGrip Native Tests" */;
+			buildPhases = (
+				BAD06B9A0893BA3948E91762 /* Sources */,
+				DD7557A1DE410CBBD2FDF678 /* Frameworks */,
+				7E6E64005D8F6455D58F3ED7 /* Resources */,
+				F5CF911E2E6E3D6568366173 /* Embed Frameworks */,
+				53B480165873DB8122541C12 /* Copy Kernel Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B512B6031E2F68CCEEFCC9C0 /* OfxGrip/Native */,
+				63AB11A25B475C216A2C0C84 /* Tests/OfxGripNative */,
+				425C9A0393B53E401287F871 /* Tests/Support */,
+			);
+			name = "OfxGrip Native Tests";
+			productName = "OfxGrip Native Tests";
+			productReference = 435C2AFA0A41A55283F0723C /* OfxGrip Native Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6217FB543D9EC866FF4312F8 /* OfxGrip Native */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ACD8C315595C9C87DBE5CEAB /* Build configuration list for PBXNativeTarget "OfxGrip Native" */;
+			buildPhases = (
+				7C1121AD3F932D620613361D /* Sources */,
+				94C1C103BFD4A4004CC7E08B /* Frameworks */,
+				AF0869EF9EB3E9E781CE4683 /* Resources */,
+				E88BBDC90739CF911DB3A552 /* Embed Frameworks */,
+				F2ABE4C8A043113489CC79A9 /* Copy Kernel Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B512B6031E2F68CCEEFCC9C0 /* OfxGrip/Native */,
+			);
+			name = "OfxGrip Native";
+			productName = "OfxGrip Native";
+			productReference = 93E0EA346655F3E8D7F40147 /* OfxGrip Native.bundle */;
+			productType = "com.apple.product-type.bundle";
+		};
+		75F4AB8BE780435BD736F76E /* OfxGrip Adapter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6B4CBBC7878D2B492D649D17 /* Build configuration list for PBXNativeTarget "OfxGrip Adapter" */;
+			buildPhases = (
+				208959E7A7E39733DECC9B15 /* Sources */,
+				DFE2B298B58608A7E6D79EE9 /* Frameworks */,
+				99477E81003644F37156F80E /* Resources */,
+				E8BC35043662137841B18F2E /* Embed Frameworks */,
+				0D54B957A2EEC3977CEDA88B /* Copy Kernel Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AE43B90412A7A3056254BF8B /* OfxGrip/Adapter */,
+			);
+			name = "OfxGrip Adapter";
+			productName = "OfxGrip Adapter";
+			productReference = D6AF71F19BED3F3E83CAA5F9 /* OfxGrip Adapter.bundle */;
+			productType = "com.apple.product-type.bundle";
+		};
+		98C9020B8FFDEF4DB89B6477 /* AEGrip Native Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 35C9AE1CB0F0D3388D0ACB04 /* Build configuration list for PBXNativeTarget "AEGrip Native Tests" */;
+			buildPhases = (
+				30CA821E32693FFB73D395F0 /* Sources */,
+				EF2768815D9030C31B6D2E5E /* Frameworks */,
+				73FA11352B47171F6ABB9FFA /* Resources */,
+				CB22CAD773473720E50BB1A9 /* Embed Frameworks */,
+				3ACBBCECBCE07A592F9567E1 /* Copy Kernel Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E41E556E1C97DC515AD69D48 /* AEGrip/Native */,
+				0DCDDF4F7DE470A67E489698 /* Tests/AEGripNative */,
+				425C9A0393B53E401287F871 /* Tests/Support */,
+			);
+			name = "AEGrip Native Tests";
+			productName = "AEGrip Native Tests";
+			productReference = 847BA46D460889ED19AC31AD /* AEGrip Native Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AB9C93DEDCDA31A9AE0E4610 /* OfxGrip Adapter Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BAF722F337721417DBD0269D /* Build configuration list for PBXNativeTarget "OfxGrip Adapter Tests" */;
+			buildPhases = (
+				2210A61F9E8BFAA5A2D626B1 /* Sources */,
+				9512FB7EA855E9776042B8F4 /* Frameworks */,
+				ADFCEEB98C72C3EFC84FD375 /* Resources */,
+				D4F9004776E50FDD8F870DF3 /* Embed Frameworks */,
+				0B8E33E1EEFCB4605BA3CD0F /* Copy Kernel Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AE43B90412A7A3056254BF8B /* OfxGrip/Adapter */,
+				44B1922623BA3CA2AB2C792D /* Tests/OfxGripAdapter */,
+			);
+			name = "OfxGrip Adapter Tests";
+			productName = "OfxGrip Adapter Tests";
+			productReference = 7229BFD36381B7BB6FADAB57 /* OfxGrip Adapter Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BB690EC8B40708072239AF05 /* FxGrip Ports */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1AD774FB13E72B239814AC9 /* Build configuration list for PBXNativeTarget "FxGrip Ports" */;
+			buildPhases = (
+				7B82D27CCEC6787AAD534E2D /* Sources */,
+				D18947D272028D651F5A5C83 /* Frameworks */,
+				2BDA54A06A4DB523E693A7E0 /* Resources */,
+				41C695A5F68692AF3514B37E /* Embed Plug-ins */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				81D983B6DD19B53AFDAAFE2E /* PBXTargetDependency */,
+				5B8FFF76B0753DAFBA38240B /* PBXTargetDependency */,
+				95577735F1A4F6A291694424 /* PBXTargetDependency */,
+				15215C290E9D867094B39742 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5F2D4E803F16DC9B42F975AA /* App */,
+			);
+			name = "FxGrip Ports";
+			productName = "FxGrip Ports";
+			productReference = AA926F0266D81D2371C7B0C7 /* FxGrip Ports.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DB9FB24D389126EFA091330D /* AEGrip Adapter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 132D6AFF3C5F9E5DBC14C594 /* Build configuration list for PBXNativeTarget "AEGrip Adapter" */;
+			buildPhases = (
+				384289FCF4EA53B37D47A490 /* Sources */,
+				0B4A3874AA4120F07C80CFA8 /* Frameworks */,
+				FEB035BA4BA622D0393384D7 /* Resources */,
+				BA2C9CF511F7E8C5A4EC2546 /* Embed Frameworks */,
+				4C1271A85DF22EF7014EC4FD /* Copy Kernel Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F1A9FA2C06030E11FBA9F2FD /* AEGrip/Adapter */,
+			);
+			name = "AEGrip Adapter";
+			productName = "AEGrip Adapter";
+			productReference = 165DB12848A12832A1FB9A4B /* AEGrip Adapter.bundle */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B696E5B8B03B906A21D82926 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 8852BCD22D51AB0A61BCD1D4 /* Build configuration list for PBXProject "Ports" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 70F9453A84F8CFF2595CE264;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = EA0193447E7E1454DCD2137E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BB690EC8B40708072239AF05 /* FxGrip Ports */,
+				75F4AB8BE780435BD736F76E /* OfxGrip Adapter */,
+				6217FB543D9EC866FF4312F8 /* OfxGrip Native */,
+				DB9FB24D389126EFA091330D /* AEGrip Adapter */,
+				019B6AAD90AB17B74DF3E9F5 /* AEGrip Native */,
+				09E9BBEB94462964560B0B6B /* OfxGrip Native Tests */,
+				98C9020B8FFDEF4DB89B6477 /* AEGrip Native Tests */,
+				AB9C93DEDCDA31A9AE0E4610 /* OfxGrip Adapter Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2BDA54A06A4DB523E693A7E0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		73FA11352B47171F6ABB9FFA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E6E64005D8F6455D58F3ED7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		99477E81003644F37156F80E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ADFCEEB98C72C3EFC84FD375 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF0869EF9EB3E9E781CE4683 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E0573EC51A231D309EE92FAB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FEB035BA4BA622D0393384D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0B8E33E1EEFCB4605BA3CD0F /* Copy Kernel Sources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Kernel Sources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "find \"$SRCROOT/$PORTS_FOLDER\" -name '*.metal' -exec cp {} \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\" \\;\n";
+		};
+		0D54B957A2EEC3977CEDA88B /* Copy Kernel Sources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Kernel Sources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "find \"$SRCROOT/$PORTS_FOLDER\" -name '*.metal' -exec cp {} \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\" \\;\n";
+		};
+		3ACBBCECBCE07A592F9567E1 /* Copy Kernel Sources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Kernel Sources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "find \"$SRCROOT/$PORTS_FOLDER\" -name '*.metal' -exec cp {} \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\" \\;\n";
+		};
+		4C1271A85DF22EF7014EC4FD /* Copy Kernel Sources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Kernel Sources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "find \"$SRCROOT/$PORTS_FOLDER\" -name '*.metal' -exec cp {} \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\" \\;\n";
+		};
+		53B480165873DB8122541C12 /* Copy Kernel Sources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Kernel Sources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "find \"$SRCROOT/$PORTS_FOLDER\" -name '*.metal' -exec cp {} \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\" \\;\n";
+		};
+		DAE330814A9A52A484BA75EB /* Copy Kernel Sources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Kernel Sources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "find \"$SRCROOT/$PORTS_FOLDER\" -name '*.metal' -exec cp {} \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\" \\;\n";
+		};
+		F2ABE4C8A043113489CC79A9 /* Copy Kernel Sources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Kernel Sources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "find \"$SRCROOT/$PORTS_FOLDER\" -name '*.metal' -exec cp {} \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\" \\;\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		208959E7A7E39733DECC9B15 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D438C061AA5852973A609BE /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2210A61F9E8BFAA5A2D626B1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		30CA821E32693FFB73D395F0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		384289FCF4EA53B37D47A490 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17D6BB5EA801BC4C4CD79F09 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B82D27CCEC6787AAD534E2D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C1121AD3F932D620613361D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7971644646F16B413FC3A6EB /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9673F080715F64E2C09051CA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01B46AB353085BB102EC3024 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BAD06B9A0893BA3948E91762 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		15215C290E9D867094B39742 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "AEGrip Native";
+			target = 019B6AAD90AB17B74DF3E9F5 /* AEGrip Native */;
+			targetProxy = 844518CAE57F08CE01684304 /* PBXContainerItemProxy */;
+		};
+		5B8FFF76B0753DAFBA38240B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "OfxGrip Native";
+			target = 6217FB543D9EC866FF4312F8 /* OfxGrip Native */;
+			targetProxy = 80E65A76D6830D60548870F3 /* PBXContainerItemProxy */;
+		};
+		81D983B6DD19B53AFDAAFE2E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "OfxGrip Adapter";
+			target = 75F4AB8BE780435BD736F76E /* OfxGrip Adapter */;
+			targetProxy = E22C7E7F3C68DCDB4BBE36EF /* PBXContainerItemProxy */;
+		};
+		95577735F1A4F6A291694424 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "AEGrip Adapter";
+			target = DB9FB24D389126EFA091330D /* AEGrip Adapter */;
+			targetProxy = 92B41121EFCC0372437615D6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0497D945D10575BBBDFC1DDE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Frameworks",
+					/Library/Developer/SDKs/FxPlug.sdk/Library/Frameworks,
+					/Library/Developer/Frameworks,
+				);
+				FXGRIP_DIR = "$(SRCROOT)/../../FxGrip";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		04BB8F621F8FE3A741327515 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts;
+				PRODUCT_NAME = "FxGrip Ports";
+			};
+			name = Release;
+		};
+		08E8E2F43E0D914D35CB0B4D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				INFOPLIST_FILE = "Shared/PlugIn-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-weak_framework",
+					PluginManager,
+				);
+				PORTS_FOLDER = OfxGrip/Native;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.OfxGripNative;
+				PRODUCT_NAME = FxGripPortsOfxGripNative;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Debug;
+		};
+		0B94FC68DA1A61610CCC661D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				INFOPLIST_FILE = "Shared/PlugIn-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-weak_framework",
+					PluginManager,
+				);
+				PORTS_FOLDER = AEGrip/Native;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.AEGripNative;
+				PRODUCT_NAME = FxGripPortsAEGripNative;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Release;
+		};
+		269D170958AA04274A59F799 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/bridge/include\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/include\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/external/metal-cpp\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/external/slang-prelude\"",
+				);
+				INFOPLIST_FILE = "Shared/PlugIn-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Frameworks",
+				);
+				MACH_O_TYPE = mh_execute;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-weak_framework",
+					PluginManager,
+					"-ObjC",
+					"-lFxGripOfxAdapter",
+					"-lc++",
+				);
+				PORTS_FOLDER = OfxGrip/Adapter;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.OfxGripAdapter;
+				PRODUCT_NAME = FxGripPortsOfxGripAdapter;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Release;
+		};
+		2FCCFD50B0469BC0F4E26D94 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				INFOPLIST_FILE = "Shared/PlugIn-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-weak_framework",
+					PluginManager,
+				);
+				PORTS_FOLDER = OfxGrip/Native;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.OfxGripNative;
+				PRODUCT_NAME = FxGripPortsOfxGripNative;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Release;
+		};
+		3AAA63D2B2340C9D113BECB9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/bridge/include\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/include\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/external/metal-cpp\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/external/slang-prelude\"",
+				);
+				INFOPLIST_FILE = "Shared/PlugIn-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Frameworks",
+				);
+				MACH_O_TYPE = mh_execute;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-weak_framework",
+					PluginManager,
+					"-ObjC",
+					"-lFxGripOfxAdapter",
+					"-lc++",
+				);
+				PORTS_FOLDER = OfxGrip/Adapter;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.OfxGripAdapter;
+				PRODUCT_NAME = FxGripPortsOfxGripAdapter;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Debug;
+		};
+		4EB3C548AC41CDEEAE9E0687 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxPlugStub\"",
+					"\"$(SRCROOT)/Tests/Support\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/bridge/include\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/include\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/external/metal-cpp\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/external/slang-prelude\"",
+				);
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-framework",
+					CoreVideo,
+					"-framework",
+					Metal,
+					"-ObjC",
+					"-lFxGripOfxAdapter",
+					"-lc++",
+				);
+				PORTS_FOLDER = OfxGrip/Adapter;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.OfxGripAdapterTests;
+				PRODUCT_NAME = OfxGripAdapterTests;
+			};
+			name = Debug;
+		};
+		691980C37DF1D1FFB6E9785D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxPlugStub\"",
+					"\"$(SRCROOT)/Tests/Support\"",
+				);
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-framework",
+					CoreVideo,
+					"-framework",
+					Metal,
+				);
+				PORTS_FOLDER = AEGrip/Native;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.AEGripNativeTests;
+				PRODUCT_NAME = AEGripNativeTests;
+			};
+			name = Debug;
+		};
+		6E6C77FA958F915EEF26139F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxPlugStub\"",
+					"\"$(SRCROOT)/Tests/Support\"",
+				);
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-framework",
+					CoreVideo,
+					"-framework",
+					Metal,
+				);
+				PORTS_FOLDER = AEGrip/Native;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.AEGripNativeTests;
+				PRODUCT_NAME = AEGripNativeTests;
+			};
+			name = Release;
+		};
+		9367899B8A55AD10DFD3412A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxGripAEAdapter/bridge/include\"",
+					"\"$(FXGRIP_DIR)/FxGripAEAdapter/include\"",
+					"\"$(FXGRIP_DIR)/FxGripAEAdapter/external/metal-cpp\"",
+					"\"$(FXGRIP_DIR)/FxGripAEAdapter/external/slang-prelude\"",
+				);
+				INFOPLIST_FILE = "Shared/PlugIn-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Frameworks",
+				);
+				MACH_O_TYPE = mh_execute;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-weak_framework",
+					PluginManager,
+					"-ObjC",
+					"-lFxGripAEAdapter",
+					"-lc++",
+				);
+				PORTS_FOLDER = AEGrip/Adapter;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.AEGripAdapter;
+				PRODUCT_NAME = FxGripPortsAEGripAdapter;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Release;
+		};
+		977AD9C9646A522CCC47A942 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				INFOPLIST_FILE = "Shared/PlugIn-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				MACH_O_TYPE = mh_execute;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-weak_framework",
+					PluginManager,
+				);
+				PORTS_FOLDER = AEGrip/Native;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.AEGripNative;
+				PRODUCT_NAME = FxGripPortsAEGripNative;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Debug;
+		};
+		A6A82CB2D0A64CE4E236777C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxPlugStub\"",
+					"\"$(SRCROOT)/Tests/Support\"",
+				);
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-framework",
+					CoreVideo,
+					"-framework",
+					Metal,
+				);
+				PORTS_FOLDER = OfxGrip/Native;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.OfxGripNativeTests;
+				PRODUCT_NAME = OfxGripNativeTests;
+			};
+			name = Release;
+		};
+		B8988E50BD890A16BAF9C5E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Frameworks",
+					/Library/Developer/SDKs/FxPlug.sdk/Library/Frameworks,
+					/Library/Developer/Frameworks,
+				);
+				FXGRIP_DIR = "$(SRCROOT)/../../FxGrip";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CD4EDA59ECE9CF3966C4BD3A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxGripAEAdapter/bridge/include\"",
+					"\"$(FXGRIP_DIR)/FxGripAEAdapter/include\"",
+					"\"$(FXGRIP_DIR)/FxGripAEAdapter/external/metal-cpp\"",
+					"\"$(FXGRIP_DIR)/FxGripAEAdapter/external/slang-prelude\"",
+				);
+				INFOPLIST_FILE = "Shared/PlugIn-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Frameworks",
+				);
+				MACH_O_TYPE = mh_execute;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-weak_framework",
+					PluginManager,
+					"-ObjC",
+					"-lFxGripAEAdapter",
+					"-lc++",
+				);
+				PORTS_FOLDER = AEGrip/Adapter;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.AEGripAdapter;
+				PRODUCT_NAME = FxGripPortsAEGripAdapter;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = pluginkit;
+			};
+			name = Debug;
+		};
+		CE3D8A266509741E3CBF60A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxPlugStub\"",
+					"\"$(SRCROOT)/Tests/Support\"",
+				);
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-framework",
+					CoreVideo,
+					"-framework",
+					Metal,
+				);
+				PORTS_FOLDER = OfxGrip/Native;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.OfxGripNativeTests;
+				PRODUCT_NAME = OfxGripNativeTests;
+			};
+			name = Debug;
+		};
+		E8CC8EE5E85BC740E0F32FBC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts;
+				PRODUCT_NAME = "FxGrip Ports";
+			};
+			name = Debug;
+		};
+		FDE0F21F1227605566E1D2B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "*.metal";
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(FXGRIP_DIR)/FxPlugStub\"",
+					"\"$(SRCROOT)/Tests/Support\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/bridge/include\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/include\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/external/metal-cpp\"",
+					"\"$(FXGRIP_DIR)/FxGripOfxAdapter/external/slang-prelude\"",
+				);
+				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-weak_framework",
+					FxPlug,
+					"-framework",
+					CoreVideo,
+					"-framework",
+					Metal,
+					"-ObjC",
+					"-lFxGripOfxAdapter",
+					"-lc++",
+				);
+				PORTS_FOLDER = OfxGrip/Adapter;
+				PRODUCT_BUNDLE_IDENTIFIER = com.belisoful.FxGripPorts.OfxGripAdapterTests;
+				PRODUCT_NAME = OfxGripAdapterTests;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		132D6AFF3C5F9E5DBC14C594 /* Build configuration list for PBXNativeTarget "AEGrip Adapter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9367899B8A55AD10DFD3412A /* Release */,
+				CD4EDA59ECE9CF3966C4BD3A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A23A46704221483A4EA523F /* Build configuration list for PBXNativeTarget "AEGrip Native" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0B94FC68DA1A61610CCC661D /* Release */,
+				977AD9C9646A522CCC47A942 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A752E4FE38EA60AE0BDB5F7 /* Build configuration list for PBXNativeTarget "OfxGrip Native Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6A82CB2D0A64CE4E236777C /* Release */,
+				CE3D8A266509741E3CBF60A5 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		35C9AE1CB0F0D3388D0ACB04 /* Build configuration list for PBXNativeTarget "AEGrip Native Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E6C77FA958F915EEF26139F /* Release */,
+				691980C37DF1D1FFB6E9785D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6B4CBBC7878D2B492D649D17 /* Build configuration list for PBXNativeTarget "OfxGrip Adapter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				269D170958AA04274A59F799 /* Release */,
+				3AAA63D2B2340C9D113BECB9 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8852BCD22D51AB0A61BCD1D4 /* Build configuration list for PBXProject "Ports" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0497D945D10575BBBDFC1DDE /* Debug */,
+				B8988E50BD890A16BAF9C5E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1AD774FB13E72B239814AC9 /* Build configuration list for PBXNativeTarget "FxGrip Ports" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04BB8F621F8FE3A741327515 /* Release */,
+				E8CC8EE5E85BC740E0F32FBC /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ACD8C315595C9C87DBE5CEAB /* Build configuration list for PBXNativeTarget "OfxGrip Native" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2FCCFD50B0469BC0F4E26D94 /* Release */,
+				08E8E2F43E0D914D35CB0B4D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BAF722F337721417DBD0269D /* Build configuration list for PBXNativeTarget "OfxGrip Adapter Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FDE0F21F1227605566E1D2B0 /* Release */,
+				4EB3C548AC41CDEEAE9E0687 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B696E5B8B03B906A21D82926 /* Project object */;
+}
