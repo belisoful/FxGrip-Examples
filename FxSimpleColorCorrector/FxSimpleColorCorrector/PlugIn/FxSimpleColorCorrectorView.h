@@ -30,7 +30,7 @@ enum {
 
 @end
 
-@interface FxSimpleColorCorrectorView : NSView
+@interface FxSimpleColorCorrectorView : NSView <FxGripCustomViewDataDelegate>
 
 - (instancetype)initWithFrame:(NSRect)frameRect
                  andParameter:(FxHueSaturationParameter *)parameter;

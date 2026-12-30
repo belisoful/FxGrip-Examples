@@ -13,7 +13,6 @@
 const size_t    kKnobSize   = 10.0;
 const CGFloat   kKnobRadius = (CGFloat)kKnobSize / 2.0;
 const CGFloat   kWheelRadius    = (CGFloat)kColorWheelSize / 2.0;
-const NSPoint   kWheelCenter    = { kWheelRadius, kWheelRadius };
 
 @implementation FxHueSaturationParameter
 
@@ -178,16 +177,32 @@ const NSPoint   kWheelCenter    = { kWheelRadius, kWheelRadius };
     if (self != nil)
     {
         _parameter = parameter;
+        // The inspector's column can be narrower than the wheel
+        self.autoresizingMask = NSViewWidthSizable;
     }
     
     return self;
+}
+
+// FxGrip calls this for the wheel in the inspector and the one in the window
+- (void)updateFromCustomData:(NSObject<NSSecureCoding, NSCopying> *)value
+{
+    self.needsDisplay = YES;
+}
+
+// The wheel shrinks to fit a view that is smaller than it
+- (NSRect)wheelRect
+{
+    CGFloat size    = MIN(kColorWheelSize, MIN(NSWidth(self.bounds), NSHeight(self.bounds)));
+    return NSMakeRect(0, (NSHeight(self.bounds) - size) / 2.0, size, size);
 }
 
 - (void)drawRect:(NSRect)dirtyRect {
     [super drawRect:dirtyRect];
     
     // Drawing the color wheel
-    [[FxSimpleColorCorrectorView hueSaturationWheel] drawInRect:self.frame];
+    NSRect  wheelRect   = [self wheelRect];
+    [[FxSimpleColorCorrectorView hueSaturationWheel] drawInRect:wheelRect];
     
     // Get the hue and saturation
     FxGripOOBParameterAccess*   access  = [FxGripOOBParameterAccess access:_parameter.effect];
@@ -198,8 +213,9 @@ const NSPoint   kWheelCenter    = { kWheelRadius, kWheelRadius };
     NSRect  knobRect    = NSMakeRect(0, 0, kKnobSize, kKnobSize);
     knobRect = NSOffsetRect(knobRect, -kKnobRadius, -kKnobRadius);
     
-    CGPoint knobPt  = CGPointMake(kWheelRadius + hueSat.saturation * kWheelRadius * cos(hueSat.hue),
-                                  kWheelRadius + hueSat.saturation * kWheelRadius * sin(hueSat.hue));
+    CGFloat radius  = NSWidth(wheelRect) / 2.0;
+    CGPoint knobPt  = CGPointMake(NSMidX(wheelRect) + hueSat.saturation * radius * cos(hueSat.hue),
+                                  NSMidY(wheelRect) + hueSat.saturation * radius * sin(hueSat.hue));
     knobRect = NSOffsetRect(knobRect, knobPt.x, knobPt.y);
     [[FxSimpleColorCorrectorView knobImage] drawInRect:knobRect];
 }
@@ -227,9 +243,10 @@ const NSPoint   kWheelCenter    = { kWheelRadius, kWheelRadius };
     NSPoint clickPoint  = [self convertPoint:event.locationInWindow
                                     fromView:nil];
 
-    NSPoint delta   = { clickPoint.x - kWheelCenter.x, clickPoint.y - kWheelCenter.y };
+    NSRect  wheelRect   = [self wheelRect];
+    NSPoint delta   = { clickPoint.x - NSMidX(wheelRect), clickPoint.y - NSMidY(wheelRect) };
     double  distance    = sqrt(delta.x * delta.x + delta.y * delta.y);
-    distance /= kWheelRadius;
+    distance /= NSWidth(wheelRect) / 2.0;
     if (distance > 1.0)
     {
         distance = 1.0;
