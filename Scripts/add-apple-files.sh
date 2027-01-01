@@ -21,6 +21,10 @@ while IFS= read -r file; do
 	if [[ -e $root/$file ]]; then
 		continue
 	fi
+	# Xcode writes its workspace files itself, and a copy of the examples may come without them.
+	if [[ ! -e $examples/$file && $file == */project.xcworkspace/* ]]; then
+		continue
+	fi
 	if [[ ! -e $examples/$file ]]; then
 		print -u2 "Not in the SDK examples: $file"
 		missing=$((missing + 1))

@@ -67,6 +67,22 @@ Scripts/build-fxgrip.sh --ports
 
 Then open `Ports/Ports.xcodeproj` and build `FxGrip Ports`. The app holds four plug-ins, one for each set. For a checkout of FxGrip in another place, set `FXGRIP_DIR` for the script and as a build setting of the project. `Scripts/make-ports-project.rb` writes the project.
 
+## Continuous integration
+
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs for every push to `main` and every pull request, against FxGrip's `main`.
+
+Two jobs need no secret. One checks that none of Apple's files are in the repository and that the links in its pages work. The other compiles the source of every `Adapter` port.
+
+Everything else includes Apple's FxPlug headers, so the third job runs only with read-only deploy keys for private repositories. Without them it is skipped with a warning.
+
+| Secret | Repository | Needed for |
+| --- | --- | --- |
+| `FXPLUG_SDK_DEPLOY_KEY` | Apple's FxPlug SDK package | FxGrip, the ports, and the ports' tests |
+| `FXFACTORY_SDK_DEPLOY_KEY` | The FxFactory stub that FxGrip links | The same |
+| `APPLE_EXAMPLES_DEPLOY_KEY` | Apple's unchanged examples | The ten examples |
+
+The workflow uploads and caches nothing, and the log of a failed build holds the error messages without source lines.
+
 ## Compare with Apple's examples
 
 Folders and file names match Apple's, so a folder comparison lines up:
